@@ -391,6 +391,9 @@ function openCheckoutModal(productName) {
   openModal('checkout-modal');
   document.getElementById('checkout-product-name').innerText = productName;
   document.getElementById('checkout-product-val').value = productName;
+  document.getElementById('order-instructions').placeholder = /keyring|pipe cleaner/i.test(productName)
+    ? 'Flower color, center color, ribbon color, etc.'
+    : 'Names to add, chocolate preferences, colors, etc.';
 }
 
 async function handleCheckoutSubmit(e) {
@@ -436,7 +439,7 @@ async function handleCheckoutSubmit(e) {
   }
 
   if (success) {
-    const wsMessage = `Hi Dreamy Gift Studio! 🎁\n\nI just placed an order on your website!\n\n*Order Details*:\n- *Order ID:* ${trackingId}\n- *Product:* ${itemLine}\n- *Name:* ${name}\n- *WhatsApp:* ${phone}\n- *Address:* ${address}\n- *Instructions:* ${note || 'None'}\n- *Delivery date:* ${deliveryDate}\n\nPlease confirm my order. Thank you!`;
+    const wsMessage = `Hi Dreamy Gift Studio! 🎁\n\nI just placed an order on your website!\n\n*Order Details*:\n- *Order ID:* ${trackingId}\n- *Product:* ${itemLine}\n- *Name:* ${name}\n- *WhatsApp:* ${phone}\n- *Address:* ${address}\n- *Instructions:* ${note || 'None'}\n- *Delivery date:* ${deliveryDate}\n- *Delivery charges:* Rs. 300\n\nPlease confirm my order. Thank you!`;
     const wsUrl = `https://wa.me/923336861680?text=${encodeURIComponent(wsMessage)}`;
 
     document.getElementById('checkout-form').style.display = 'none';

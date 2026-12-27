@@ -377,6 +377,9 @@
     .p-order:active { transform: scale(0.96); }
     .p-lg { grid-column: span 2; grid-row: span 2; }
     .p-lg .p-body h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+    .p-new { grid-column: span 2; grid-row: span 2; }
+    .p-new img { object-position: 50% 40%; }
+    .p-new .p-body p { grid-template-rows: 1fr; }
     .p-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface); border: 1px solid var(--line); }
     .p-wide::before { display: none; }
     .p-wide .p-media { position: relative; overflow: hidden; }
@@ -636,8 +639,25 @@
     .offer .btn { background: #fff; color: var(--accent-2); }
 
     /* ---------- Pipe cleaner collection ---------- */
-    .p-card.p-half { grid-row: span 2; }
-    #pipe-cleaner .p-lg img { object-position: 50% 20%; }
+    .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pc-card { display: flex; flex-direction: column; border-radius: var(--r-card); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+    .pc-media { aspect-ratio: 1 / 1.05; overflow: hidden; }
+    .pc-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 1s var(--ease); }
+    .pc-card:last-child .pc-media img { object-position: 50% 73%; }
+    .pc-card:hover .pc-media img { transform: scale(1.04); }
+    .pc-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+    .pc-body h3 { font-size: 1.35rem; letter-spacing: -0.02em; }
+    .pc-body p { color: var(--ink-2); font-size: 0.96rem; line-height: 1.5; margin: 6px 0 18px; }
+    .pc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pc-price { font-weight: 600; color: var(--ink); }
+    .pc-designs { margin-top: 18px; padding: clamp(22px, 3vw, 34px); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+    .pc-designs h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+    .pc-designs p { color: var(--ink-2); margin-top: 6px; }
+    .pc-designs ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+    .pc-design { width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: 500 0.92rem/1.3 var(--font-body); text-align: center; cursor: pointer; }
+    .pc-design img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-sm); margin-bottom: 8px; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color 0.2s; }
+    .pc-design:hover img { outline-color: var(--accent); }
+    .pc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .custom-strip { margin-top: 18px; padding: clamp(22px, 3vw, 34px); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
     .custom-strip h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
     .custom-strip p { color: var(--ink-2); margin-top: 6px; max-width: 56ch; }
@@ -670,8 +690,12 @@
       .p-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 280px; }
       .p-lg { grid-column: span 2; grid-row: span 2; }
       .p-wide { grid-column: span 2; }
+      .p-new { grid-column: span 1; }
+      .pc-designs ul { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 900px) {
+      .pc-grid { grid-template-columns: 1fr 1fr; }
+      .pc-card:first-child { grid-column: 1 / -1; }
       .nav-links, .nav-right .btn { display: none; }
       .hamburger { display: grid; }
       .hero { padding-top: 104px; }
@@ -696,8 +720,11 @@
       .acc-item img { filter: none; }
     }
     @media (max-width: 600px) {
+      .pc-grid { grid-template-columns: 1fr; }
+      .pc-designs ul { grid-template-columns: repeat(2, 1fr); }
+      .pc-actions, .pc-actions .btn { width: 100%; }
       .p-grid { grid-template-columns: 1fr; grid-auto-rows: 340px; }
-      .p-lg, .p-wide, .p-card.p-half { grid-column: auto; grid-row: auto; }
+      .p-lg, .p-wide, .p-new { grid-column: auto; grid-row: auto; }
       .faq { grid-template-columns: 1fr; }
       .p-lg { grid-row: span 1; }
       .p-wide { grid-template-columns: 1fr; grid-template-rows: 200px auto; height: auto; }
@@ -867,7 +894,7 @@
     <div class="cell cell-road reveal" style="--d:1">
       <div>
         <h3>Delivery all over Pakistan</h3>
-        <p>Handmade in Muzaffargarh, sent to your city.</p>
+        <p>Handmade in Muzaffargarh, sent to your city. Delivery charges: Rs. 300.</p>
       </div>
       <div class="road" aria-hidden="true">
         <div class="truck-track"><span class="truck"><i class="ph-fill ph-truck"></i></span></div>
@@ -941,6 +968,26 @@
           <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Gift Baskets" aria-label="Order Gift Baskets"><i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
+      <article class="p-card p-new reveal-scale tilt" style="--d:1">
+        <img src="src/opt/studio-teddy-680.webp" srcset="src/opt/studio-teddy-420.webp 420w, src/opt/studio-teddy-680.webp 680w, src/opt/studio-teddy-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 610px" width="960" height="1200" alt="Red teddy bear with a purple hat, holding an embroidered heart" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Teddy Bear Gift</h3>
+            <p><span>A soft red teddy in a purple hat, holding an embroidered heart. Price on WhatsApp.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Teddy Bear Gift" aria-label="Order Teddy Bear Gift">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card p-new reveal-scale tilt" style="--d:2">
+        <img src="src/opt/studio-gift-box-680.webp" srcset="src/opt/studio-gift-box-420.webp 420w, src/opt/studio-gift-box-680.webp 680w, src/opt/studio-gift-box-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 610px" width="960" height="1200" alt="Dark green gift box tied with a black satin bow" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Satin Bow Gift Box</h3>
+            <p><span>A dark green box tied with a black satin bow. Tell us what to put inside. Price on WhatsApp.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Satin Bow Gift Box" aria-label="Order Satin Bow Gift Box">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
       <article class="p-card p-wide reveal">
         <div class="p-media"><img src="src/opt/p-choco-white-600.webp" srcset="src/opt/p-choco-white-600.webp 600w, src/opt/p-choco-white-1000.webp 1000w" sizes="(max-width: 600px) 92vw, 650px" width="1000" height="1000" alt="White and gold chocolate bouquet with pink bows" loading="lazy" decoding="async"></div>
         <div class="p-body">
@@ -969,44 +1016,63 @@
         <p class="lead">Our newest handmade work. Soft, colorful flowers that stay fresh forever, as a bouquet or on your keys.</p>
       </div>
     </div>
-    <div class="p-grid">
-      <article class="p-card p-lg reveal-scale tilt" style="--d:0">
-        <img src="src/opt/studio-sunflower-bouquet-680.webp" srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 1080px) 92vw, 610px" width="960" height="1200" alt="Orange pipe cleaner sunflower bouquet with jewellery cards, black wrap and a yellow bow" loading="lazy" decoding="async">
-        <div class="p-body">
-          <div>
-            <h3>Pipe Cleaner Flower Bouquet</h3>
-            <p><span>A handmade sunflower with jewellery, wrapped in black and tied with a satin bow.</span></p>
+    <div class="pc-grid">
+      <article class="pc-card reveal" style="--d:0">
+        <div class="pc-media"><img src="src/opt/studio-sunflower-bouquet-680.webp" srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Orange pipe cleaner sunflower bouquet with jewellery cards, black wrap and a yellow bow" loading="lazy" decoding="async"></div>
+        <div class="pc-body">
+          <h3>Pipe Cleaner Flower Bouquet</h3>
+          <p>A handmade sunflower with jewellery cards, wrapped in black and tied with a satin bow. Tell us your flower and ribbon colors.</p>
+          <div class="pc-foot">
+            <span class="pc-price">Price on WhatsApp</span>
+            <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Bouquet" aria-label="Order Pipe Cleaner Flower Bouquet">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Bouquet">Order <i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
-      <article class="p-card p-half reveal-scale tilt" style="--d:1">
-        <img src="src/opt/studio-sunflower-keyring-680.webp" srcset="src/opt/studio-sunflower-keyring-420.webp 420w, src/opt/studio-sunflower-keyring-680.webp 680w, src/opt/studio-sunflower-keyring-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 480px" width="960" height="1200" alt="Yellow pipe cleaner sunflower keyring" loading="lazy" decoding="async">
-        <div class="p-body">
-          <div>
-            <h3>Sunflower Keyring</h3>
-            <p><span>For keys, bags or a small gift. Pick your colors.</span></p>
+      <article class="pc-card reveal" style="--d:1">
+        <div class="pc-media"><img src="src/opt/studio-sunflower-keyring-680.webp" srcset="src/opt/studio-sunflower-keyring-420.webp 420w, src/opt/studio-sunflower-keyring-680.webp 680w, src/opt/studio-sunflower-keyring-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Yellow pipe cleaner sunflower keyring" loading="lazy" decoding="async"></div>
+        <div class="pc-body">
+          <h3>Sunflower Keyring</h3>
+          <p>One big soft sunflower on a metal ring, for keys, bags or a small gift. Yellow, orange or your own color.</p>
+          <div class="pc-foot">
+            <span class="pc-price">Price on WhatsApp</span>
+            <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Sunflower Keyring" aria-label="Order Sunflower Keyring">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Sunflower Keyring">Order <i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
-      <article class="p-card p-half reveal-scale tilt" style="--d:2">
-        <img src="src/opt/studio-keyrings-680.webp" srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 480px" width="960" height="1200" alt="Seven pipe cleaner keyrings: sunflowers, tulips, a butterfly, a blue flower and a star flower" loading="lazy" decoding="async">
-        <div class="p-body">
-          <div>
-            <h3>Pipe Cleaner Flower Keyrings</h3>
-            <p><span>Sunflower, tulip, butterfly, blue flower, star flower and more.</span></p>
+      <article class="pc-card reveal" style="--d:2">
+        <div class="pc-media"><img src="src/opt/studio-keyrings-680.webp" srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Seven pipe cleaner keyrings: sunflowers, tulips, a butterfly, a blue flower and a star flower" loading="lazy" decoding="async"></div>
+        <div class="pc-body">
+          <h3>Pipe Cleaner Flower Keyrings</h3>
+          <p>Sunflower, tulip, butterfly, blue flower and star flower. Order one, or mix a few as a set.</p>
+          <div class="pc-foot">
+            <span class="pc-price">Price on WhatsApp</span>
+            <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Keyrings" aria-label="Order Pipe Cleaner Flower Keyrings">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Keyrings">Order <i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
+    </div>
+    <div class="pc-designs reveal">
+      <h3>Pick a keyring design</h3>
+      <p>Tap a design to order it. Every design can be made in other colors.</p>
+      <ul>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Yellow sunflower" aria-label="Order the Yellow sunflower keyring"><img src="src/opt/keyring-sunflower-yellow-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Yellow sunflower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Orange sunflower" aria-label="Order the Orange sunflower keyring"><img src="src/opt/keyring-sunflower-orange-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Orange sunflower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Butterfly" aria-label="Order the Butterfly keyring"><img src="src/opt/keyring-butterfly-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Butterfly</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Pink tulips with pearls" aria-label="Order the Pink tulips with pearls keyring"><img src="src/opt/keyring-tulips-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Pink tulips with pearls</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Blue flower" aria-label="Order the Blue flower keyring"><img src="src/opt/keyring-blue-flower-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Blue flower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Brown star flower" aria-label="Order the Brown star flower keyring"><img src="src/opt/keyring-star-flower-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Brown star flower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Mini flower bunch" aria-label="Order the Mini flower bunch keyring"><img src="src/opt/keyring-mini-bouquet-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Mini flower bunch</span></button></li>
+      </ul>
     </div>
     <div class="custom-strip reveal">
       <div>
         <h3>Saw a design on Pinterest?</h3>
-        <p>Send us the picture or your own idea. Choose any flower and any color, and we make the keyring just the way you like.</p>
+        <p>Send us the picture or your own idea on WhatsApp. Choose any flower and any color, and we make it just the way you like.</p>
       </div>
-      <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Custom Pipe Cleaner Design">Order a custom design <i class="ph ph-arrow-up-right"></i></button>
+      <div class="pc-actions">
+        <a class="btn btn-primary sparkle-btn" href="https://wa.me/923336861680?text=Hi%20Dreamy%20Gift%20Studio%21%20I%20want%20a%20custom%20pipe%20cleaner%20design.%20I%20am%20sending%20the%20picture%20here." target="_blank" rel="noopener noreferrer"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i> Send your picture</a>
+        <button type="button" class="btn btn-ghost" data-action="openCheckoutModal" data-arg="Custom Pipe Cleaner Design">Fill the order form</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1072,6 +1138,7 @@
       <button type="button" class="acc-item" aria-label="Purple beauty bouquet" style="--lqip:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABkAPxGAt1WsJ6UjKAgBgCIJZACw7A9kpQtOWzvkmKAfLcXTjn+KJAYAAP7qltoYbG0KOiUJ6zkwafK0YjytTfVyP4pnP1tuOQjBnCpki7zpW2xjtqgCtmd/7HdLF+veVr/DP559OnvuLNA1sthMRtKG249J26v19YB6Nwtz+xQzBOlsyzdGw2x+zzZ9I+bTc0kbrZp04VTA1R3UWSdRh2bvrzEbWwYAAA==)"><img data-src="src/opt/studio-purple-bouquet-680.webp" data-srcset="src/opt/studio-purple-bouquet-420.webp 420w, src/opt/studio-purple-bouquet-680.webp 680w, src/opt/studio-purple-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Purple beauty bouquet" decoding="async"></button>
       <button type="button" class="acc-item" aria-label="Winter gift basket" style="--lqip:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoUABkAPxF+slQsKCQjKAqpgCIJQBftUAS4YYEbTCsal0LfnB0AjwSArfIU1wAA/ucrHeXVDdsLdhcErWGS0KrFVHDBu35p2tzJqnwFSZMkiQLRiBV5BBBS0MObRiGq/5q+PLcyvNTgDhIlPyWy9skB/exCMhNMNbnHQ2k6PQLS8IFPK3hvK7v/fabdspSRS7t277Tm79RPz31YcYyILWSW0ia/RnW8Vh9xRgAA)"><img data-src="src/opt/studio-winter-basket-680.webp" data-srcset="src/opt/studio-winter-basket-420.webp 420w, src/opt/studio-winter-basket-680.webp 680w, src/opt/studio-winter-basket-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Winter gift basket" decoding="async"></button>
       <button type="button" class="acc-item" aria-label="Birthday money tower" style="--lqip:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUABkAPxF8slQsJ6QjKAqpgCIJYgC7ABE/sXQJaJkfXxViDCsAAP7qjpBs+t4laU+CpQvL4D+3PEPgGIBeHS4kHUGkHTK7n0QY7NKN357NofvIWCy0HAhleMvkwIbvRbzOTuKBgYMhJAkUaOHCfVg8QJYZhWw8d5ovZuXG+L04B9dtmOQAAA==)"><img data-src="src/opt/studio-money-tower-680.webp" data-srcset="src/opt/studio-money-tower-420.webp 420w, src/opt/studio-money-tower-680.webp 680w, src/opt/studio-money-tower-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Birthday money tower" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="White chocolate bouquet" style="--lqip:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBACdASoUABkAPxF4sVIsJyQiqA1RgCIJYwDDNBEWuT9go0su+JIMgrU6wgAA/up596XUc69BEdyccB6/VgVQlkVqdtBIAc+ztQFc8ZiwhLKt959lOEALhvOjMP1YpzgX00r81Xa/p/xGwN+J5XXsKAynT3OoEeAAAA==)"><img data-src="src/opt/studio-chocolate-bouquet-680.webp" data-srcset="src/opt/studio-chocolate-bouquet-420.webp 420w, src/opt/studio-chocolate-bouquet-680.webp 680w, src/opt/studio-chocolate-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Chocolate bouquet with Dairy Milk, KitKat, Mars and Snickers in white wrap" decoding="async"></button>
       <button type="button" class="acc-item" aria-label="Pipe cleaner flower keyrings" style="--lqip:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoUABkAPw12sVAsJ6SisBgMAYAhiUAYyAIeCzQM3JE8gJ2Z3mKr8RkmocCeAAD+r2w47TlLwLvamzVPGNOxPyqJtWFHqw+WFQwOq5a6enC8AH0f4Miss8rxl5zFL0CKxLyQF4oVwHSqJ7YBD22dMZaWr9f9S8yw3LiD/TRZFVbTCTkwAAA=)"><img data-src="src/opt/studio-keyrings-680.webp" data-srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Pipe cleaner flower keyrings" decoding="async"></button>
     </div>
     <div class="gallery-foot reveal">
@@ -1114,7 +1181,7 @@
     <div class="reveal">
       <details><summary>How do I place an order?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Tap Order on any gift and fill in the short form, or message us on WhatsApp at 0333-6861680. We confirm the price and delivery date with you before we start.</p></details>
       <details><summary>Can I choose the colors and design?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Tell us your colors, theme and budget. For pipe cleaner keyrings you can also send a Pinterest picture or your own drawing.</p></details>
-      <details><summary>Where do you deliver?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>We deliver all over Pakistan. We do not deliver cakes or fresh flowers.</p></details>
+      <details><summary>Where do you deliver?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>We deliver all over Pakistan. Delivery charges are Rs. 300. We do not deliver cakes or fresh flowers.</p></details>
       <details><summary>How do I check my order?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>You get a tracking ID after ordering. Use Track Order at the top of this page, or send the ID to us on WhatsApp.</p></details>
       <details><summary>How is my information used?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Your name, number and address are used only to prepare and deliver your order.</p></details>
     </div>
@@ -1285,7 +1352,7 @@
       </div>
       <button type="submit" class="btn btn-primary form-submit sparkle-btn">Confirm order and get tracking ID</button>
       <p class="notice" style="margin-top:14px"><i class="ph ph-info" aria-hidden="true"></i> We do not deliver cakes or fresh flowers.</p>
-      <p class="form-note">We use your details only for this order. The price is confirmed on WhatsApp before we start.</p>
+      <p class="form-note">Delivery charges: Rs. 300. The gift price is confirmed on WhatsApp before we start. We use your details only for this order.</p>
     </form>
 
     <div id="checkout-success" class="success-block" style="display:none;">
