@@ -1,0 +1,5 @@
+# Private business files, never published with the website
+business/
+.claude/
+node_modules/
+.env

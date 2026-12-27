@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Dreamy Gift Studio | Customized Gifts in Pakistan</title>
-  <meta name="description" content="Dreamy gifts for special moments. Customized orders available from Muzaffargarh, Pakistan.">
+  <meta name="description" content="Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers. Made to order in Muzaffargarh, delivered all over Pakistan.">
+  <link rel="canonical" href="https://dreamy-gift-studio.netlify.app/">
+  <link rel="icon" type="image/webp" href="src/opt/logo-96.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dreamy Gift Studio | Customized Gifts in Pakistan">
+  <meta property="og:description" content="Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers. Made to order in Muzaffargarh, delivered all over Pakistan.">
+  <meta property="og:url" content="https://dreamy-gift-studio.netlify.app/">
+  <meta property="og:image" content="https://dreamy-gift-studio.netlify.app/src/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Dreamy Gift Studio", "url": "https://dreamy-gift-studio.netlify.app/", "image": "https://dreamy-gift-studio.netlify.app/src/og-image.jpg", "telephone": "+923336861680", "description": "Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers from Muzaffargarh, Pakistan.", "address": {"@type": "PostalAddress", "addressLocality": "Muzaffargarh", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "PK", "sameAs": ["https://www.instagram.com/dreamygift_studio/"]}</script>
   <meta name="theme-color" content="#f4f8ff">
   <meta name="color-scheme" content="only light">
   <script>document.documentElement.classList.add('js');</script>
@@ -13,11 +22,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <!-- Icon fonts load without blocking the first paint -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7" crossorigin="anonymous" media="print" data-late-css>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" integrity="sha384-pPVoXE8ft+zxKtxIDDI7SfTK6y95NHm4qa+hKEg/hs8VkjW5IP+9/dGOPCbDpUPl" crossorigin="anonymous" media="print" data-late-css>
   <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" integrity="sha384-pPVoXE8ft+zxKtxIDDI7SfTK6y95NHm4qa+hKEg/hs8VkjW5IP+9/dGOPCbDpUPl" crossorigin="anonymous">
   </noscript>
   <link rel="preload" as="image" href="src/opt/hero-basket-600.webp" imagesrcset="src/opt/hero-basket-600.webp 600w, src/opt/hero-basket-1000.webp 1000w" imagesizes="(max-width: 900px) 360px, 460px" fetchpriority="high">
   <style>
@@ -308,7 +317,7 @@
     .cell-intro { grid-column: 2 / 4; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, var(--surface), var(--bg-2)); }
     .cell-intro p { color: var(--ink-2); margin-top: 16px; max-width: 58ch; }
     .cell-accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-    .cell-accent .num, .cell-accent p.small { color: var(--on-accent); }
+    .cell-accent .num, .cell.cell-accent p.small { color: var(--on-accent); }
     .cell-accent::before {
       content: ''; position: absolute; width: 220px; height: 220px; right: -70px; top: -70px; border-radius: 50%;
       background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
@@ -619,6 +628,40 @@
     .empty-state { text-align: center; padding: 40px 20px; color: var(--ink-2); }
     .empty-state i { font-size: 2.2rem; color: var(--accent); display: block; margin-bottom: 8px; }
 
+    /* ---------- Seasonal offer ---------- */
+    .offer { margin-top: 28px; padding: 20px clamp(20px, 3vw, 34px); border-radius: var(--r-card); background: var(--accent); color: var(--on-accent); display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; }
+    .offer[hidden] { display: none; }
+    .offer strong { font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+    .offer p { flex: 1 1 260px; font-size: 0.98rem; }
+    .offer .btn { background: #fff; color: var(--accent-2); }
+
+    /* ---------- Pipe cleaner collection ---------- */
+    .p-card.p-half { grid-row: span 2; }
+    #pipe-cleaner .p-lg img { object-position: 50% 20%; }
+    .custom-strip { margin-top: 18px; padding: clamp(22px, 3vw, 34px); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; }
+    .custom-strip h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+    .custom-strip p { color: var(--ink-2); margin-top: 6px; max-width: 56ch; }
+
+    /* ---------- What we make ---------- */
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 9px 18px; min-height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 0.92rem; font-weight: 500; cursor: pointer; }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .makes { margin: -12px 0 32px; }
+
+    .notice { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--ink); font-weight: 500; line-height: 1.4; }
+    .notice i { color: var(--accent); font-size: 1.3em; flex: none; }
+    .cell-road .notice { grid-column: 1 / -1; }
+
+    /* ---------- FAQ ---------- */
+    .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { padding: 20px 0; cursor: pointer; font-weight: 500; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary i { color: var(--accent); font-size: 1.2em; transition: transform 0.3s var(--ease); }
+    .faq details[open] summary i { transform: rotate(45deg); }
+    .faq details p { color: var(--ink-2); padding: 0 32px 20px 0; max-width: 62ch; }
+    .form-note { margin-top: 12px; font-size: 0.86rem; color: var(--ink-2); }
+
     /* ================================================================
        RESPONSIVE
        ================================================================ */
@@ -654,7 +697,8 @@
     }
     @media (max-width: 600px) {
       .p-grid { grid-template-columns: 1fr; grid-auto-rows: 340px; }
-      .p-lg, .p-wide { grid-column: auto; grid-row: auto; }
+      .p-lg, .p-wide, .p-card.p-half { grid-column: auto; grid-row: auto; }
+      .faq { grid-template-columns: 1fr; }
       .p-lg { grid-row: span 1; }
       .p-wide { grid-template-columns: 1fr; grid-template-rows: 200px auto; height: auto; }
       .p-grid .p-wide { grid-row: span 2; }
@@ -693,14 +737,15 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#products">Gifts</a></li>
+        <li><a href="#pipe-cleaner">Pipe cleaner</a></li>
         <li><a href="#process">How it works</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#testimonials">Reviews</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <button type="button" class="btn btn-ink btn-sm" onclick="openModal('track-modal')"><i class="ph ph-package"></i> Track Order</button>
-        <button type="button" class="hamburger" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="bars"><b></b><b></b></span></button>
+        <button type="button" class="btn btn-ink btn-sm" data-action="openModal" data-arg="track-modal"><i class="ph ph-package"></i> Track Order</button>
+        <button type="button" class="hamburger" data-action="toggleMenu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="bars"><b></b><b></b></span></button>
       </div>
     </nav>
   </div>
@@ -709,11 +754,12 @@
 <div class="mobile-menu" id="mobile-menu">
   <a href="#about" style="--i:0">About</a>
   <a href="#products" style="--i:1">Gifts</a>
-  <a href="#process" style="--i:2">How it works</a>
-  <a href="#gallery" style="--i:3">Gallery</a>
-  <a href="#testimonials" style="--i:4">Reviews</a>
-  <a href="#contact" style="--i:5">Contact</a>
-  <button type="button" class="btn btn-ink" onclick="toggleMenu(false); openModal('track-modal')"><i class="ph ph-package"></i> Track Order</button>
+  <a href="#pipe-cleaner" style="--i:2">Pipe cleaner</a>
+  <a href="#process" style="--i:3">How it works</a>
+  <a href="#gallery" style="--i:4">Gallery</a>
+  <a href="#testimonials" style="--i:5">Reviews</a>
+  <a href="#contact" style="--i:6">Contact</a>
+  <button type="button" class="btn btn-ink" data-action="openTrackFromMenu"><i class="ph ph-package"></i> Track Order</button>
 </div>
 
 <main>
@@ -727,7 +773,7 @@
         <span class="line"><span class="word" style="--i:0">Gifts</span> <span class="word" style="--i:1">that</span> <span class="word" style="--i:2">feel</span></span>
         <span class="line"><span class="word" style="--i:3">truly</span> <span class="word dreamy" style="--i:4">dreamy.</span></span>
       </h1>
-      <p class="hero-sub hero-fade" style="--delay:0.55s">Handcrafted hampers, bouquets and surprises, made to order in Muzaffargarh and delivered to your door.</p>
+      <p class="hero-sub hero-fade" style="--delay:0.55s">Surprise packages, bouquets, baskets, gift boxes and handmade flowers, made to order in Muzaffargarh and delivered all over Pakistan.</p>
       <div class="hero-ctas hero-fade" style="--delay:0.7s">
         <a href="https://wa.me/923336861680" target="_blank" rel="noopener" class="btn btn-primary magnetic sparkle-btn"><i class="ph ph-whatsapp-logo"></i> Order on WhatsApp</a>
         <a href="#products" class="btn btn-ghost">Explore gifts <i class="ph ph-arrow-down-right"></i></a>
@@ -789,6 +835,15 @@
   </div>
 </div>
 
+<!-- SEASONAL OFFER: hides itself after data-until -->
+<div class="container">
+  <aside class="offer" id="offer" data-until="2027-01-01T23:59:59+05:00" aria-label="New Year offer" hidden>
+    <strong>New Year gifts, 20% off</strong>
+    <p>On gift boxes, bouquets, pipe cleaner bouquets and pipe cleaner keychains.</p>
+    <a href="https://wa.me/923336861680?text=Hi%20Dreamy%20Gift%20Studio!%20I%20want%20to%20order%20from%20the%20New%20Year%2020%25%20offer." target="_blank" rel="noopener" class="btn btn-sm"><i class="ph ph-whatsapp-logo"></i> Claim on WhatsApp</a>
+  </aside>
+</div>
+
 <!-- ABOUT (bento) -->
 <section id="about">
   <div class="container bento">
@@ -806,18 +861,19 @@
     </div>
     <div class="cell cell-glass reveal" style="--d:3">
       <div class="icon-tile"><i class="ph ph-instagram-logo"></i></div>
-      <div class="num"><span data-count="1105">0</span></div>
+      <div class="num"><span data-count="1083">0</span></div>
       <p class="small">People following our work, with <strong><span data-count="138">0</span>+</strong> creations posted.</p>
     </div>
     <div class="cell cell-road reveal" style="--d:1">
       <div>
-        <h3>Doorstep delivery in Muzaffargarh</h3>
-        <p>Handmade today, at their door when it matters.</p>
+        <h3>Delivery all over Pakistan</h3>
+        <p>Handmade in Muzaffargarh, sent to your city.</p>
       </div>
       <div class="road" aria-hidden="true">
         <div class="truck-track"><span class="truck"><i class="ph-fill ph-truck"></i></span></div>
         <span class="home"><i class="ph-fill ph-house-line"></i></span>
       </div>
+      <p class="notice"><i class="ph ph-info" aria-hidden="true"></i> We do not deliver cakes or fresh flowers.</p>
     </div>
   </div>
 </section>
@@ -832,6 +888,8 @@
       </div>
     </div>
 
+    <div class="chips makes reveal" role="group" aria-label="What we make"><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Customized Gifts">Customized Gifts</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Surprise Packages">Surprise Packages</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Bouquets">Bouquets</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Baskets">Baskets</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Gift Boxes">Gift Boxes</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Printing Cards">Printing Cards</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Handmade Flowers">Handmade Flowers</button></div>
+
     <div class="p-grid">
       <article class="p-card p-lg reveal-scale tilt">
         <img src="src/opt/p-beauty-600.webp" srcset="src/opt/p-beauty-600.webp 600w, src/opt/p-beauty-1100.webp 1100w" sizes="(max-width: 1080px) 92vw, 610px" width="1100" height="1100" alt="Beauty gift hamper" loading="lazy" decoding="async">
@@ -840,7 +898,7 @@
             <h3>Beauty Gift Hamper</h3>
             <p><span>Face masks, nail art, hair bows, earrings and more, curated and beautifully wrapped.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Beauty Gift Hamper')">Order <i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Beauty Gift Hamper">Order <i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:1">
@@ -850,7 +908,7 @@
             <h3>Flower Bouquets</h3>
             <p><span>Red roses with caps, tiaras and ribbons for big celebrations.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Flower Bouquets')" aria-label="Order Flower Bouquets"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Flower Bouquets" aria-label="Order Flower Bouquets"><i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:2">
@@ -860,7 +918,7 @@
             <h3>Money Bouquets</h3>
             <p><span>Real notes folded into roses. Luxurious and unforgettable.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Money Bouquets')" aria-label="Order Money Bouquets"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Money Bouquets" aria-label="Order Money Bouquets"><i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:3">
@@ -870,7 +928,7 @@
             <h3>Balloon Gift Boxes</h3>
             <p><span>Hot air balloon boxes filled with chocolates and snacks.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Balloon Gift Boxes')" aria-label="Order Balloon Gift Boxes"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Balloon Gift Boxes" aria-label="Order Balloon Gift Boxes"><i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:4">
@@ -880,7 +938,7 @@
             <h3>Gift Baskets</h3>
             <p><span>Chocolates, chips and snacks tied up with tulle ribbons.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Gift Baskets')" aria-label="Order Gift Baskets"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Gift Baskets" aria-label="Order Gift Baskets"><i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
       <article class="p-card p-wide reveal">
@@ -888,9 +946,67 @@
         <div class="p-body">
           <h3>Premium Chocolate Bouquet</h3>
           <p><span>White and gold wraps filled with Dairy Milk, Mars and KitKat, finished with soft pink bows. Our most requested surprise.</span></p>
-          <button type="button" class="p-order sparkle-btn" onclick="openCheckoutModal('Premium Chocolate Bouquet')">Order this bouquet <i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Premium Chocolate Bouquet">Order this bouquet <i class="ph ph-arrow-up-right"></i></button>
         </div>
       </article>
+    </div>
+    <div class="custom-strip reveal">
+      <div>
+        <h3>Printing cards</h3>
+        <p>Add a printed card or note with your own words, or order printing cards on their own.</p>
+      </div>
+      <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Printing Cards">Order printing cards <i class="ph ph-arrow-up-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- PIPE CLEANER COLLECTION -->
+<section id="pipe-cleaner" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2>Pipe cleaner <span class="accent-text">flowers and keyrings</span></h2>
+        <p class="lead">Our newest handmade work. Soft, colorful flowers that stay fresh forever, as a bouquet or on your keys.</p>
+      </div>
+    </div>
+    <div class="p-grid">
+      <article class="p-card p-lg reveal-scale tilt" style="--d:0">
+        <img src="src/opt/studio-sunflower-bouquet-680.webp" srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 1080px) 92vw, 610px" width="960" height="1200" alt="Orange pipe cleaner sunflower bouquet with jewellery cards, black wrap and a yellow bow" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Pipe Cleaner Flower Bouquet</h3>
+            <p><span>A handmade sunflower with jewellery, wrapped in black and tied with a satin bow.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Bouquet">Order <i class="ph ph-arrow-up-right"></i></button>
+        </div>
+      </article>
+      <article class="p-card p-half reveal-scale tilt" style="--d:1">
+        <img src="src/opt/studio-sunflower-keyring-680.webp" srcset="src/opt/studio-sunflower-keyring-420.webp 420w, src/opt/studio-sunflower-keyring-680.webp 680w, src/opt/studio-sunflower-keyring-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 480px" width="960" height="1200" alt="Yellow pipe cleaner sunflower keyring" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Sunflower Keyring</h3>
+            <p><span>For keys, bags or a small gift. Pick your colors.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Sunflower Keyring">Order <i class="ph ph-arrow-up-right"></i></button>
+        </div>
+      </article>
+      <article class="p-card p-half reveal-scale tilt" style="--d:2">
+        <img src="src/opt/studio-keyrings-680.webp" srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 480px" width="960" height="1200" alt="Seven pipe cleaner keyrings: sunflowers, tulips, a butterfly, a blue flower and a star flower" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Pipe Cleaner Flower Keyrings</h3>
+            <p><span>Sunflower, tulip, butterfly, blue flower, star flower and more.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Keyrings">Order <i class="ph ph-arrow-up-right"></i></button>
+        </div>
+      </article>
+    </div>
+    <div class="custom-strip reveal">
+      <div>
+        <h3>Saw a design on Pinterest?</h3>
+        <p>Send us the picture or your own idea. Choose any flower and any color, and we make the keyring just the way you like.</p>
+      </div>
+      <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Custom Pipe Cleaner Design">Order a custom design <i class="ph ph-arrow-up-right"></i></button>
     </div>
   </div>
 </section>
@@ -951,12 +1067,12 @@
       </div>
     </div>
     <div class="accordion reveal" id="accordion">
-      <button type="button" class="acc-item is-open" aria-label="Snack bouquet with balloon box and baskets" style="--lqip:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoQABQALrV2u12jqampiYC0S1AE6ZQANVsg0lMsedDVa4AA/tMfWjEHi1xtA4MCien2DT1VrecA/jUUBRlmJvFfZdA970cV/1gtbARrnF4nAAAA)"><img data-src="src/opt/g-1-s600.webp" data-srcset="src/opt/g-1-s420.webp 420w, src/opt/g-1-s600.webp 600w, src/opt/g-1-s800.webp 800w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Snack bouquet with balloon box and baskets" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Chocolate bouquet in pink wrap" style="--lqip:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoMYPYD1/wGhpfNGbkdvqNWMT8gA/lvJ5zoMd4DKVjjRYqNuoNb5oV4uPikELjg4Mvzdzo3bFerG0dymO9BS7Dr1nwe2ROo3yU69cRfbomsC7AAA)"><img data-src="src/opt/g-2-s600.webp" data-srcset="src/opt/g-2-s420.webp 420w, src/opt/g-2-s600.webp 600w, src/opt/g-2-s800.webp 720w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Chocolate bouquet in pink wrap" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Snack basket with red tulle" style="--lqip:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoRwAA8vfvbAKY2hLsAA/lKLsgm829wOtzC4Nh3HDMJ6wng+8N5J+uKskUtJo7EUpMS8ALkiYSFaJSYOCTyuEmYAAAA=)"><img data-src="src/opt/g-3-s600.webp" data-srcset="src/opt/g-3-s420.webp 420w, src/opt/g-3-s600.webp 600w, src/opt/g-3-s800.webp 800w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Snack basket with red tulle" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Custom gift by Dreamy Gift Studio" style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwBACdASoQABQAPu1kqU2ppaOiMAgBMB2JYgC7LwAB0bG4glpMUHNLrpgA/q8Yv/Uo/2QE7rITLUMzCHlbdy9Nihiy3VZRGSdT2P8IgAA=)"><img data-src="src/opt/g-4-s600.webp" data-srcset="src/opt/g-4-s420.webp 420w, src/opt/g-4-s600.webp 600w, src/opt/g-4-s800.webp 800w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Custom gift by Dreamy Gift Studio" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Custom gift by Dreamy Gift Studio" style="--lqip:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoQABQAPu1iqU2ppaQiMAgBMB2JbAAAUXoUvM63z+f9YVuLEAD918+LCajf1eqwox/lf51i/uGTUVfV2F1ZTUH00J9X0SjTe1RvcOYAAAA=)"><img data-src="src/opt/g-5-s600.webp" data-srcset="src/opt/g-5-s420.webp 420w, src/opt/g-5-s600.webp 600w, src/opt/g-5-s800.webp 800w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Custom gift by Dreamy Gift Studio" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Custom gift by Dreamy Gift Studio" style="--lqip:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoQABQAPu1kqU4ppaOiMAgBMB2JYwCdABK4eBoFdO8NAADtYGPWrAfQE4eEtw2I9gBSPNHWQ2wki2GK4dnD1Pg0FBeQh0M9AAA=)"><img data-src="src/opt/g-6-s600.webp" data-srcset="src/opt/g-6-s420.webp 420w, src/opt/g-6-s600.webp 600w, src/opt/g-6-s800.webp 800w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Custom gift by Dreamy Gift Studio" decoding="async"></button>
+      <button type="button" class="acc-item is-open" aria-label="Sunflower and jewellery bouquet" style="--lqip:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoUABkAPxF4sFKsJyQiqA1RgCIJaADCgA1+qLd/n/eb2x18V9MdKDtgAP7qo5RmSymm1FGo1BBCX6Xz6Xn3vvBf6K5F227P/lvIKZBC+dx83Au3nBDaELANw1pRWSNmFMUzKlCEKSbJLyp6PiXKxbBGsykN0zyVGFfTLcEEdOStJtbM/FgS+gpnuy/inr+Hg5uwnKFmHt/8bewAC+6LuZHihZOB8lG1xC7npRH/F7DJMAAA)"><img data-src="src/opt/studio-sunflower-bouquet-680.webp" data-srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Sunflower and jewellery bouquet" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Ribbon roses with Dairy Milk" style="--lqip:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoUABkAPxF8slQsJ6QjKAqpgCIJbADCjiKwEzGSOXFpH/EgIDt6aKQI1dwEgwBgAP7qkr151IVCr269MGQgWT41c6WTEy7W6uBSxl3T5JcmYY0yacGtzWREKMVw9jfb4b6v5H+zjug8biseMtuTfVQ39fJL6yYNSVQfg2SEkoqg85EfMqLbQYr+bA2Ni5X+Jm7//fNLbvvq0Wlgv39TGBgSBQL8/wUb4L1K8j5KoVxKO5y0iqq5/7Ug6sIBmdOolkQRVOPYAAA=)"><img data-src="src/opt/studio-chocolate-roses-680.webp" data-srcset="src/opt/studio-chocolate-roses-420.webp 420w, src/opt/studio-chocolate-roses-680.webp 680w, src/opt/studio-chocolate-roses-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Ribbon roses with Dairy Milk" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Purple beauty bouquet" style="--lqip:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABkAPxGAt1WsJ6UjKAgBgCIJZACw7A9kpQtOWzvkmKAfLcXTjn+KJAYAAP7qltoYbG0KOiUJ6zkwafK0YjytTfVyP4pnP1tuOQjBnCpki7zpW2xjtqgCtmd/7HdLF+veVr/DP559OnvuLNA1sthMRtKG249J26v19YB6Nwtz+xQzBOlsyzdGw2x+zzZ9I+bTc0kbrZp04VTA1R3UWSdRh2bvrzEbWwYAAA==)"><img data-src="src/opt/studio-purple-bouquet-680.webp" data-srcset="src/opt/studio-purple-bouquet-420.webp 420w, src/opt/studio-purple-bouquet-680.webp 680w, src/opt/studio-purple-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Purple beauty bouquet" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Winter gift basket" style="--lqip:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoUABkAPxF+slQsKCQjKAqpgCIJQBftUAS4YYEbTCsal0LfnB0AjwSArfIU1wAA/ucrHeXVDdsLdhcErWGS0KrFVHDBu35p2tzJqnwFSZMkiQLRiBV5BBBS0MObRiGq/5q+PLcyvNTgDhIlPyWy9skB/exCMhNMNbnHQ2k6PQLS8IFPK3hvK7v/fabdspSRS7t277Tm79RPz31YcYyILWSW0ia/RnW8Vh9xRgAA)"><img data-src="src/opt/studio-winter-basket-680.webp" data-srcset="src/opt/studio-winter-basket-420.webp 420w, src/opt/studio-winter-basket-680.webp 680w, src/opt/studio-winter-basket-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Winter gift basket" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Birthday money tower" style="--lqip:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUABkAPxF8slQsJ6QjKAqpgCIJYgC7ABE/sXQJaJkfXxViDCsAAP7qjpBs+t4laU+CpQvL4D+3PEPgGIBeHS4kHUGkHTK7n0QY7NKN357NofvIWCy0HAhleMvkwIbvRbzOTuKBgYMhJAkUaOHCfVg8QJYZhWw8d5ovZuXG+L04B9dtmOQAAA==)"><img data-src="src/opt/studio-money-tower-680.webp" data-srcset="src/opt/studio-money-tower-420.webp 420w, src/opt/studio-money-tower-680.webp 680w, src/opt/studio-money-tower-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Birthday money tower" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Pipe cleaner flower keyrings" style="--lqip:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoUABkAPw12sVAsJ6SisBgMAYAhiUAYyAIeCzQM3JE8gJ2Z3mKr8RkmocCeAAD+r2w47TlLwLvamzVPGNOxPyqJtWFHqw+WFQwOq5a6enC8AH0f4Miss8rxl5zFL0CKxLyQF4oVwHSqJ7YBD22dMZaWr9f9S8yw3LiD/TRZFVbTCTkwAAA=)"><img data-src="src/opt/studio-keyrings-680.webp" data-srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Pipe cleaner flower keyrings" decoding="async"></button>
     </div>
     <div class="gallery-foot reveal">
       <p>New creations land on Instagram every week.</p>
@@ -974,7 +1090,7 @@
         <h2>What our <span class="accent-text">customers say</span></h2>
       </div>
       <div class="reviews-actions">
-        <button type="button" class="btn btn-primary btn-sm sparkle-btn" onclick="openModal('review-modal')"><i class="ph ph-pencil-simple-line"></i> Write a Review</button>
+        <button type="button" class="btn btn-primary btn-sm sparkle-btn" data-action="openModal" data-arg="review-modal"><i class="ph ph-pencil-simple-line"></i> Write a Review</button>
         <button type="button" class="slider-btn prev-btn" aria-label="Previous reviews"><i class="ph ph-arrow-left"></i></button>
         <button type="button" class="slider-btn next-btn" aria-label="Next reviews"><i class="ph ph-arrow-right"></i></button>
       </div>
@@ -984,6 +1100,23 @@
       <div class="testimonial skeleton" aria-hidden="true"><div class="sk" style="height:18px;width:110px"></div><div class="sk" style="height:16px"></div><div class="sk" style="height:16px;width:90%"></div><div class="sk" style="height:16px;width:70%"></div><div class="reviewer"><div class="sk" style="width:44px;height:44px;border-radius:50%"></div><div class="sk" style="height:14px;width:100px"></div></div></div>
       <div class="testimonial skeleton" aria-hidden="true"><div class="sk" style="height:18px;width:110px"></div><div class="sk" style="height:16px"></div><div class="sk" style="height:16px;width:85%"></div><div class="sk" style="height:16px;width:60%"></div><div class="reviewer"><div class="sk" style="width:44px;height:44px;border-radius:50%"></div><div class="sk" style="height:14px;width:100px"></div></div></div>
       <div class="testimonial skeleton" aria-hidden="true"><div class="sk" style="height:18px;width:110px"></div><div class="sk" style="height:16px"></div><div class="sk" style="height:16px;width:92%"></div><div class="sk" style="height:16px;width:66%"></div><div class="reviewer"><div class="sk" style="width:44px;height:44px;border-radius:50%"></div><div class="sk" style="height:14px;width:100px"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="container faq">
+    <div class="reveal">
+      <h2>Common <span class="accent-text">questions</span></h2>
+      <p class="lead">Need something else? Ask us on WhatsApp.</p>
+    </div>
+    <div class="reveal">
+      <details><summary>How do I place an order?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Tap Order on any gift and fill in the short form, or message us on WhatsApp at 0333-6861680. We confirm the price and delivery date with you before we start.</p></details>
+      <details><summary>Can I choose the colors and design?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Tell us your colors, theme and budget. For pipe cleaner keyrings you can also send a Pinterest picture or your own drawing.</p></details>
+      <details><summary>Where do you deliver?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>We deliver all over Pakistan. We do not deliver cakes or fresh flowers.</p></details>
+      <details><summary>How do I check my order?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>You get a tracking ID after ordering. Use Track Order at the top of this page, or send the ID to us on WhatsApp.</p></details>
+      <details><summary>How is my information used?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Your name, number and address are used only to prepare and deliver your order.</p></details>
     </div>
   </div>
 </section>
@@ -1013,16 +1146,16 @@
         </div>
       </div>
 
-      <form class="contact-form" onsubmit="sendToWhatsApp(event)">
+      <form class="contact-form" data-submit="sendToWhatsApp">
         <h3>Send us a message</h3>
         <div class="form-row">
           <div class="form-group">
             <label for="contact-name">Your name</label>
-            <input type="text" id="contact-name" placeholder="e.g. Sara Ahmed" autocomplete="name">
+            <input type="text" id="contact-name" maxlength="80" placeholder="e.g. Sara Ahmed" autocomplete="name">
           </div>
           <div class="form-group">
             <label for="contact-phone">WhatsApp number</label>
-            <input type="tel" id="contact-phone" placeholder="+92 300 0000000" autocomplete="tel">
+            <input type="tel" id="contact-phone" maxlength="20" placeholder="+92 300 0000000" autocomplete="tel">
           </div>
         </div>
         <div class="form-row">
@@ -1047,7 +1180,7 @@
         </div>
         <div class="form-group">
           <label for="contact-message">Tell us your idea</label>
-          <textarea id="contact-message" placeholder="Theme, colors, budget, anything you have in mind"></textarea>
+          <textarea id="contact-message" maxlength="1000" placeholder="Theme, colors, budget, anything you have in mind"></textarea>
         </div>
         <button type="submit" class="btn btn-primary form-submit sparkle-btn"><i class="ph ph-paper-plane-tilt"></i> Send via WhatsApp</button>
       </form>
@@ -1062,7 +1195,7 @@
     <div class="footer-top">
       <div class="footer-brand">
         <a href="#hero" class="nav-logo"><img src="src/opt/logo-96.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span>Dreamy Gift Studio</span></a>
-        <p>Dreamy gifts for special moments. Customized orders from the heart of Muzaffargarh, Pakistan.</p>
+        <p>Dreamy gifts for special moments. Made in Muzaffargarh, delivered all over Pakistan.</p>
         <div class="social-links">
           <a href="https://www.instagram.com/dreamygift_studio/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
           <a href="https://wa.me/923336861680" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
@@ -1077,6 +1210,9 @@
           <li><a href="#products">Balloon Gift Boxes</a></li>
           <li><a href="#products">Gift Baskets</a></li>
           <li><a href="#products">Premium Bouquets</a></li>
+          <li><a href="#pipe-cleaner">Pipe Cleaner Bouquets</a></li>
+          <li><a href="#pipe-cleaner">Pipe Cleaner Keyrings</a></li>
+          <li><a href="#products">Printing Cards</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1094,16 +1230,17 @@
         <h4>Help</h4>
         <ul>
           <li><a href="https://wa.me/923336861680" target="_blank" rel="noopener">WhatsApp Order</a></li>
-          <li><a href="javascript:void(0)" onclick="openModal('track-modal')">Track Order</a></li>
-          <li><a href="javascript:void(0)" onclick="openModal('review-modal')">Write a Review</a></li>
+          <li><a href="#" data-action="openModal" data-arg="track-modal">Track Order</a></li>
+          <li><a href="#" data-action="openModal" data-arg="review-modal">Write a Review</a></li>
           <li><a href="#contact">Send Message</a></li>
+          <li><a href="#faq">Common questions</a></li>
         </ul>
       </div>
     </div>
     <div class="wordmark reveal" aria-hidden="true">Dreamy Gifts</div>
     <div class="footer-bottom">
       <p>© <span id="year">2026</span> Dreamy Gift Studio, Muzaffargarh, Pakistan. All rights reserved.</p>
-      <a href="javascript:void(0)" onclick="openModal('admin-modal')"><i class="ph ph-shield-check"></i> Admin</a>
+      <a href="#" data-action="openModal" data-arg="admin-modal"><i class="ph ph-shield-check"></i> Admin</a>
     </div>
   </div>
 </footer>
@@ -1115,39 +1252,51 @@
 <!-- 1. Checkout / Order Modal -->
 <div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
   <div class="modal-card">
-    <button class="modal-close" onclick="closeModal('checkout-modal')" aria-label="Close"><i class="ph ph-x"></i></button>
+    <button class="modal-close" data-action="closeModal" data-arg="checkout-modal" aria-label="Close"><i class="ph ph-x"></i></button>
     <h3 class="modal-title" id="checkout-title">Complete your order</h3>
     <p class="modal-subtitle">You are ordering: <strong id="checkout-product-name">Product Name</strong></p>
-    <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)">
+    <form id="checkout-form" data-submit="handleCheckoutSubmit">
       <input type="hidden" id="checkout-product-val">
       <div class="form-group">
         <label for="order-name">Your name</label>
-        <input type="text" id="order-name" required placeholder="e.g. Sara Ahmed" autocomplete="name">
+        <input type="text" id="order-name" required maxlength="80" placeholder="e.g. Sara Ahmed" autocomplete="name">
       </div>
       <div class="form-group">
         <label for="order-phone">WhatsApp number</label>
-        <input type="tel" id="order-phone" required placeholder="e.g. +92 300 1234567" autocomplete="tel">
+        <input type="tel" id="order-phone" required maxlength="20" pattern="[+]?[0-9 ]{10,18}" title="Enter a phone number, for example 0300 1234567" placeholder="e.g. +92 300 1234567" autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="order-qty">Quantity</label>
+          <input type="number" id="order-qty" required min="1" max="100" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label for="order-date">Delivery date</label>
+          <input type="date" id="order-date" required>
+        </div>
       </div>
       <div class="form-group">
-        <label for="order-address">Delivery address (Muzaffargarh City only)</label>
-        <textarea id="order-address" required placeholder="Street address, colony or sector in Muzaffargarh City" style="min-height:84px"></textarea>
+        <label for="order-address">Delivery address (anywhere in Pakistan)</label>
+        <textarea id="order-address" required maxlength="300" placeholder="House, street, area and city" style="min-height:84px"></textarea>
       </div>
       <div class="form-group">
-        <label for="order-instructions">Custom instructions or card text (optional)</label>
-        <textarea id="order-instructions" placeholder="Names to add, chocolate preferences, colors, etc." style="min-height:70px"></textarea>
+        <label for="order-instructions">Colors, design or card text (optional)</label>
+        <textarea id="order-instructions" maxlength="600" placeholder="Names to add, chocolate preferences, colors, etc." style="min-height:70px"></textarea>
       </div>
       <button type="submit" class="btn btn-primary form-submit sparkle-btn">Confirm order and get tracking ID</button>
+      <p class="notice" style="margin-top:14px"><i class="ph ph-info" aria-hidden="true"></i> We do not deliver cakes or fresh flowers.</p>
+      <p class="form-note">We use your details only for this order. The price is confirmed on WhatsApp before we start.</p>
     </form>
 
     <div id="checkout-success" class="success-block" style="display:none;">
       <div class="success-icon"><i class="ph-fill ph-confetti"></i></div>
-      <h3>Order logged successfully!</h3>
+      <h3>One last step</h3>
       <p>Your order tracking ID is:</p>
       <div class="tracking-code" id="success-tracking-id">DGS-XXXX</div>
-      <p>Tap the button below to send your details to our WhatsApp chat. We will verify and confirm your order shortly.</p>
+      <p>Send your order to our WhatsApp chat with the button below. We start only after we receive it there and confirm the price.</p>
       <div class="stack">
         <a id="whatsapp-confirm-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary"><i class="ph ph-whatsapp-logo"></i> Send to WhatsApp Chat</a>
-        <button type="button" onclick="closeModal('checkout-modal')" class="btn btn-ghost">Close window</button>
+        <button type="button" data-action="closeModal" data-arg="checkout-modal" class="btn btn-ghost">Close window</button>
       </div>
     </div>
   </div>
@@ -1156,10 +1305,10 @@
 <!-- 2. Track Order Modal -->
 <div id="track-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="track-title">
   <div class="modal-card">
-    <button class="modal-close" onclick="closeModal('track-modal')" aria-label="Close"><i class="ph ph-x"></i></button>
+    <button class="modal-close" data-action="closeModal" data-arg="track-modal" aria-label="Close"><i class="ph ph-x"></i></button>
     <h3 class="modal-title" id="track-title">Track your order</h3>
     <p class="modal-subtitle">Enter your tracking code to check its status.</p>
-    <form id="track-form" onsubmit="handleTrackSubmit(event)">
+    <form id="track-form" data-submit="handleTrackSubmit">
       <div class="form-group">
         <label for="track-id">Order tracking ID</label>
         <input type="text" id="track-id" required placeholder="e.g. DGS-MZG-1024" style="text-transform:uppercase">
@@ -1179,39 +1328,39 @@
         <p><span>Order date</span> <strong id="track-result-date">-</strong></p>
       </div>
     </div>
-    <div id="track-error" class="inline-error">No order found with this tracking ID. Please check your code and try again.</div>
+    <div id="track-error" role="alert" class="inline-error">No order found with this tracking ID. Please check your code and try again.</div>
   </div>
 </div>
 
 <!-- 3. Review Submission Modal -->
 <div id="review-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="review-title">
   <div class="modal-card">
-    <button class="modal-close" onclick="closeModal('review-modal')" aria-label="Close"><i class="ph ph-x"></i></button>
+    <button class="modal-close" data-action="closeModal" data-arg="review-modal" aria-label="Close"><i class="ph ph-x"></i></button>
     <h3 class="modal-title" id="review-title">Write a review</h3>
     <p class="modal-subtitle">Share your experience with Dreamy Gift Studio.</p>
-    <form id="review-form" onsubmit="handleReviewSubmit(event)">
+    <form id="review-form" data-submit="handleReviewSubmit">
       <div class="form-group">
         <label for="review-author">Your name</label>
-        <input type="text" id="review-author" required placeholder="e.g. Fatima A.">
+        <input type="text" id="review-author" required maxlength="80" placeholder="e.g. Fatima A.">
       </div>
       <div class="form-group">
         <label>Rating</label>
         <div class="rating-stars-select" id="stars-select-container">
-          <span data-star="1" onclick="setRating(1)">★</span>
-          <span data-star="2" onclick="setRating(2)">★</span>
-          <span data-star="3" onclick="setRating(3)">★</span>
-          <span data-star="4" onclick="setRating(4)">★</span>
-          <span data-star="5" class="selected" onclick="setRating(5)">★</span>
+          <span data-star="1" data-action="setRating" data-arg="1">★</span>
+          <span data-star="2" data-action="setRating" data-arg="2">★</span>
+          <span data-star="3" data-action="setRating" data-arg="3">★</span>
+          <span data-star="4" data-action="setRating" data-arg="4">★</span>
+          <span data-star="5" class="selected" data-action="setRating" data-arg="5">★</span>
         </div>
         <input type="hidden" id="review-rating-val" value="5">
       </div>
       <div class="form-group">
         <label for="review-text">Your message</label>
-        <textarea id="review-text" required placeholder="How did you like our service, packaging, flowers or hampers?"></textarea>
+        <textarea id="review-text" required maxlength="1000" placeholder="How did you like our service, packaging, flowers or hampers?"></textarea>
       </div>
       <div class="form-group">
-        <label for="review-photo">Attach a photo (optional)</label>
-        <input type="file" id="review-photo" accept="image/*">
+        <label for="review-photo">Attach a photo (optional, JPG, PNG or WebP up to 3 MB)</label>
+        <input type="file" id="review-photo" accept="image/jpeg,image/png,image/webp">
       </div>
       <button type="submit" id="review-submit-btn" class="btn btn-primary form-submit">Submit Review</button>
     </form>
@@ -1220,7 +1369,7 @@
       <div class="success-icon"><i class="ph-fill ph-heart"></i></div>
       <h3>Thank you!</h3>
       <p>Your review has been submitted for verification. It will appear on our homepage once approved.</p>
-      <div class="stack"><button type="button" onclick="closeModal('review-modal')" class="btn btn-primary">Close window</button></div>
+      <div class="stack"><button type="button" data-action="closeModal" data-arg="review-modal" class="btn btn-primary">Close window</button></div>
     </div>
   </div>
 </div>
@@ -1228,13 +1377,13 @@
 <!-- 4. Admin Dashboard Modal -->
 <div id="admin-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Admin dashboard">
   <div class="modal-card admin-dashboard-card">
-    <button class="modal-close" onclick="closeModal('admin-modal')" aria-label="Close"><i class="ph ph-x"></i></button>
+    <button class="modal-close" data-action="closeModal" data-arg="admin-modal" aria-label="Close"><i class="ph ph-x"></i></button>
 
     <!-- Admin Login Panel -->
     <div id="admin-login-screen" style="max-width: 400px; width:100%; margin: 30px auto 0;">
       <h3 class="modal-title">Admin login</h3>
       <p class="modal-subtitle">Verify admin credentials to access approvals.</p>
-      <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+      <form id="admin-login-form" data-submit="handleAdminLogin">
         <div class="form-group">
           <label for="admin-username">Username</label>
           <input type="text" id="admin-username" required placeholder="Your username" autocomplete="username" autocapitalize="off" spellcheck="false">
@@ -1245,7 +1394,7 @@
         </div>
         <button type="submit" class="btn btn-primary form-submit">Access dashboard</button>
       </form>
-      <div id="admin-login-error" class="inline-error">Invalid administrator credentials. Please check your login details.</div>
+      <div id="admin-login-error" role="alert" class="inline-error">Invalid administrator credentials. Please check your login details.</div>
     </div>
 
     <!-- Admin Controls Panel (Hidden by default) -->
@@ -1255,18 +1404,18 @@
           <h3>Admin portal</h3>
           <p id="admin-logged-in-user"></p>
         </div>
-        <button type="button" onclick="handleAdminLogout()" class="btn btn-ghost btn-sm">Sign out</button>
+        <button type="button" data-action="handleAdminLogout" class="btn btn-ghost btn-sm">Sign out</button>
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" id="reviews-tab-btn" onclick="switchAdminTab('reviews-tab')">Manage Reviews (<span id="count-reviews">-</span>)</button>
-        <button class="admin-tab" id="orders-tab-btn" onclick="switchAdminTab('orders-tab')">Manage Orders (<span id="count-orders">-</span>)</button>
+        <button class="admin-tab active" id="reviews-tab-btn" data-action="switchAdminTab" data-arg="reviews-tab">Manage Reviews (<span id="count-reviews">-</span>)</button>
+        <button class="admin-tab" id="orders-tab-btn" data-action="switchAdminTab" data-arg="orders-tab">Manage Orders (<span id="count-orders">-</span>)</button>
       </div>
 
       <div id="admin-reviews-tab" class="admin-tab-content" style="display:flex; flex-direction:column; flex:1; min-height:0;">
         <div class="admin-filters">
-          <input type="text" id="admin-review-search" placeholder="Search customer reviews" oninput="filterAdminReviews()">
-          <select id="admin-review-status-filter" onchange="filterAdminReviews()">
+          <input type="text" id="admin-review-search" placeholder="Search customer reviews" data-input="filterAdminReviews">
+          <select id="admin-review-status-filter" data-input="filterAdminReviews">
             <option value="pending">Pending approval</option>
             <option value="approved">Approved reviews</option>
             <option value="rejected">Rejected reviews</option>
@@ -1278,8 +1427,8 @@
 
       <div id="admin-orders-tab" class="admin-tab-content" style="display:none; flex-direction:column; flex:1; min-height:0;">
         <div class="admin-filters">
-          <input type="text" id="admin-order-search" placeholder="Search order ID or client name" oninput="filterAdminOrders()">
-          <select id="admin-order-status-filter" onchange="filterAdminOrders()">
+          <input type="text" id="admin-order-search" placeholder="Search order ID or client name" data-input="filterAdminOrders">
+          <select id="admin-order-status-filter" data-input="filterAdminOrders">
             <option value="all">All orders</option>
             <option value="pending">Pending orders</option>
             <option value="confirmed">Confirmed orders</option>
@@ -1296,889 +1445,6 @@
 <!-- WhatsApp Float -->
 <a href="https://wa.me/923336861680" target="_blank" rel="noopener" class="wa-float" aria-label="Order on WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
 
-<script>
-  // =========================================================================
-  // DATABASE & SUPABASE CONFIGURATION
-  // =========================================================================
-
-  // REPLACE these placeholders with your actual Supabase credentials.
-  // Once set, the app will automatically transition from local fallback mode to your live database.
-  const SUPABASE_URL = "https://your-supabase-project-id.supabase.co";
-  const SUPABASE_ANON_KEY = "your-anon-key";
-
-  let supabaseClient = null;
-  let useFallback = true;
-
-  // The Supabase library is only downloaded once real credentials are set,
-  // so visitors don't pay for it while the site runs on local storage.
-  const dbReady = (async () => {
-    if (!SUPABASE_URL || SUPABASE_URL.includes("your-supabase")) return;
-    try {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      useFallback = false;
-      console.log("Supabase connected successfully.");
-    } catch (e) {
-      console.error("Failed to connect to Supabase. Falling back to local storage.", e);
-    }
-  })();
-
-  // Admin login for local-storage mode. Only a SHA-256 hash of the password is kept here.
-  const ADMIN_USERNAME = 'ayesha';
-  const ADMIN_PASSWORD_SHA256 = '0a460bd2dc842f31d1fa0e8d11a75f3021642ed48dadfa892724c35eca8e05e1';
-
-  async function sha256Hex(text) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  const defaultReviews = [
-    { id: 'rev-default-1', name: 'Fatima A.', rating: 5, text: "The gift hamper was absolutely stunning! My wife was in tears of joy. Dreamy Gift Studio truly lives up to their name. Will order again!", status: 'approved', created_at: new Date().toISOString() },
-    { id: 'rev-default-2', name: 'Ahmed K.', rating: 5, text: "Ordered a custom nikah frame and it came out so beautifully. The calligraphy was perfect. Everyone at the event loved it!", status: 'approved', created_at: new Date().toISOString() },
-    { id: 'rev-default-3', name: 'Sara M.', rating: 5, text: "The chocolate bouquet was amazing! Such a unique and thoughtful gift. Fast response on WhatsApp and delivered on time. Highly recommend!", status: 'approved', created_at: new Date().toISOString() }
-  ];
-
-  if (!localStorage.getItem('dg_reviews')) {
-    localStorage.setItem('dg_reviews', JSON.stringify(defaultReviews));
-  }
-  if (!localStorage.getItem('dg_orders')) {
-    localStorage.setItem('dg_orders', JSON.stringify([]));
-  }
-
-  // Escape user-supplied text before it goes into innerHTML
-  function escapeHtml(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
-  // =========================================================================
-  // MOTION & INTERACTION LAYER
-  // =========================================================================
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Delivery date can't be in the past
-  (() => {
-    const d = new Date();
-    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    document.getElementById('contact-date').min = today;
-  })();
-
-  // Reveal on scroll
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); revealObserver.unobserve(e.target); }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObserver.observe(el));
-
-  // Pause hero and ticker loops while they are off screen (saves CPU/battery, smoother scrolling)
-  const loopObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
-  });
-  document.querySelectorAll('#hero, .ticker').forEach(el => loopObserver.observe(el));
-
-  // Nav elevation once the page leaves the top
-  const navWrap = document.getElementById('nav-wrap');
-  new IntersectionObserver(([e]) => navWrap.classList.toggle('is-scrolled', !e.isIntersecting))
-    .observe(document.getElementById('top-sentinel'));
-
-  // Count-up numbers
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      counterObserver.unobserve(e.target);
-      const el = e.target;
-      const target = parseInt(el.dataset.count, 10);
-      if (reduceMotion) { el.textContent = target.toLocaleString('en-US'); return; }
-      const duration = 1600;
-      const start = performance.now();
-      const tick = (now) => {
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-        el.textContent = Math.round(target * eased).toLocaleString('en-US');
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
-
-  // Hero depth parallax following the pointer
-  const hero = document.getElementById('hero');
-  const layers = document.querySelectorAll('#hero-visual .layer');
-  if (!reduceMotion && finePointer) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      layers.forEach(l => {
-        const d = parseFloat(l.dataset.depth);
-        l.style.transform = `translate3d(${-x * d}px, ${-y * d}px, 0)`;
-      });
-    });
-    hero.addEventListener('pointerleave', () => layers.forEach(l => l.style.transform = ''));
-  }
-
-  // Tilt + spotlight on product cards
-  if (!reduceMotion && finePointer) {
-    document.querySelectorAll('.tilt').forEach(card => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--ry', `${(px - 0.5) * 8}deg`);
-        card.style.setProperty('--rx', `${(0.5 - py) * 8}deg`);
-        card.style.setProperty('--sx', `${px * 100}%`);
-        card.style.setProperty('--sy', `${py * 100}%`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
-
-    // Magnetic primary CTA
-    document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        btn.style.setProperty('--mx', `${(e.clientX - r.left - r.width / 2) * 0.25}px`);
-        btn.style.setProperty('--my', `${(e.clientY - r.top - r.height / 2) * 0.35}px`);
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.setProperty('--mx', '0px');
-        btn.style.setProperty('--my', '0px');
-      });
-    });
-  }
-
-  // Sparkle burst when an order/send button is pressed
-  function sparkleBurst(x, y) {
-    if (reduceMotion) return;
-    for (let i = 0; i < 12; i++) {
-      const s = document.createElement('span');
-      s.className = 'burst' + (i % 2 ? ' alt' : '');
-      const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
-      const dist = 40 + Math.random() * 40;
-      s.style.left = x + 'px';
-      s.style.top = y + 'px';
-      s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-      s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 800);
-    }
-  }
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.sparkle-btn');
-    if (btn) sparkleBurst(e.clientX, e.clientY);
-  });
-
-  // Process steps: activate the step crossing the middle of the viewport
-  const steps = [...document.querySelectorAll('#steps .step')];
-  const ring = document.getElementById('ring');
-  const ringIcons = ring ? [...ring.querySelectorAll('i')] : [];
-  const stepsFill = document.getElementById('steps-fill');
-  function setStep(index) {
-    steps.forEach((s, i) => {
-      s.classList.toggle('is-active', i === index);
-      s.classList.toggle('is-done', i < index);
-    });
-    ringIcons.forEach((ic, i) => ic.classList.toggle('is-active', i === index));
-    if (ring) ring.style.setProperty('--p', (index + 1) / steps.length);
-    stepsFill.style.setProperty('--p', steps.length > 1 ? index / (steps.length - 1) : 1);
-  }
-  const stepObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) setStep(steps.indexOf(e.target)); });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(s => stepObserver.observe(s));
-
-  // Gallery: begin loading ~1.5 screens before the section arrives
-  const galleryImgs = document.querySelectorAll('#accordion img[data-src]');
-  const markLoaded = (img) => img.classList.add('is-loaded');
-  const loadGallery = () => galleryImgs.forEach(img => {
-    if (img.src) return;
-    img.addEventListener('load', () => markLoaded(img), { once: true });
-    img.srcset = img.dataset.srcset;
-    img.src = img.dataset.src;
-    if (img.complete && img.naturalWidth) markLoaded(img);
-  });
-  const galleryObserver = new IntersectionObserver((entries) => {
-    if (entries.some(e => e.isIntersecting)) { loadGallery(); galleryObserver.disconnect(); }
-  }, { rootMargin: '1200px 0px' });
-  galleryObserver.observe(document.getElementById('gallery'));
-
-  // Gallery accordion
-  const accItems = document.querySelectorAll('#accordion .acc-item');
-  accItems.forEach(item => {
-    const open = () => accItems.forEach(i => i.classList.toggle('is-open', i === item));
-    item.addEventListener('mouseenter', open);
-    item.addEventListener('focus', open);
-    item.addEventListener('click', open);
-  });
-
-  // WhatsApp form send (generic contact form)
-  function sendToWhatsApp(e) {
-    if (e) e.preventDefault();
-    const name = document.getElementById('contact-name').value || 'Customer';
-    const phone = document.getElementById('contact-phone').value || '';
-    const occasion = document.getElementById('contact-occasion').value || 'Not specified';
-    const dateVal = document.getElementById('contact-date').value;
-    const deliveryDate = dateVal
-      ? new Date(dateVal + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
-      : 'Not specified';
-    const msg = document.getElementById('contact-message').value || '';
-    const text = `Hi Dreamy Gift Studio! 🎁\n\nName: ${name}\nPhone: ${phone}\nOccasion: ${occasion}\nDelivery Date: ${deliveryDate}\n\nMessage: ${msg}`;
-    window.open('https://wa.me/923336861680?text=' + encodeURIComponent(text), '_blank');
-  }
-
-  // Mobile menu
-  function toggleMenu(force) {
-    const open = typeof force === 'boolean' ? force : !document.body.classList.contains('menu-open');
-    document.body.classList.toggle('menu-open', open);
-    document.querySelector('.hamburger').setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-  document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
-
-  // =========================================================================
-  // MODAL MANAGEMENT
-  // =========================================================================
-
-  function openModal(id) {
-    const modal = document.getElementById(id);
-    if (modal) {
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-      const form = modal.querySelector('form');
-      if (form) form.reset();
-
-      const successBlock = modal.querySelector('[id$="-success"]');
-      if (successBlock) successBlock.style.display = 'none';
-      if (form) form.style.display = 'block';
-
-      const errorBlock = modal.querySelector('[id$="-error"]');
-      if (errorBlock) errorBlock.style.display = 'none';
-
-      const resultBlock = modal.querySelector('[id$="-result"]');
-      if (resultBlock) resultBlock.style.display = 'none';
-
-      if (id === 'review-modal') {
-        setRating(5);
-      }
-
-      const firstInput = modal.querySelector('input:not([type="hidden"]), textarea');
-      if (firstInput && finePointer) setTimeout(() => firstInput.focus(), 80);
-    }
-  }
-
-  function closeModal(id) {
-    const modal = document.getElementById(id);
-    if (modal) {
-      modal.classList.remove('active');
-      document.body.style.overflow = '';
-      if (id === 'admin-modal') {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    }
-  }
-
-  // Close on backdrop click or Escape
-  document.querySelectorAll('.modal-overlay').forEach(overlay => {
-    overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) closeModal(overlay.id); });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    const open = document.querySelector('.modal-overlay.active');
-    if (open) closeModal(open.id);
-    else if (document.body.classList.contains('menu-open')) toggleMenu(false);
-  });
-
-  function setRating(rating) {
-    const container = document.getElementById('stars-select-container');
-    if (container) {
-      container.querySelectorAll('span').forEach(s => {
-        s.classList.toggle('selected', parseInt(s.getAttribute('data-star')) <= rating);
-      });
-      document.getElementById('review-rating-val').value = rating;
-    }
-  }
-
-  const starsContainer = document.getElementById('stars-select-container');
-  if (starsContainer) {
-    const stars = starsContainer.querySelectorAll('span');
-    stars.forEach(s => {
-      s.addEventListener('mouseenter', () => {
-        const hoverVal = parseInt(s.getAttribute('data-star'));
-        stars.forEach(st => st.classList.toggle('hovered', parseInt(st.getAttribute('data-star')) <= hoverVal));
-      });
-      s.addEventListener('mouseleave', () => stars.forEach(st => st.classList.remove('hovered')));
-    });
-  }
-
-  // =========================================================================
-  // CLIENT-SIDE ORDER FLOW
-  // =========================================================================
-
-  function openCheckoutModal(productName) {
-    openModal('checkout-modal');
-    document.getElementById('checkout-product-name').innerText = productName;
-    document.getElementById('checkout-product-val').value = productName;
-  }
-
-  async function handleCheckoutSubmit(e) {
-    await dbReady;
-    e.preventDefault();
-    const productName = document.getElementById('checkout-product-val').value;
-    const name = document.getElementById('order-name').value;
-    const phone = document.getElementById('order-phone').value;
-    const address = document.getElementById('order-address').value;
-    const instructions = document.getElementById('order-instructions').value;
-
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const trackingId = `DGS-MZG-${randomCode}`;
-
-    const orderData = {
-      id: trackingId,
-      customer_name: name,
-      whatsapp_number: phone,
-      address: address,
-      items: [productName],
-      custom_instructions: instructions,
-      total_price: 0,
-      status: 'pending'
-    };
-
-    let success = false;
-
-    if (useFallback) {
-      const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-      localOrders.push({ ...orderData, created_at: new Date().toISOString() });
-      localStorage.setItem('dg_orders', JSON.stringify(localOrders));
-      success = true;
-    } else {
-      const { error } = await supabaseClient.from('orders').insert([orderData]);
-      if (!error) {
-        success = true;
-      } else {
-        console.error("Supabase Order Insert Error: ", error);
-        alert("Failed to submit order. Please try again.");
-      }
-    }
-
-    if (success) {
-      const wsMessage = `Hi Dreamy Gift Studio! 🎁\n\nI just placed an order on your website!\n\n*Order Details*:\n- *Order ID:* ${trackingId}\n- *Product:* ${productName}\n- *Name:* ${name}\n- *WhatsApp:* ${phone}\n- *Address:* ${address}\n- *Instructions:* ${instructions || 'None'}\n\nPlease confirm my order. Thank you!`;
-      const wsUrl = `https://wa.me/923336861680?text=${encodeURIComponent(wsMessage)}`;
-
-      document.getElementById('checkout-form').style.display = 'none';
-      document.getElementById('checkout-success').style.display = 'block';
-      document.getElementById('success-tracking-id').innerText = trackingId;
-      document.getElementById('whatsapp-confirm-btn').href = wsUrl;
-    }
-  }
-
-  // =========================================================================
-  // ORDER TRACKING
-  // =========================================================================
-
-  async function handleTrackSubmit(e) {
-    await dbReady;
-    e.preventDefault();
-    const trackIdInput = document.getElementById('track-id').value.trim().toUpperCase();
-    const resultBlock = document.getElementById('track-result');
-    const errorBlock = document.getElementById('track-error');
-
-    resultBlock.style.display = 'none';
-    errorBlock.style.display = 'none';
-
-    let order = null;
-
-    if (useFallback) {
-      const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-      order = localOrders.find(o => o.id.toUpperCase() === trackIdInput);
-    } else {
-      const { data, error } = await supabaseClient.from('orders').select('*').eq('id', trackIdInput).single();
-      if (!error) order = data;
-    }
-
-    if (order) {
-      document.getElementById('track-result-id').innerText = order.id;
-
-      const statusBadge = document.getElementById('track-result-status');
-      statusBadge.innerText = order.status;
-      statusBadge.className = `status-badge status-${order.status}`;
-
-      document.getElementById('track-result-name').innerText = order.customer_name;
-      document.getElementById('track-result-items').innerText = order.items.join(', ');
-      document.getElementById('track-result-total').innerText = order.total_price > 0 ? `Rs. ${order.total_price}` : "Custom / price varies";
-
-      const orderDate = new Date(order.created_at);
-      document.getElementById('track-result-date').innerText = orderDate.toLocaleDateString() + ' ' + orderDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-
-      resultBlock.style.display = 'block';
-    } else {
-      errorBlock.style.display = 'block';
-    }
-  }
-
-  // =========================================================================
-  // CLIENT REVIEWS SUBMISSION
-  // =========================================================================
-
-  async function handleReviewSubmit(e) {
-    await dbReady;
-    e.preventDefault();
-
-    const submitBtn = document.getElementById('review-submit-btn');
-    submitBtn.innerText = "Submitting...";
-    submitBtn.disabled = true;
-
-    const author = document.getElementById('review-author').value;
-    const rating = parseInt(document.getElementById('review-rating-val').value);
-    const reviewText = document.getElementById('review-text').value;
-    const photoFile = document.getElementById('review-photo').files[0];
-
-    let photoUrl = null;
-
-    if (photoFile) {
-      if (useFallback) {
-        photoUrl = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.readAsDataURL(photoFile);
-        });
-      } else {
-        const fileExt = photoFile.name.split('.').pop();
-        const fileName = `${Date.now()}_review.${fileExt}`;
-        const { error: uploadError } = await supabaseClient.storage
-          .from('review-photos')
-          .upload(fileName, photoFile);
-
-        if (!uploadError) {
-          const { data } = supabaseClient.storage.from('review-photos').getPublicUrl(fileName);
-          photoUrl = data.publicUrl;
-        } else {
-          console.error("Photo upload failed: ", uploadError);
-        }
-      }
-    }
-
-    const reviewData = {
-      name: author,
-      rating: rating,
-      text: reviewText,
-      photo_url: photoUrl,
-      status: 'pending'
-    };
-
-    let success = false;
-
-    if (useFallback) {
-      const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-      localReviews.push({ id: `rev-${Date.now()}`, created_at: new Date().toISOString(), ...reviewData });
-      localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
-      success = true;
-    } else {
-      const { error } = await supabaseClient.from('reviews').insert([reviewData]);
-      if (!error) success = true;
-    }
-
-    submitBtn.innerText = "Submit Review";
-    submitBtn.disabled = false;
-
-    if (success) {
-      document.getElementById('review-form').style.display = 'none';
-      document.getElementById('review-success').style.display = 'block';
-    } else {
-      alert("Failed to submit review. Please try again.");
-    }
-  }
-
-  // =========================================================================
-  // TESTIMONIALS SLIDER LOADER
-  // =========================================================================
-
-  let sliderInterval = null;
-
-  function starsMarkup(rating) {
-    let html = '';
-    for (let i = 1; i <= 5; i++) html += `<i class="ph-fill ph-star${i > rating ? ' off' : ''}"></i>`;
-    return html;
-  }
-
-  async function loadApprovedTestimonials() {
-    await dbReady;
-    const sliderContainer = document.querySelector('.testimonials-slider');
-    if (!sliderContainer) return;
-
-    let reviews = [];
-
-    if (useFallback) {
-      const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-      reviews = localReviews.filter(r => r.status === 'approved');
-    } else {
-      const { data, error } = await supabaseClient.from('reviews').select('*').eq('status', 'approved').order('created_at', { ascending: false });
-      if (!error) reviews = data;
-    }
-
-    sliderContainer.innerHTML = '';
-
-    if (reviews.length === 0) {
-      reviews = defaultReviews;
-    }
-
-    reviews.forEach(review => {
-      const rating = Math.max(1, Math.min(5, parseInt(review.rating) || 5));
-      const name = escapeHtml(review.name);
-      const avatarHtml = review.photo_url
-        ? `<img src="${escapeHtml(review.photo_url)}" class="testimonial-img" alt="${name}">`
-        : `<span class="avatar">${escapeHtml(String(review.name || '?').charAt(0))}</span>`;
-
-      const card = document.createElement('article');
-      card.className = 'testimonial';
-      card.innerHTML = `
-        <div class="stars" aria-label="${rating} out of 5 stars">${starsMarkup(rating)}</div>
-        <p class="quote">“${escapeHtml(review.text)}”</p>
-        <div class="reviewer">
-          ${avatarHtml}
-          <div><strong>${name}</strong><span>Dreamy Gift customer</span></div>
-        </div>
-      `;
-      sliderContainer.appendChild(card);
-    });
-
-    initSlider();
-  }
-
-  function initSlider() {
-    const slider = document.querySelector('.testimonials-slider');
-    const prevBtn = document.querySelector('.prev-btn');
-    const nextBtn = document.querySelector('.next-btn');
-
-    if (sliderInterval) clearInterval(sliderInterval);
-
-    if (slider && prevBtn && nextBtn) {
-      const newPrev = prevBtn.cloneNode(true);
-      const newNext = nextBtn.cloneNode(true);
-      prevBtn.parentNode.replaceChild(newPrev, prevBtn);
-      nextBtn.parentNode.replaceChild(newNext, nextBtn);
-
-      const step = () => {
-        const card = slider.querySelector('.testimonial');
-        return card ? card.offsetWidth + 20 : 320;
-      };
-
-      newPrev.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: 'smooth' }));
-      newNext.addEventListener('click', () => slider.scrollBy({ left: step(), behavior: 'smooth' }));
-
-      if (reduceMotion) return;
-
-      const startAutoplay = () => {
-        clearInterval(sliderInterval);
-        sliderInterval = setInterval(() => {
-          if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
-            slider.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            slider.scrollBy({ left: step(), behavior: 'smooth' });
-          }
-        }, 4500);
-      };
-
-      startAutoplay();
-
-      slider.onmouseenter = () => clearInterval(sliderInterval);
-      slider.onmouseleave = startAutoplay;
-      slider.ontouchstart = () => clearInterval(sliderInterval);
-    }
-  }
-
-  // =========================================================================
-  // ADMIN MANAGEMENT PANEL
-  // =========================================================================
-
-  let adminSession = null;
-  let allReviews = [];
-  let allOrders = [];
-
-  function switchAdminTab(tabName) {
-    document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
-
-    if (tabName === 'reviews-tab') {
-      document.getElementById('admin-reviews-tab').style.display = 'flex';
-      document.getElementById('reviews-tab-btn').classList.add('active');
-    } else {
-      document.getElementById('admin-orders-tab').style.display = 'flex';
-      document.getElementById('orders-tab-btn').classList.add('active');
-    }
-  }
-
-  async function handleAdminLogin(e) {
-    await dbReady;
-    e.preventDefault();
-    const username = document.getElementById('admin-username').value.trim();
-    const password = document.getElementById('admin-password').value;
-    const errorBlock = document.getElementById('admin-login-error');
-
-    errorBlock.style.display = 'none';
-    let loggedIn = false;
-
-    if (useFallback) {
-      if (username.toLowerCase() === ADMIN_USERNAME && await sha256Hex(password) === ADMIN_PASSWORD_SHA256) {
-        adminSession = { email: username };
-        loggedIn = true;
-      }
-    } else {
-      // Supabase accounts sign in with the email address typed into the username field
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email: username, password });
-      if (!error) {
-        adminSession = data.session.user;
-        loggedIn = true;
-      }
-    }
-
-    if (loggedIn) {
-      document.getElementById('admin-login-screen').style.display = 'none';
-      document.getElementById('admin-dashboard-screen').style.display = 'flex';
-      document.getElementById('admin-logged-in-user').innerText = `Logged in as ${adminSession.email}`;
-      await loadAdminData();
-    } else {
-      errorBlock.style.display = 'block';
-    }
-  }
-
-  async function loadAdminData() {
-    await dbReady;
-    if (useFallback) {
-      allReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-      allOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-    } else {
-      const { data: revData, error: revErr } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false });
-      if (!revErr) allReviews = revData;
-
-      const { data: ordData, error: ordErr } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
-      if (!ordErr) allOrders = ordData;
-    }
-
-    document.getElementById('count-reviews').innerText = allReviews.filter(r => r.status === 'pending').length;
-    document.getElementById('count-orders').innerText = allOrders.filter(o => o.status === 'pending').length;
-
-    renderAdminReviews();
-    renderAdminOrders();
-  }
-
-  function renderAdminReviews() {
-    const container = document.getElementById('admin-reviews-list');
-    const searchVal = document.getElementById('admin-review-search').value.toLowerCase();
-    const statusVal = document.getElementById('admin-review-status-filter').value;
-
-    container.innerHTML = '';
-
-    const filtered = allReviews.filter(r => {
-      const matchesSearch = r.name.toLowerCase().includes(searchVal) || r.text.toLowerCase().includes(searchVal);
-      const matchesStatus = (statusVal === 'all') || (r.status === statusVal);
-      return matchesSearch && matchesStatus;
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state"><i class="ph ph-chat-centered-text"></i>No reviews here yet. New submissions will show up as pending.</div>`;
-      return;
-    }
-
-    filtered.forEach(rev => {
-      const card = document.createElement('div');
-      card.className = 'admin-item-card';
-      const id = escapeHtml(rev.id);
-
-      let photoPreview = '';
-      if (rev.photo_url) {
-        const url = escapeHtml(rev.photo_url);
-        photoPreview = `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" class="review-photo-preview" alt="Customer review attachment"></a>`;
-      }
-
-      let actions = '';
-      if (rev.status === 'pending') {
-        actions = `
-          <button class="btn-approve" onclick="updateReviewStatus('${id}', 'approved')">Approve</button>
-          <button class="btn-reject" onclick="updateReviewStatus('${id}', 'rejected')">Reject</button>
-        `;
-      } else if (rev.status === 'approved') {
-        actions = `<button class="btn-reject" onclick="updateReviewStatus('${id}', 'rejected')">Reject</button>`;
-      } else {
-        actions = `<button class="btn-approve" onclick="updateReviewStatus('${id}', 'approved')">Approve</button>`;
-      }
-      actions += `<button class="btn-delete" onclick="deleteReview('${id}')">Delete</button>`;
-
-      const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
-      const dateStr = new Date(rev.created_at).toLocaleDateString();
-      const badge = rev.status === 'approved' ? 'delivered' : (rev.status === 'pending' ? 'pending' : 'cancelled');
-
-      card.innerHTML = `
-        <div class="admin-item-details">
-          <div>
-            <strong>${escapeHtml(rev.name)}</strong> <span class="muted">(${dateStr})</span>
-            <div style="color:var(--accent); margin:4px 0;">${stars}</div>
-          </div>
-          <p>“${escapeHtml(rev.text)}”</p>
-          ${photoPreview}
-          <div style="margin-top:6px;"><span class="status-badge status-${badge}">${escapeHtml(rev.status)}</span></div>
-        </div>
-        <div class="admin-item-actions">${actions}</div>
-      `;
-      container.appendChild(card);
-    });
-  }
-
-  function renderAdminOrders() {
-    const container = document.getElementById('admin-orders-list');
-    const searchVal = document.getElementById('admin-order-search').value.toLowerCase();
-    const statusVal = document.getElementById('admin-order-status-filter').value;
-
-    container.innerHTML = '';
-
-    const filtered = allOrders.filter(o => {
-      const matchesSearch = o.id.toLowerCase().includes(searchVal) || o.customer_name.toLowerCase().includes(searchVal);
-      const matchesStatus = (statusVal === 'all') || (o.status === statusVal);
-      return matchesSearch && matchesStatus;
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state"><i class="ph ph-package"></i>No orders match this filter yet.</div>`;
-      return;
-    }
-
-    filtered.forEach(ord => {
-      const card = document.createElement('div');
-      card.className = 'admin-item-card';
-      const id = escapeHtml(ord.id);
-      const dateStr = new Date(ord.created_at).toLocaleDateString();
-
-      const options = ['pending', 'confirmed', 'delivered', 'cancelled'].map(s =>
-        `<option value="${s}" ${ord.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`
-      ).join('');
-
-      card.innerHTML = `
-        <div class="admin-item-details">
-          <div><strong style="color:var(--accent); font-size:1.05rem;">${id}</strong> <span class="muted">(${dateStr})</span></div>
-          <div style="display:grid; gap:4px; margin-top:6px;">
-            <p><strong>Customer:</strong> ${escapeHtml(ord.customer_name)} (${escapeHtml(ord.whatsapp_number)})</p>
-            <p><strong>Address:</strong> ${escapeHtml(ord.address)}</p>
-            <p><strong>Products:</strong> ${escapeHtml((ord.items || []).join(', '))}</p>
-            <p><strong>Instructions:</strong> ${escapeHtml(ord.custom_instructions || 'None')}</p>
-          </div>
-        </div>
-        <div class="admin-status">
-          <label>Update status</label>
-          <select onchange="updateOrderStatus('${id}', this.value)">${options}</select>
-        </div>
-      `;
-      container.appendChild(card);
-    });
-  }
-
-  async function updateReviewStatus(id, newStatus) {
-    await dbReady;
-    let success = false;
-    if (useFallback) {
-      const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-      const rev = localReviews.find(r => r.id === id);
-      if (rev) {
-        rev.status = newStatus;
-        localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
-        success = true;
-      }
-    } else {
-      const { error } = await supabaseClient.from('reviews').update({ status: newStatus }).eq('id', id);
-      if (!error) success = true;
-    }
-
-    if (success) {
-      await loadAdminData();
-      await loadApprovedTestimonials();
-    }
-  }
-
-  async function deleteReview(id) {
-    await dbReady;
-    if (!confirm("Are you sure you want to permanently delete this review?")) return;
-
-    let success = false;
-    if (useFallback) {
-      const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-      const index = localReviews.findIndex(r => r.id === id);
-      if (index > -1) {
-        localReviews.splice(index, 1);
-        localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
-        success = true;
-      }
-    } else {
-      const { error } = await supabaseClient.from('reviews').delete().eq('id', id);
-      if (!error) success = true;
-    }
-
-    if (success) {
-      await loadAdminData();
-      await loadApprovedTestimonials();
-    }
-  }
-
-  async function updateOrderStatus(id, newStatus) {
-    await dbReady;
-    let success = false;
-    if (useFallback) {
-      const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-      const ord = localOrders.find(o => o.id === id);
-      if (ord) {
-        ord.status = newStatus;
-        localStorage.setItem('dg_orders', JSON.stringify(localOrders));
-        success = true;
-      }
-    } else {
-      const { error } = await supabaseClient.from('orders').update({ status: newStatus }).eq('id', id);
-      if (!error) success = true;
-    }
-
-    if (success) {
-      await loadAdminData();
-    }
-  }
-
-  async function handleAdminLogout() {
-    await dbReady;
-    if (!useFallback) {
-      await supabaseClient.auth.signOut();
-    }
-    adminSession = null;
-    document.getElementById('admin-dashboard-screen').style.display = 'none';
-    document.getElementById('admin-login-screen').style.display = 'block';
-  }
-
-  function filterAdminReviews() { renderAdminReviews(); }
-  function filterAdminOrders() { renderAdminOrders(); }
-
-  // =========================================================================
-  // ON PAGE LOAD
-  // =========================================================================
-
-  window.addEventListener('DOMContentLoaded', async () => {
-    await loadApprovedTestimonials();
-    if (window.location.hash === '#admin') {
-      openModal('admin-modal');
-    }
-  });
-
-  window.addEventListener('hashchange', () => {
-    if (window.location.hash === '#admin') {
-      openModal('admin-modal');
-    }
-  });
-</script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

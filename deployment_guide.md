@@ -69,7 +69,7 @@ You can access your Admin Panel by visiting:
 By default, the website runs in **Local Fallback Mode** which stores all orders and reviews inside the browser's `localStorage`. This allows you to test the entire client ordering, review submission, and admin dashboard workflows immediately without any database setup!
 
 Once you are ready to connect a live database:
-1. Open the [index.html](file:///d:/Projects/Dreamy%20Gift%20Studio%20Website/index.html) file.
-2. Scroll to the `<script>` tag at the bottom (around line 1318).
-3. Replace the `SUPABASE_URL` and `SUPABASE_ANON_KEY` placeholders with your actual keys from your Supabase dashboard settings.
+1. Follow [database_setup.md](database_setup.md) first.
+2. Open [js/app.js](js/app.js) and find `SUPABASE_URL` near the top.
+3. Replace the `SUPABASE_URL` and `SUPABASE_ANON_KEY` placeholders with your project URL and publishable (anon) key.
 4. Save, commit, and run `git push` to deploy it live!
