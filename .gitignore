@@ -3,3 +3,6 @@ business/
 .claude/
 node_modules/
 .env
+
+# Original customer photos, kept on this computer only
+Images/

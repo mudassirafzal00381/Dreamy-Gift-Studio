@@ -11,9 +11,9 @@
   <meta property="og:title" content="Dreamy Gift Studio | Customized Gifts in Pakistan">
   <meta property="og:description" content="Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers. Made to order in Muzaffargarh, delivered all over Pakistan.">
   <meta property="og:url" content="https://dreamy-gift-studio.netlify.app/">
-  <meta property="og:image" content="https://dreamy-gift-studio.netlify.app/src/og-image.jpg">
+  <meta property="og:image" content="https://dreamy-gift-studio.netlify.app/src/og-image-2.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Dreamy Gift Studio", "url": "https://dreamy-gift-studio.netlify.app/", "image": "https://dreamy-gift-studio.netlify.app/src/og-image.jpg", "telephone": "+923336861680", "description": "Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers from Muzaffargarh, Pakistan.", "address": {"@type": "PostalAddress", "addressLocality": "Muzaffargarh", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "PK", "sameAs": ["https://www.instagram.com/dreamygift_studio/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Dreamy Gift Studio", "url": "https://dreamy-gift-studio.netlify.app/", "image": "https://dreamy-gift-studio.netlify.app/src/og-image-2.jpg", "telephone": "+923336861680", "description": "Customized gifts, surprise packages, bouquets, baskets, gift boxes, printing cards and handmade flowers from Muzaffargarh, Pakistan.", "address": {"@type": "PostalAddress", "addressLocality": "Muzaffargarh", "addressRegion": "Punjab", "addressCountry": "PK"}, "areaServed": "PK", "sameAs": ["https://www.instagram.com/dreamygift_studio/"]}</script>
   <meta name="theme-color" content="#f4f8ff">
   <meta name="color-scheme" content="only light">
   <script>document.documentElement.classList.add('js');</script>
@@ -341,7 +341,7 @@
        PRODUCTS
        ================================================================ */
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(32px, 5vw, 56px); flex-wrap: wrap; }
-    .p-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 290px; gap: 18px; }
+    .p-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 365px; grid-auto-flow: dense; gap: 18px; }
     .p-card {
       --rx: 0deg; --ry: 0deg; --sx: 50%; --sy: 50%;
       position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--bg-2);
@@ -354,7 +354,7 @@
     .p-card:hover img { transform: scale(1.07); }
     .p-card::before {
       content: ''; position: absolute; inset: 0; z-index: -1;
-      background: linear-gradient(180deg, transparent 38%, rgba(8,14,40,0.82) 100%);
+      background: linear-gradient(180deg, transparent 56%, rgba(8,14,40,0.8) 100%);
     }
     .p-card::after {
       content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
@@ -377,17 +377,17 @@
     .p-order:active { transform: scale(0.96); }
     .p-lg { grid-column: span 2; grid-row: span 2; }
     .p-lg .p-body h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
-    .p-new { grid-column: span 2; grid-row: span 2; }
-    .p-new img { object-position: 50% 40%; }
-    .p-new .p-body p { grid-template-rows: 1fr; }
-    .p-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--surface); border: 1px solid var(--line); }
+    .p-right { grid-column: 3 / span 2; }
+    .p-wide { grid-column: span 2; display: grid; grid-template-columns: 292px 1fr; background: var(--surface); border: 1px solid var(--line); }
     .p-wide::before { display: none; }
     .p-wide .p-media { position: relative; overflow: hidden; }
     .p-wide .p-media img { z-index: 0; }
-    .p-wide .p-body { position: relative; color: var(--ink); flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 4vw, 48px); }
-    .p-wide .p-body h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); }
+    .p-wide .p-body { position: relative; color: var(--ink); flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(22px, 2.6vw, 34px); }
+    .p-wide .p-body h3 { font-size: clamp(1.5rem, 2.2vw, 1.8rem); }
     .p-wide .p-body p { color: var(--ink-2); grid-template-rows: 1fr; font-size: 1rem; }
     .p-wide .p-order { background: var(--accent); color: var(--on-accent); margin-top: 18px; }
+    .photo-note { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--ink-2); font-size: 0.92rem; }
+    .photo-note + .custom-strip { margin-top: 18px; }
     .p-wide .p-order:hover { background: var(--accent-2); }
 
     /* ================================================================
@@ -641,9 +641,8 @@
     /* ---------- Pipe cleaner collection ---------- */
     .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .pc-card { display: flex; flex-direction: column; border-radius: var(--r-card); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
-    .pc-media { aspect-ratio: 1 / 1.05; overflow: hidden; }
-    .pc-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 1s var(--ease); }
-    .pc-card:last-child .pc-media img { object-position: 50% 73%; }
+    .pc-media { aspect-ratio: 4 / 5; overflow: hidden; }
+    .pc-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 1s var(--ease); }
     .pc-card:hover .pc-media img { transform: scale(1.04); }
     .pc-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
     .pc-body h3 { font-size: 1.35rem; letter-spacing: -0.02em; }
@@ -687,10 +686,9 @@
        ================================================================ */
     @media (max-width: 1080px) {
       .nav-links a { padding: 8px 10px; }
-      .p-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 280px; }
+      .p-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(340px, 56vw, 560px); }
       .p-lg { grid-column: span 2; grid-row: span 2; }
-      .p-wide { grid-column: span 2; }
-      .p-new { grid-column: span 1; }
+      .p-wide { grid-column: span 2; grid-template-columns: 1.1fr 1fr; }
       .pc-designs ul { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 900px) {
@@ -716,19 +714,21 @@
       .footer-brand { grid-column: 1 / -1; }
       .accordion { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
       .accordion::-webkit-scrollbar { display: none; }
-      .acc-item, .acc-item.is-open { flex: 0 0 76%; height: 440px; scroll-snap-align: center; }
+      .acc-item, .acc-item.is-open { flex: 0 0 min(76%, 370px); height: 450px; scroll-snap-align: center; }
       .acc-item img { filter: none; }
     }
     @media (max-width: 600px) {
       .pc-grid { grid-template-columns: 1fr; }
       .pc-designs ul { grid-template-columns: repeat(2, 1fr); }
       .pc-actions, .pc-actions .btn { width: 100%; }
-      .p-grid { grid-template-columns: 1fr; grid-auto-rows: 340px; }
-      .p-lg, .p-wide, .p-new { grid-column: auto; grid-row: auto; }
+      .p-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .p-card:not(.p-wide) { height: 112vw; }
+      .p-lg, .p-wide { grid-column: auto; grid-row: auto; }
       .faq { grid-template-columns: 1fr; }
       .p-lg { grid-row: span 1; }
-      .p-wide { grid-template-columns: 1fr; grid-template-rows: 200px auto; height: auto; }
-      .p-grid .p-wide { grid-row: span 2; }
+      .p-wide { grid-template-columns: 1fr; grid-template-rows: 112vw auto; height: auto; }
+
+      .p-grid .p-wide { grid-row: auto; }
       .p-body p { grid-template-rows: 1fr; }
       .bento { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
@@ -812,10 +812,10 @@
         <div class="arch"><img src="src/opt/hero-basket-600.webp" srcset="src/opt/hero-basket-600.webp 600w, src/opt/hero-basket-1000.webp 1000w" sizes="(max-width: 900px) 360px, 460px" width="1178" height="1335" alt="Chocolate gift basket wrapped in tulle with a blue satin bow" fetchpriority="high"></div>
       </div>
       <div class="layer orb-a-layer" data-depth="26">
-        <div class="pop" style="--delay:1s"><div class="orb floaty"><img src="src/opt/p-roses-400.webp" srcset="src/opt/p-roses-400.webp 400w, src/opt/p-roses-700.webp 700w" sizes="190px" width="400" height="400" alt="Red rose bouquet" decoding="async"></div></div>
+        <div class="pop" style="--delay:1s"><div class="orb floaty"><img src="src/opt/hd-round-blue-tulips-480.webp" width="480" height="480" alt="Blue pipe cleaner tulip bouquet" decoding="async"></div></div>
       </div>
       <div class="layer orb-b-layer" data-depth="20">
-        <div class="pop" style="--delay:1.15s"><div class="orb floaty slow"><img src="src/opt/p-balloon-400.webp" srcset="src/opt/p-balloon-400.webp 400w, src/opt/p-balloon-700.webp 700w" sizes="160px" width="400" height="400" alt="Balloon gift box" decoding="async"></div></div>
+        <div class="pop" style="--delay:1.15s"><div class="orb floaty slow"><img src="src/opt/hd-round-balloon-box-480.webp" width="480" height="480" alt="Red balloon gift box" decoding="async"></div></div>
       </div>
       <div class="layer badge-layer" data-depth="16">
         <div class="pop" style="--delay:1.3s">
@@ -918,85 +918,124 @@
     <div class="chips makes reveal" role="group" aria-label="What we make"><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Customized Gifts">Customized Gifts</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Surprise Packages">Surprise Packages</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Bouquets">Bouquets</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Baskets">Baskets</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Gift Boxes">Gift Boxes</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Printing Cards">Printing Cards</button><button type="button" class="chip" data-action="openCheckoutModal" data-arg="Handmade Flowers">Handmade Flowers</button></div>
 
     <div class="p-grid">
-      <article class="p-card p-lg reveal-scale tilt">
-        <img src="src/opt/p-beauty-600.webp" srcset="src/opt/p-beauty-600.webp 600w, src/opt/p-beauty-1100.webp 1100w" sizes="(max-width: 1080px) 92vw, 610px" width="1100" height="1100" alt="Beauty gift hamper" loading="lazy" decoding="async">
+      <article class="p-card p-lg reveal-scale tilt" style="--d:0">
+        <img src="src/opt/hd-red-basket-800.webp" srcset="src/opt/hd-red-basket-480.webp 480w, src/opt/hd-red-basket-800.webp 800w, src/opt/hd-red-basket-1200.webp 1200w" sizes="(max-width: 1080px) 92vw, 610px" width="800" height="1000" alt="Red gift basket with chocolates, biscuits and snacks" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
-            <h3>Beauty Gift Hamper</h3>
-            <p><span>Face masks, nail art, hair bows, earrings and more, curated and beautifully wrapped.</span></p>
+            <h3>Gift Baskets</h3>
+            <p><span>Chocolates, biscuits and snacks in a woven basket, tied up with a red net and satin ribbon.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Beauty Gift Hamper">Order <i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Gift Baskets" aria-label="Order Gift Baskets">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:1">
-        <img src="src/opt/p-roses-400.webp" srcset="src/opt/p-roses-400.webp 400w, src/opt/p-roses-700.webp 700w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="700" height="700" alt="Red roses graduation bouquet" loading="lazy" decoding="async">
-        <div class="p-body">
-          <div>
-            <h3>Flower Bouquets</h3>
-            <p><span>Red roses with caps, tiaras and ribbons for big celebrations.</span></p>
-          </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Flower Bouquets" aria-label="Order Flower Bouquets"><i class="ph ph-arrow-up-right"></i></button>
-        </div>
-      </article>
-      <article class="p-card reveal-scale tilt" style="--d:2">
-        <img src="src/opt/p-money-400.webp" srcset="src/opt/p-money-400.webp 400w, src/opt/p-money-700.webp 700w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="700" height="700" alt="Money bouquet with notes folded into roses" loading="lazy" decoding="async">
+        <img src="src/opt/hd-money-bouquet-800.webp" srcset="src/opt/hd-money-bouquet-480.webp 480w, src/opt/hd-money-bouquet-800.webp 800w, src/opt/hd-money-bouquet-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Money bouquet of folded notes with pink and white flowers in black wrap" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
             <h3>Money Bouquets</h3>
-            <p><span>Real notes folded into roses. Luxurious and unforgettable.</span></p>
+            <p><span>Real notes folded by hand, with flowers and a red bow.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Money Bouquets" aria-label="Order Money Bouquets"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Money Bouquets" aria-label="Order Money Bouquets"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
-      <article class="p-card reveal-scale tilt" style="--d:3">
-        <img src="src/opt/p-balloon-400.webp" srcset="src/opt/p-balloon-400.webp 400w, src/opt/p-balloon-700.webp 700w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="700" height="700" alt="Hot air balloon style gift box" loading="lazy" decoding="async">
+      <article class="p-card reveal-scale tilt" style="--d:2">
+        <img src="src/opt/hd-balloon-box-800.webp" srcset="src/opt/hd-balloon-box-480.webp 480w, src/opt/hd-balloon-box-800.webp 800w, src/opt/hd-balloon-box-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Red balloon gift box filled with chocolates and snacks" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
             <h3>Balloon Gift Boxes</h3>
             <p><span>Hot air balloon boxes filled with chocolates and snacks.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Balloon Gift Boxes" aria-label="Order Balloon Gift Boxes"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Balloon Gift Boxes" aria-label="Order Balloon Gift Boxes"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card reveal-scale tilt" style="--d:3">
+        <img src="src/opt/hd-roses-bouquet-800.webp" srcset="src/opt/hd-roses-bouquet-480.webp 480w, src/opt/hd-roses-bouquet-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Red roses graduation bouquet" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Flower Bouquets</h3>
+            <p><span>Red roses with caps, tiaras and ribbons for big celebrations.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Flower Bouquets" aria-label="Order Flower Bouquets"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
       <article class="p-card reveal-scale tilt" style="--d:4">
-        <img src="src/opt/p-snack-400.webp" srcset="src/opt/p-snack-400.webp 400w, src/opt/p-snack-700.webp 700w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="700" height="700" alt="Snack gift basket tied with tulle" loading="lazy" decoding="async">
+        <img src="src/opt/hd-beauty-hamper-800.webp" srcset="src/opt/hd-beauty-hamper-480.webp 480w, src/opt/hd-beauty-hamper-800.webp 800w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Beauty gift hamper with sheet mask, nail art, bow and earrings" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
-            <h3>Gift Baskets</h3>
-            <p><span>Chocolates, chips and snacks tied up with tulle ribbons.</span></p>
+            <h3>Beauty Gift Hamper</h3>
+            <p><span>Face masks, nail art, hair bows, earrings and more, beautifully wrapped.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Gift Baskets" aria-label="Order Gift Baskets"><i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Beauty Gift Hamper" aria-label="Order Beauty Gift Hamper"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
-      <article class="p-card p-new reveal-scale tilt" style="--d:1">
-        <img src="src/opt/studio-teddy-680.webp" srcset="src/opt/studio-teddy-420.webp 420w, src/opt/studio-teddy-680.webp 680w, src/opt/studio-teddy-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 610px" width="960" height="1200" alt="Red teddy bear with a purple hat, holding an embroidered heart" loading="lazy" decoding="async">
+      <article class="p-card p-lg p-right reveal-scale tilt" style="--d:1">
+        <img src="src/opt/hd-birthday-box-800.webp" srcset="src/opt/hd-birthday-box-480.webp 480w, src/opt/hd-birthday-box-800.webp 800w, src/opt/hd-birthday-box-1200.webp 1200w" sizes="(max-width: 1080px) 92vw, 610px" width="800" height="1000" alt="Open pink box with a Happy Birthday banner, gifts and chocolates" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Birthday Surprise Box</h3>
+            <p><span>A pink box with a Happy Birthday banner, small gifts and chocolates inside. Price on WhatsApp.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Birthday Surprise Box" aria-label="Order Birthday Surprise Box">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card reveal-scale tilt" style="--d:1">
+        <img src="src/opt/hd-red-light-box-800.webp" srcset="src/opt/hd-red-light-box-480.webp 480w, src/opt/hd-red-light-box-800.webp 800w, src/opt/hd-red-light-box-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Red window gift box with snacks, fairy lights and a white bow" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Gift Box with Lights</h3>
+            <p><span>A window box with snacks, chocolates and fairy lights. Price on WhatsApp.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Gift Box with Lights" aria-label="Order Gift Box with Lights"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card reveal-scale tilt" style="--d:2">
+        <img src="src/opt/hd-clear-snack-box-800.webp" srcset="src/opt/hd-clear-snack-box-480.webp 480w, src/opt/hd-clear-snack-box-800.webp 800w, src/opt/hd-clear-snack-box-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Clear box with snacks, drinks and chocolates, tied with black ribbon" loading="lazy" decoding="async">
+        <div class="p-body">
+          <div>
+            <h3>Clear Snack Box</h3>
+            <p><span>A clear box full of snacks, drinks and chocolates. Price on WhatsApp.</span></p>
+          </div>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Clear Snack Box" aria-label="Order Clear Snack Box"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card reveal-scale tilt" style="--d:3">
+        <img src="src/opt/hd-teddy-800.webp" srcset="src/opt/hd-teddy-480.webp 480w, src/opt/hd-teddy-800.webp 800w, src/opt/hd-teddy-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Red teddy bear with a purple hat, holding an embroidered heart" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
             <h3>Teddy Bear Gift</h3>
             <p><span>A soft red teddy in a purple hat, holding an embroidered heart. Price on WhatsApp.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Teddy Bear Gift" aria-label="Order Teddy Bear Gift">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Teddy Bear Gift" aria-label="Order Teddy Bear Gift"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
-      <article class="p-card p-new reveal-scale tilt" style="--d:2">
-        <img src="src/opt/studio-gift-box-680.webp" srcset="src/opt/studio-gift-box-420.webp 420w, src/opt/studio-gift-box-680.webp 680w, src/opt/studio-gift-box-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 610px" width="960" height="1200" alt="Dark green gift box tied with a black satin bow" loading="lazy" decoding="async">
+      <article class="p-card reveal-scale tilt" style="--d:4">
+        <img src="src/opt/hd-green-box-800.webp" srcset="src/opt/hd-green-box-480.webp 480w, src/opt/hd-green-box-800.webp 800w, src/opt/hd-green-box-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 1080px) 46vw, 300px" width="800" height="1000" alt="Dark green gift box tied with a black satin bow" loading="lazy" decoding="async">
         <div class="p-body">
           <div>
             <h3>Satin Bow Gift Box</h3>
-            <p><span>A dark green box tied with a black satin bow. Tell us what to put inside. Price on WhatsApp.</span></p>
+            <p><span>A dark green box with a black satin bow. Tell us what to put inside. Price on WhatsApp.</span></p>
           </div>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Satin Bow Gift Box" aria-label="Order Satin Bow Gift Box">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Satin Bow Gift Box" aria-label="Order Satin Bow Gift Box"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
       <article class="p-card p-wide reveal">
-        <div class="p-media"><img src="src/opt/p-choco-white-600.webp" srcset="src/opt/p-choco-white-600.webp 600w, src/opt/p-choco-white-1000.webp 1000w" sizes="(max-width: 600px) 92vw, 650px" width="1000" height="1000" alt="White and gold chocolate bouquet with pink bows" loading="lazy" decoding="async"></div>
+        <div class="p-media"><img src="src/opt/hd-chocolate-bouquet-800.webp" srcset="src/opt/hd-chocolate-bouquet-480.webp 480w, src/opt/hd-chocolate-bouquet-800.webp 800w, src/opt/hd-chocolate-bouquet-1200.webp 1200w" sizes="(max-width: 600px) 92vw, 650px" width="800" height="1000" alt="White and gold chocolate bouquet with pink bows" loading="lazy" decoding="async"></div>
         <div class="p-body">
           <h3>Premium Chocolate Bouquet</h3>
           <p><span>White and gold wraps filled with Dairy Milk, Mars and KitKat, finished with soft pink bows. Our most requested surprise.</span></p>
-          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Premium Chocolate Bouquet">Order this bouquet <i class="ph ph-arrow-up-right"></i></button>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Premium Chocolate Bouquet">Order this bouquet <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="p-card p-wide reveal">
+        <div class="p-media"><img src="src/opt/hd-name-mug-800.webp" srcset="src/opt/hd-name-mug-480.webp 480w, src/opt/hd-name-mug-800.webp 800w, src/opt/hd-name-mug-1200.webp 1200w" sizes="(max-width: 600px) 92vw, 650px" width="800" height="1000" alt="White mug printed with a sample name and a graduation cap" loading="lazy" decoding="async"></div>
+        <div class="p-body">
+          <h3>Custom Name Mug</h3>
+          <p><span>A white mug printed with a name, a date or a short message. Tell us what to write. Price on WhatsApp.</span></p>
+          <button type="button" class="p-order sparkle-btn" data-action="openCheckoutModal" data-arg="Custom Name Mug">Order a mug <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
         </div>
       </article>
     </div>
+    <p class="photo-note reveal"><i class="ph ph-info" aria-hidden="true"></i> Flowers, ribbons, lights and stands in the background are photo decoration and are not included.</p>
     <div class="custom-strip reveal">
       <div>
         <h3>Printing cards</h3>
@@ -1018,10 +1057,10 @@
     </div>
     <div class="pc-grid">
       <article class="pc-card reveal" style="--d:0">
-        <div class="pc-media"><img src="src/opt/studio-sunflower-bouquet-680.webp" srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Orange pipe cleaner sunflower bouquet with jewellery cards, black wrap and a yellow bow" loading="lazy" decoding="async"></div>
+        <div class="pc-media"><img src="src/opt/hd-blue-tulips-800.webp" srcset="src/opt/hd-blue-tulips-480.webp 480w, src/opt/hd-blue-tulips-800.webp 800w, src/opt/hd-blue-tulips-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="800" height="1000" alt="Blue pipe cleaner tulips and a lily in cream wrap with a navy satin bow" loading="lazy" decoding="async"></div>
         <div class="pc-body">
           <h3>Pipe Cleaner Flower Bouquet</h3>
-          <p>A handmade sunflower with jewellery cards, wrapped in black and tied with a satin bow. Tell us your flower and ribbon colors.</p>
+          <p>Handmade blue tulips and a lily, wrapped in cream paper and tied with a navy satin bow. Tell us your flower and ribbon colors.</p>
           <div class="pc-foot">
             <span class="pc-price">Price on WhatsApp</span>
             <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Flower Bouquet" aria-label="Order Pipe Cleaner Flower Bouquet">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
@@ -1029,18 +1068,18 @@
         </div>
       </article>
       <article class="pc-card reveal" style="--d:1">
-        <div class="pc-media"><img src="src/opt/studio-sunflower-keyring-680.webp" srcset="src/opt/studio-sunflower-keyring-420.webp 420w, src/opt/studio-sunflower-keyring-680.webp 680w, src/opt/studio-sunflower-keyring-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Yellow pipe cleaner sunflower keyring" loading="lazy" decoding="async"></div>
+        <div class="pc-media"><img src="src/opt/hd-purple-lilies-800.webp" srcset="src/opt/hd-purple-lilies-480.webp 480w, src/opt/hd-purple-lilies-800.webp 800w, src/opt/hd-purple-lilies-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="800" height="1000" alt="Purple pipe cleaner lilies in pink wrap with a dark purple ribbon" loading="lazy" decoding="async"></div>
         <div class="pc-body">
-          <h3>Sunflower Keyring</h3>
-          <p>One big soft sunflower on a metal ring, for keys, bags or a small gift. Yellow, orange or your own color.</p>
+          <h3>Pipe Cleaner Lily Bouquet</h3>
+          <p>Soft purple lilies with small filler flowers, wrapped in pink paper with a dark purple ribbon.</p>
           <div class="pc-foot">
             <span class="pc-price">Price on WhatsApp</span>
-            <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Sunflower Keyring" aria-label="Order Sunflower Keyring">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-primary sparkle-btn" data-action="openCheckoutModal" data-arg="Pipe Cleaner Lily Bouquet" aria-label="Order Pipe Cleaner Lily Bouquet">Order <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
           </div>
         </div>
       </article>
       <article class="pc-card reveal" style="--d:2">
-        <div class="pc-media"><img src="src/opt/studio-keyrings-680.webp" srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="960" height="1200" alt="Seven pipe cleaner keyrings: sunflowers, tulips, a butterfly, a blue flower and a star flower" loading="lazy" decoding="async"></div>
+        <div class="pc-media"><img src="src/opt/hd-keyrings-800.webp" srcset="src/opt/hd-keyrings-480.webp 480w, src/opt/hd-keyrings-800.webp 800w, src/opt/hd-keyrings-1200.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 390px" width="800" height="1000" alt="Seven pipe cleaner keyrings: sunflowers, tulips, a butterfly, a blue flower and a star flower" loading="lazy" decoding="async"></div>
         <div class="pc-body">
           <h3>Pipe Cleaner Flower Keyrings</h3>
           <p>Sunflower, tulip, butterfly, blue flower and star flower. Order one, or mix a few as a set.</p>
@@ -1055,13 +1094,13 @@
       <h3>Pick a keyring design</h3>
       <p>Tap a design to order it. Every design can be made in other colors.</p>
       <ul>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Yellow sunflower" aria-label="Order the Yellow sunflower keyring"><img src="src/opt/keyring-sunflower-yellow-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Yellow sunflower</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Orange sunflower" aria-label="Order the Orange sunflower keyring"><img src="src/opt/keyring-sunflower-orange-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Orange sunflower</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Butterfly" aria-label="Order the Butterfly keyring"><img src="src/opt/keyring-butterfly-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Butterfly</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Pink tulips with pearls" aria-label="Order the Pink tulips with pearls keyring"><img src="src/opt/keyring-tulips-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Pink tulips with pearls</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Blue flower" aria-label="Order the Blue flower keyring"><img src="src/opt/keyring-blue-flower-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Blue flower</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Brown star flower" aria-label="Order the Brown star flower keyring"><img src="src/opt/keyring-star-flower-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Brown star flower</span></button></li>
-        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Mini flower bunch" aria-label="Order the Mini flower bunch keyring"><img src="src/opt/keyring-mini-bouquet-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"><span>Mini flower bunch</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Yellow sunflower" aria-label="Order the Yellow sunflower keyring"><img src="src/opt/hd-keyring-sunflower-yellow-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Yellow sunflower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Orange sunflower" aria-label="Order the Orange sunflower keyring"><img src="src/opt/hd-keyring-sunflower-orange-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Orange sunflower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Butterfly" aria-label="Order the Butterfly keyring"><img src="src/opt/hd-keyring-butterfly-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Butterfly</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Pink tulips with pearls" aria-label="Order the Pink tulips with pearls keyring"><img src="src/opt/hd-keyring-tulips-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Pink tulips with pearls</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Blue flower" aria-label="Order the Blue flower keyring"><img src="src/opt/hd-keyring-blue-flower-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Blue flower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Brown star flower" aria-label="Order the Brown star flower keyring"><img src="src/opt/hd-keyring-star-flower-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Brown star flower</span></button></li>
+        <li><button type="button" class="pc-design" data-action="openCheckoutModal" data-arg="Pipe Cleaner Keyring: Mini flower bunch" aria-label="Order the Mini flower bunch keyring"><img src="src/opt/hd-keyring-mini-bouquet-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"><span>Mini flower bunch</span></button></li>
       </ul>
     </div>
     <div class="custom-strip reveal">
@@ -1133,13 +1172,13 @@
       </div>
     </div>
     <div class="accordion reveal" id="accordion">
-      <button type="button" class="acc-item is-open" aria-label="Sunflower and jewellery bouquet" style="--lqip:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBACdASoUABkAPxF4sFKsJyQiqA1RgCIJaADCgA1+qLd/n/eb2x18V9MdKDtgAP7qo5RmSymm1FGo1BBCX6Xz6Xn3vvBf6K5F227P/lvIKZBC+dx83Au3nBDaELANw1pRWSNmFMUzKlCEKSbJLyp6PiXKxbBGsykN0zyVGFfTLcEEdOStJtbM/FgS+gpnuy/inr+Hg5uwnKFmHt/8bewAC+6LuZHihZOB8lG1xC7npRH/F7DJMAAA)"><img data-src="src/opt/studio-sunflower-bouquet-680.webp" data-srcset="src/opt/studio-sunflower-bouquet-420.webp 420w, src/opt/studio-sunflower-bouquet-680.webp 680w, src/opt/studio-sunflower-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Sunflower and jewellery bouquet" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Ribbon roses with Dairy Milk" style="--lqip:url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoUABkAPxF8slQsJ6QjKAqpgCIJbADCjiKwEzGSOXFpH/EgIDt6aKQI1dwEgwBgAP7qkr151IVCr269MGQgWT41c6WTEy7W6uBSxl3T5JcmYY0yacGtzWREKMVw9jfb4b6v5H+zjug8biseMtuTfVQ39fJL6yYNSVQfg2SEkoqg85EfMqLbQYr+bA2Ni5X+Jm7//fNLbvvq0Wlgv39TGBgSBQL8/wUb4L1K8j5KoVxKO5y0iqq5/7Ug6sIBmdOolkQRVOPYAAA=)"><img data-src="src/opt/studio-chocolate-roses-680.webp" data-srcset="src/opt/studio-chocolate-roses-420.webp 420w, src/opt/studio-chocolate-roses-680.webp 680w, src/opt/studio-chocolate-roses-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Ribbon roses with Dairy Milk" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Purple beauty bouquet" style="--lqip:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABkAPxGAt1WsJ6UjKAgBgCIJZACw7A9kpQtOWzvkmKAfLcXTjn+KJAYAAP7qltoYbG0KOiUJ6zkwafK0YjytTfVyP4pnP1tuOQjBnCpki7zpW2xjtqgCtmd/7HdLF+veVr/DP559OnvuLNA1sthMRtKG249J26v19YB6Nwtz+xQzBOlsyzdGw2x+zzZ9I+bTc0kbrZp04VTA1R3UWSdRh2bvrzEbWwYAAA==)"><img data-src="src/opt/studio-purple-bouquet-680.webp" data-srcset="src/opt/studio-purple-bouquet-420.webp 420w, src/opt/studio-purple-bouquet-680.webp 680w, src/opt/studio-purple-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Purple beauty bouquet" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Winter gift basket" style="--lqip:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBQCdASoUABkAPxF+slQsKCQjKAqpgCIJQBftUAS4YYEbTCsal0LfnB0AjwSArfIU1wAA/ucrHeXVDdsLdhcErWGS0KrFVHDBu35p2tzJqnwFSZMkiQLRiBV5BBBS0MObRiGq/5q+PLcyvNTgDhIlPyWy9skB/exCMhNMNbnHQ2k6PQLS8IFPK3hvK7v/fabdspSRS7t277Tm79RPz31YcYyILWSW0ia/RnW8Vh9xRgAA)"><img data-src="src/opt/studio-winter-basket-680.webp" data-srcset="src/opt/studio-winter-basket-420.webp 420w, src/opt/studio-winter-basket-680.webp 680w, src/opt/studio-winter-basket-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Winter gift basket" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Birthday money tower" style="--lqip:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoUABkAPxF8slQsJ6QjKAqpgCIJYgC7ABE/sXQJaJkfXxViDCsAAP7qjpBs+t4laU+CpQvL4D+3PEPgGIBeHS4kHUGkHTK7n0QY7NKN357NofvIWCy0HAhleMvkwIbvRbzOTuKBgYMhJAkUaOHCfVg8QJYZhWw8d5ovZuXG+L04B9dtmOQAAA==)"><img data-src="src/opt/studio-money-tower-680.webp" data-srcset="src/opt/studio-money-tower-420.webp 420w, src/opt/studio-money-tower-680.webp 680w, src/opt/studio-money-tower-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Birthday money tower" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="White chocolate bouquet" style="--lqip:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBACdASoUABkAPxF4sVIsJyQiqA1RgCIJYwDDNBEWuT9go0su+JIMgrU6wgAA/up596XUc69BEdyccB6/VgVQlkVqdtBIAc+ztQFc8ZiwhLKt959lOEALhvOjMP1YpzgX00r81Xa/p/xGwN+J5XXsKAynT3OoEeAAAA==)"><img data-src="src/opt/studio-chocolate-bouquet-680.webp" data-srcset="src/opt/studio-chocolate-bouquet-420.webp 420w, src/opt/studio-chocolate-bouquet-680.webp 680w, src/opt/studio-chocolate-bouquet-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Chocolate bouquet with Dairy Milk, KitKat, Mars and Snickers in white wrap" decoding="async"></button>
-      <button type="button" class="acc-item" aria-label="Pipe cleaner flower keyrings" style="--lqip:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASoUABkAPw12sVAsJ6SisBgMAYAhiUAYyAIeCzQM3JE8gJ2Z3mKr8RkmocCeAAD+r2w47TlLwLvamzVPGNOxPyqJtWFHqw+WFQwOq5a6enC8AH0f4Miss8rxl5zFL0CKxLyQF4oVwHSqJ7YBD22dMZaWr9f9S8yw3LiD/TRZFVbTCTkwAAA=)"><img data-src="src/opt/studio-keyrings-680.webp" data-srcset="src/opt/studio-keyrings-420.webp 420w, src/opt/studio-keyrings-680.webp 680w, src/opt/studio-keyrings-960.webp 960w" sizes="(max-width: 900px) 76vw, 540px" width="960" height="1200" alt="Pipe cleaner flower keyrings" decoding="async"></button>
+      <button type="button" class="acc-item is-open" aria-label="Birthday money tower" style="--lqip:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASoUABkAPxF8tFOsJ6SiqAqpgCIJYgCo9AupNSN0/eZ36TjIdKfQGYTIa5QAAP7Wq5fURdTIrs7EAfoxh1IxS9yI+O2Z1QUZWQV980CbOu1zChup4e7ugI/+pX00Bi5sGawFOB+z6rC7Num1pVfMlNkgXpIQ+9ge0mrdhO1bMpCVyHSzuS9DWhs0lAAn4Y6SoxxCwlrOcZYAAA==)"><img data-src="src/opt/hd-money-tower-800.webp" data-srcset="src/opt/hd-money-tower-480.webp 480w, src/opt/hd-money-tower-800.webp 800w, src/opt/hd-money-tower-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Birthday money tower" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Purple Dairy Milk bouquet" style="--lqip:url(data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAABQBQCdASoUABkAPxGAuFWsKCUjKAgBgCIJagCsMoAA0HjIDS/Tqty2nD/4kUDMmjOZ8AAA/lWScUo+3IorIQxqW1k6aYuIB1Qin5e9wir0Fh6PVRPWHvnSiX1hVAQv94wubpnFsPCel3NP/wzxXUW9jwbND72x2bIKbC25uXgzBlp1k7hsOnj7PPBQAkJSVwVPVVYpG+5rlBbVL/rLulf0r9RcrKFXmjwIj5X7OaWwWpoHXVzCnCzFDG/l+hJpMLAAAA==)"><img data-src="src/opt/hd-purple-chocolate-bouquet-800.webp" data-srcset="src/opt/hd-purple-chocolate-bouquet-480.webp 480w, src/opt/hd-purple-chocolate-bouquet-800.webp 800w, src/opt/hd-purple-chocolate-bouquet-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Purple Dairy Milk bouquet" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Pink gift box with lights" style="--lqip:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBACdASoUABkAPxF4tVOsJyUiqAqpgCIJaACdAAqm1jvCShfsbQFOpx23lQE8AP7WrxGIVOL9C60QLG8yHOqU17aU5hR+kujoGwTYY3WpyDPF+dwQSc6B49MpXYaAlNmouPqhA45/rpNSdk+KcWuuNN8BrnmL6kKxXSJS8EZ+o350uTdDtW3LSEoMZEwUKWiUdAVL7qwAiMjCWZN+uT2UAAA=)"><img data-src="src/opt/hd-pink-light-box-800.webp" data-srcset="src/opt/hd-pink-light-box-480.webp 480w, src/opt/hd-pink-light-box-800.webp 800w, src/opt/hd-pink-light-box-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Pink gift box with lights" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Snack basket with a blue bow" style="--lqip:url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoUABkAPxF8s1QsJ6QjKAqpgCIJYgCdAAY+KNG9JZ3f59NhezsYgAD+1q8RYTTTI/w5WFvZo7qNmIgDYaxkXM0AD6WuXAbFg2QJ95PJF2TOaOk4NnZ5wA3xoEGSzvNQ5fiBxsaXRG9J8terHEOnhddSnzxi98xOKeDHMQd1L9g+AGOIySeMol86Td59ObBHxGnIZB1w0OG2XjxO2kfHjtioAAA=)"><img data-src="src/opt/hd-snack-basket-800.webp" data-srcset="src/opt/hd-snack-basket-480.webp 480w, src/opt/hd-snack-basket-800.webp 800w, src/opt/hd-snack-basket-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Snack basket with a blue bow" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="White gift box with purple ribbon" style="--lqip:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBACdASoUABkAPxF+slQsKCQjKAqpgCIJQBS1gPmf6jxvbtp62/UYIhu/gAD+1q8RiFTi/QuwlY5nyXD/pAD81fydcVLH1k0RAFx+NXx2JPtqn3z27ngMrUAdFfkQcWwHA3I7LU6Axc2DNVAbdr6XzaM5imP3rMqlSWp/TvJ22fYAmn59kSKIJKNp7KxSsiJbMZKPibVOCZw8od+853dmXMr8/uXictnHnduaLVCgAA==)"><img data-src="src/opt/hd-white-gift-box-800.webp" data-srcset="src/opt/hd-white-gift-box-480.webp 480w, src/opt/hd-white-gift-box-800.webp 800w, src/opt/hd-white-gift-box-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="White gift box with purple ribbon" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Red ribbon roses" style="--lqip:url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACwBQCdASoUABkAPxF6tVOsJ6UiqAqpgCIJaAC1GuuyV7ANm2PIXqASmvXyMQK/sifkYrDyIAAA/lWSVRBmgC3Kb8Takw3qa6EJOV/37VlPi6syXztEveJuyhqXO9PJJS51JiZlXT7a5aLrN/jdHCa9Aaxzkm1Q4o2Re/k3Z38/RoKVKuLe9cWgCi0dcTANCUUKJv7+wtlByb42tYToNTjjq/RYVIQGG+pq0cj2zYLlHfOtLdSWlJs9IhJ8NUOe2clpVPmhtmqfbYenmkBGY/WLF1tguPAAAAA=)"><img data-src="src/opt/hd-ribbon-roses-800.webp" data-srcset="src/opt/hd-ribbon-roses-480.webp 480w, src/opt/hd-ribbon-roses-800.webp 800w, src/opt/hd-ribbon-roses-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Red ribbon roses" decoding="async"></button>
+      <button type="button" class="acc-item" aria-label="Kids gift basket" style="--lqip:url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBACdASoUABkAPxF8tFQsJ6SjKAqpgCIJaACuHAsTzL7f++eD1KdFw8v1V8wA/tavEYhU4v0dwm31JXBT4kl4R8hN2uQtN0BFJ+Cq28scEpUpgd6ToSQM1jUGuKs9DXUZ1gdu2sJlgUFmiBhizZQSb6mpxgHCVT37T2VifRwOCJtjmOeyAZbxKP85uaDfoueUA6F7QsggPEiQsQAAAA==)"><img data-src="src/opt/hd-kids-basket-800.webp" data-srcset="src/opt/hd-kids-basket-480.webp 480w, src/opt/hd-kids-basket-800.webp 800w, src/opt/hd-kids-basket-1200.webp 1200w" sizes="(max-width: 900px) 76vw, 540px" width="800" height="1000" alt="Kids gift basket" decoding="async"></button>
     </div>
     <div class="gallery-foot reveal">
       <p>New creations land on Instagram every week.</p>
