@@ -13,7 +13,8 @@ In the Supabase dashboard open **SQL Editor** and run these files once, in this 
 4. `database/offers.sql`: offers, events and coupon codes. It moves the New Year offer to the new Offers page.
 5. `database/custom.sql`: pens, mugs and other gifts that customers design, and private customer photos
 6. `database/cart.sql`: orders with several gifts, preparation days and the advance payment. Orders work again only after this file, so run files 3 to 6 right after each other.
-7. `database/security.sql`: limits against fake orders, fake reviews and too many photos. Run it last.
+7. `database/security.sql`: limits against fake orders, fake reviews and too many photos.
+8. `database/pen-photo.sql`: the new photos of the name pen, and takes the pen out of Popular gifts. Run it once, last.
 
 If files 1 and 2 were already run, this PowerShell command copies files 3 to 7 as one text. Paste it in the SQL Editor and press Run once. If anything fails, nothing is changed.
 

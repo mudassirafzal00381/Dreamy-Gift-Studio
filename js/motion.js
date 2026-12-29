@@ -11,7 +11,7 @@ let springFrame = 0;
 let springTime = 0;
 function springTo(el, x, y, write, fade = 1) {
   const s = springs.get(el) || { x: 0, y: 0, vx: 0, vy: 0 };
-  Object.assign(s, { tx: x, ty: y, write, fade });
+  Object.assign(s, { tx: x, ty: y, write, fade, rest: false });
   springs.set(el, s);
   if (!springFrame) { springTime = performance.now(); springFrame = requestAnimationFrame(springStep); }
 }
@@ -19,7 +19,9 @@ function springStep(now) {
   // Small equal steps, so a slow screen gets the same movement as a fast one
   const steps = Math.max(1, Math.min(8, Math.round((now - springTime) / 4)));
   springTime = now;
+  let moving = false;
   springs.forEach((s, el) => {
+    if (s.rest) return;
     for (let i = 0; i < steps; i++) {
       s.vx += ((s.tx - s.x) * 190 - s.vx * 19) * 0.004;
       s.vy += ((s.ty - s.y) * 190 - s.vy * 19) * 0.004;
@@ -28,11 +30,14 @@ function springStep(now) {
       s.tx *= s.fade;
       s.ty *= s.fade;
     }
-    const still = Math.abs(s.tx) + Math.abs(s.ty) < 0.02 && Math.abs(s.x) + Math.abs(s.y) < 0.02 && Math.abs(s.vx) + Math.abs(s.vy) < 0.2;
-    s.write(el, still ? null : s);
-    if (still || !el.isConnected) springs.delete(el);
+    const still = Math.abs(s.x - s.tx) + Math.abs(s.y - s.ty) < 0.02 && Math.abs(s.vx) + Math.abs(s.vy) < 0.2;
+    const home = still && Math.abs(s.tx) + Math.abs(s.ty) < 0.02;
+    s.write(el, home ? null : s);
+    if (home || !el.isConnected) springs.delete(el);
+    else if (still) s.rest = true; // stays where it is until it gets a new place
+    else moving = true;
   });
-  springFrame = springs.size ? requestAnimationFrame(springStep) : 0;
+  springFrame = moving ? requestAnimationFrame(springStep) : 0;
 }
 
 // ---------- Magnetic button and velocity tilt: only with a mouse ----------
@@ -117,7 +122,7 @@ function progressButton(button, label) {
   const now = document.createElement('span');
   now.className = 'btn-now';
   now.setAttribute('role', 'status');
-  const small = button.offsetWidth < 230;
+  const small = button.offsetWidth < (label.length < 12 ? 120 : 230);
   now.innerHTML = '<span class="ring" aria-hidden="true"><i class="ph ph-check"></i></span><span></span>';
   const text = now.lastChild;
   text.className = small ? 'sr-only' : '';
@@ -205,3 +210,140 @@ function softPhotos(root = document) {
 document.addEventListener('change', (e) => {
   if (e.target.matches?.('input.switch')) e.target.classList.add('moved');
 });
+
+// ================================================================
+// Used by the website only
+// ================================================================
+const SOFT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+// ---------- On screen: runs once, or every time with again ----------
+function onScreen(el, run, { again = false, margin = '0px 0px -12% 0px' } = {}) {
+  const watch = new IntersectionObserver((list) => {
+    const on = list.at(-1).isIntersecting;
+    if (again) return run(on);
+    if (on) { watch.disconnect(); run(); }
+  }, { rootMargin: margin });
+  watch.observe(el);
+}
+
+// ---------- Scroll reveal: the parts of a list rise in one after the other, once ----------
+// A list that is drawn again keeps what was already shown
+const shownUpTo = new Map();
+const revealWatch = new IntersectionObserver((list) => {
+  list.filter(x => x.isIntersecting).map(x => x.target).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1).forEach((el, i) => {
+    revealWatch.unobserve(el);
+    el.classList.remove('unseen');
+    const box = el.parentElement;
+    shownUpTo.set(box, Math.max(shownUpTo.get(box) ?? -1, [...box.children].indexOf(el)));
+    el.animate([{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], { duration: 520, delay: Math.min(i, 7) * 60, easing: SOFT, fill: 'backwards' });
+  });
+}, { rootMargin: '0px 0px -7% 0px' });
+function reveal(box) {
+  if (!box || calm.matches) return;
+  const upTo = shownUpTo.get(box) ?? -1;
+  [...box.children].forEach((el, i) => {
+    if (i <= upTo || el.classList.contains('unseen') || el.classList.contains('pill')) return;
+    // What is on the screen now stays as it is
+    const at = el.getBoundingClientRect();
+    if (at.height && at.top < innerHeight * 0.93) { shownUpTo.set(box, i); return; }
+    el.classList.add('unseen');
+    revealWatch.observe(el);
+  });
+}
+
+// ---------- Small pieces that fly out of a point ----------
+const PIECES = {
+  birthday: [['confetti', '#e2557f'], ['balloon', '#2456e6'], ['star', '#d9a227'], ['heart', '#e2557f']],
+  wedding: [['heart', '#e2557f'], ['heart', '#f2a7bf'], ['flower', '#b79be8']],
+  graduation: [['star', '#d9a227'], ['graduation-cap', '#0f1a3d'], ['star', '#2456e6']],
+  eid: [['moon', '#d9a227'], ['star-four', '#d9a227'], ['star-four', '#2456e6']],
+  'just-because': [['sparkle', '#9a78dd'], ['heart', '#f2a7bf'], ['gift', '#2456e6']],
+};
+function celebrate(kind, x, y) {
+  if (calm.matches || !PIECES[kind]) return;
+  for (let i = 0; i < 8; i++) {
+    const [icon, color] = PIECES[kind][i % PIECES[kind].length];
+    const piece = Object.assign(document.createElement('i'), { className: `ph-fill ph-${icon} piece` });
+    piece.setAttribute('aria-hidden', 'true');
+    piece.style.cssText = `left:${x}px;top:${y}px;color:${color}`;
+    document.body.append(piece);
+    const angle = Math.PI * 2 * i / 8 + Math.random() * 0.5;
+    const far = 38 + Math.random() * 30;
+    piece.animate([
+      { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(angle) * far}px), calc(-50% + ${Math.sin(angle) * far - 12}px)) scale(1) rotate(${(i % 2 ? 1 : -1) * 40}deg)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(calc(-50% + ${Math.cos(angle) * far * 1.15}px), calc(-50% + ${Math.sin(angle) * far + 8}px)) scale(0.7) rotate(${(i % 2 ? 1 : -1) * 70}deg)`, opacity: 0 },
+    ], { duration: 580, easing: 'ease-out', fill: 'forwards' }).finished.then(() => piece.remove(), () => piece.remove());
+  }
+}
+
+// ---------- A copy of the gift flies in an arc to its new place ----------
+const popUp = (el) => { if (el && !calm.matches) el.animate([{ scale: 1 }, { scale: 1.35, offset: 0.4 }, { scale: 1 }], { duration: 340, easing: 'ease-out' }); };
+async function flyTo(from, target, src) {
+  const a = from?.getBoundingClientRect();
+  const b = target?.getBoundingClientRect();
+  const onView = (r) => r && r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  if (calm.matches || !onView(a) || !onView(b)) return false;
+  const size = src ? 58 : 16;
+  const outer = Object.assign(document.createElement('span'), { className: 'flyer' });
+  const inner = document.createElement('span');
+  if (src) inner.style.backgroundImage = `url("${encodeURI(src)}")`;
+  outer.style.cssText = `width:${size}px;height:${size}px;left:${a.x + a.width / 2 - size / 2}px;top:${a.y + Math.min(a.height / 2, innerHeight / 2) - size / 2}px`;
+  outer.append(inner);
+  document.body.append(outer);
+  const x = b.x + b.width / 2 - (a.x + a.width / 2);
+  const y = b.y + b.height / 2 - (a.y + Math.min(a.height / 2, innerHeight / 2));
+  const time = { duration: 560, fill: 'forwards' };
+  // Sideways and up at different speeds: together they make the arc
+  outer.animate([{ transform: 'none' }, { transform: `translateX(${x}px)` }], { ...time, easing: 'cubic-bezier(0.4, 0, 0.7, 1)' });
+  await inner.animate([{ transform: 'scale(0.6)', opacity: 0.4 }, { transform: `translateY(${y < 0 ? y * 0.45 - 30 : -46}px) scale(1)`, opacity: 1, offset: 0.4 }, { transform: `translateY(${y}px) scale(0.3)`, opacity: 0.85 }], { ...time, easing: 'ease-in-out' }).finished.catch(() => {});
+  outer.remove();
+  popUp(target);
+  return true;
+}
+
+// ---------- A drawing that changes softly: the last one fades out over the new one ----------
+function softCanvas(canvas) {
+  const box = canvas.parentElement;
+  box.querySelectorAll('.canvas-was').forEach(x => x.remove());
+  if (calm.matches || !canvas.dataset.drawn || !canvas.width || !canvas.offsetWidth) return;
+  const was = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height, className: 'canvas-was' });
+  was.getContext('2d').drawImage(canvas, 0, 0);
+  was.setAttribute('aria-hidden', 'true');
+  was.style.cssText = `left:${canvas.offsetLeft}px;top:${canvas.offsetTop}px;width:${canvas.offsetWidth}px;height:${canvas.offsetHeight}px`;
+  box.append(was);
+  was.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }).finished.then(() => was.remove(), () => was.remove());
+}
+// The gift turns a little when the other side is shown
+function turnCanvas(canvas, to = 1) {
+  if (calm.matches) return;
+  canvas.parentElement.querySelectorAll('.canvas-was').forEach(x => x.remove());
+  canvas.animate([{ transform: `perspective(900px) rotateY(${to * 38}deg) scale(0.96)`, opacity: 0.4 }, { transform: 'perspective(900px) rotateY(0deg)', opacity: 1 }], { duration: 420, easing: SOFT });
+}
+
+// ---------- Forms ----------
+function shake(el) {
+  if (!calm.matches) el?.animate([0, -6, 5, -3, 2, 0].map(x => ({ translate: `${x}px 0` })), { duration: 320, easing: 'ease-out' });
+}
+// A tick next to the name of a field that is filled in right
+function markGood(input, good) {
+  const label = input.closest('.form-group')?.querySelector('label');
+  if (!label) return;
+  const tick = label.querySelector('.good');
+  if (!good) return tick?.remove();
+  if (!tick) label.insertAdjacentHTML('beforeend', '<i class="ph-fill ph-check-circle good" aria-hidden="true"></i>');
+}
+// ---------- Countdown: only the numbers that changed slide in ----------
+function tickTo(box, html) {
+  const next = document.createElement('div');
+  next.innerHTML = html;
+  const now = [...box.querySelectorAll('b')];
+  const then = [...next.querySelectorAll('b')];
+  if (now.length !== then.length) { box.innerHTML = html; return; }
+  then.forEach((b, i) => {
+    if (now[i].textContent === b.textContent) return;
+    now[i].textContent = b.textContent;
+    now[i].nextSibling.textContent = b.nextSibling.textContent;
+    if (!calm.matches) now[i].animate([{ transform: 'translateY(-55%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: SOFT });
+  });
+}

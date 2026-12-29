@@ -15,13 +15,14 @@ const DEFAULT_WEBSITE = {
     { id: 'delivery', show: true }, { id: 'reviews', show: true }, { id: 'faq', show: true }, { id: 'contact', show: true },
   ],
   texts: {
-    hero_title: 'Gifts sent all over Pakistan',
-    hero_text: 'Handmade baskets, bouquets, gift boxes, name mugs and pens, made to order in Muzaffargarh.',
+    hero_title: 'Handmade gifts, made for their {occasion}',
+    hero_text: 'Baskets, bouquets, gift boxes, name mugs and pens, made in Muzaffargarh and delivered all over Pakistan.',
     hero_button: 'Shop gifts', hero_button2: 'Customize a gift',
     categories_title: 'What would you like to give?',
     occasions_title: 'What are you celebrating?', occasions_text: 'Pick the occasion and see gifts that suit it.',
     popular_title: 'Popular gifts', popular_text: 'Every gift is made after you order, so you can change the colors and what goes inside.', popular_button: 'See all gifts',
-    customize_title: 'Put their name on it', customize_text: 'Tell us the name, the words or the design. We confirm the spelling with you before we start.',
+    customize_title: 'Put their *name* on it', customize_text: 'Tell us the name, the words or the design. We confirm the spelling with you before we start.',
+    try_title: 'See their name before you order', try_text: 'Type a name and watch it appear on the gift.',
     mug_title: 'Name mug', mug_text: 'Add a name, a message and your own photo, and see the mug before you order.', mug_button: 'Design your mug',
     pen_title: 'Metallic name pen', pen_text: 'Comes in a box. Write a name on the pen, and your own words on the box.', pen_button: 'Design your pen',
     card_title: 'Printed card', card_text: 'Your own words on a card, with a gift or on its own.', card_button: 'Order a card',
@@ -31,6 +32,7 @@ const DEFAULT_WEBSITE = {
     step2_title: 'Tell us the details', step2_text: 'Add your colors, names, address and delivery date.',
     step3_title: 'Confirm on WhatsApp', step3_text: 'We agree the price with you, then we start making it.',
     delivery_title: 'We deliver all over Pakistan', delivery_text: 'Packed in Muzaffargarh and sent to any city.',
+    studio_title: 'From our studio', studio_text: 'A closer look at gifts we made.',
     reviews_title: 'Bought a gift from us?', reviews_text: 'Tell other customers how it went. We show reviews here after we check them.', reviews_button: 'Write a review',
     reviews_title_full: 'What customers say', reviews_text_full: 'Reviews from people who ordered from us.',
     faq_title: 'Questions and answers',
@@ -61,11 +63,18 @@ const SHAPES = { pill: ['Round', '999px'], soft: ['Soft corners', '14px'], squar
 // Heading fonts, with the name Google Fonts uses
 const FONTS = { Gabarito: '', Poppins: 'Poppins:wght@600;700', Quicksand: 'Quicksand:wght@600;700', 'Baloo 2': 'Baloo+2:wght@600;700', 'Playfair Display': 'Playfair+Display:wght@600;700' };
 
+// Texts of the first design. Where the owner never changed them, the website uses the new ones above.
+const OLD_TEXTS = {
+  hero_title: 'Gifts sent all over Pakistan', customize_title: 'Put their name on it',
+  hero_text: 'Handmade baskets, bouquets, gift boxes, name mugs and pens, made to order in Muzaffargarh.',
+};
+
 // Anything missing or wrong in a saved version is filled from the starting values
 function completeWebsite(saved) {
   const site = structuredClone(DEFAULT_WEBSITE);
   if (!saved) return site;
   for (const part of ['theme', 'delivery', 'payment', 'contact', 'texts', 'policies']) Object.assign(site[part], saved[part]);
+  for (const key in OLD_TEXTS) if (site.texts[key] === OLD_TEXTS[key]) site.texts[key] = DEFAULT_WEBSITE.texts[key];
   for (const key of Object.keys(THEME_COLORS)) if (!isColor(site.theme[key])) site.theme[key] = DEFAULT_WEBSITE.theme[key];
   if (!Object.hasOwn(SHAPES, site.theme.shape)) site.theme.shape = 'pill';
   if (!Object.hasOwn(FONTS, site.theme.font)) site.theme.font = 'Gabarito';
@@ -89,8 +98,16 @@ const localNumber = (whatsapp) => whatsapp.replace(/^92(\d{3})(\d{7})$/, '0$1-$2
 
 // {delivery charge}, {whatsapp} and {not delivered} inside any text follow the settings
 function fillText(text, site) {
-  const words = { 'delivery charge': chargeText(site.delivery.charge), whatsapp: localNumber(site.contact.whatsapp), 'not delivered': site.delivery.note };
+  const words = { 'delivery charge': chargeText(site.delivery.charge), whatsapp: localNumber(site.contact.whatsapp), 'not delivered': site.delivery.note, studio: site.contact.address.split(',')[0] || 'our studio' };
   return String(text).replace(/\{([a-z ]+)\}/gi, (all, word) => words[word.toLowerCase()] ?? all).trim();
+}
+
+// Headings can have a word in handwriting: *name*. {occasion} is the word that changes at the top of the page.
+const HERO_WORDS = ['moment', 'birthday', 'Eid', 'wedding', 'graduation'];
+const richText = (text) => escapeHtml(text).replace(/\*([^*]+)\*/g, '<em class="hand">$1</em>');
+function heroTitle(text) {
+  const word = `<span class="occasion"><span class="sr-only">${HERO_WORDS[0]}</span><span class="words" aria-hidden="true">${HERO_WORDS.map((w, i) => `<span${i ? '' : ' class="on"'}>${w}</span>`).join('')}</span><svg class="ribbon-line" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13C60 3 118 3 158 10S252 17 295 6" pathLength="1"></path></svg></span>`;
+  return text.split(/(?<=,)\s+/).map(line => `<span class="h-line">${richText(line).replace('{occasion}', word)}</span>`).join(' ');
 }
 
 // ---------- Colors ----------

@@ -14,17 +14,23 @@ function newTrackingId() {
 // =========================================================================
 
 const ACTIONS = {
-  openModal, closeModal, openCheckout, openCart: () => openCart(), moreGifts, stepQty, removeItem, changeDesign, copyId,
+  openModal, closeModal, openCheckout: orderNow, openCart: () => openCart(), moreGifts, stepQty, removeItem, changeDesign, copyId,
   openDesigner, designStep, designSide, turnPhoto, resetPhoto, removeDesignPhoto,
-  openPolicy, openGift, orderGift, showPhoto, pickCategory, pickOffer, clearFilters: () => clearFilters(), useCoupon, removeCoupon,
+  openPolicy, openGift, orderGift: (id, value, el) => orderGift(id, el), tryGift, trySide, searchWord, showSaved, showPhoto, pickCategory, pickOffer, clearFilters: () => clearFilters(), useCoupon, removeCoupon,
   toggleMenu: () => toggleMenu(),
   toggleSearch: () => toggleSearch(true), closeSearch: () => toggleSearch(false), clearSearch, saveGift, pickSaved,
   openTrackFromMenu: () => { toggleMenu(false); openModal('track-modal'); },
 };
-const FORMS = { designNext, handleCheckoutSubmit, handleReviewSubmit, handleTrackSubmit, sendToWhatsApp, siteSearch };
+const FORMS = { designNext, handleCheckoutSubmit, handleReviewSubmit, handleTrackSubmit, sendToWhatsApp, siteSearch, tryNext };
 const INPUTS = {
   searchGifts: (el) => { filters.q = el.value; renderShop(); },
-  pickOccasion: (el) => { filters.occ = el.value; renderShop(); },
+  tryName,
+  pickOccasion: (el) => {
+    filters.occ = el.value;
+    renderShop();
+    const at = el.getBoundingClientRect();
+    celebrate(el.value, at.x + 40, at.y + at.height / 2);
+  },
   sortGifts: (el) => { filters.sort = el.value; renderShop(); },
   updateBill: () => showBill(),
   setQty, setMessage,
@@ -36,7 +42,7 @@ document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || !Object.hasOwn(ACTIONS, el.dataset.action)) return;
   if (el.tagName === 'A') e.preventDefault();
-  ACTIONS[el.dataset.action](el.dataset.arg, el.dataset.value);
+  ACTIONS[el.dataset.action](el.dataset.arg, el.dataset.value, el);
 });
 // Gifts and categories have real addresses for Google, for sharing and for a new tab. A normal tap opens them inside the page.
 document.addEventListener('click', (e) => {
@@ -44,6 +50,11 @@ document.addEventListener('click', (e) => {
   if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   location.hash = link.getAttribute('href').slice(1);
+});
+document.addEventListener('click', (e) => {
+  const tag = e.target.closest('.tag');
+  const at = tag?.querySelector('i').getBoundingClientRect();
+  if (at) celebrate(tag.getAttribute('href').slice(10), at.x + at.width / 2, at.y + at.height / 2);
 });
 document.addEventListener('submit', (e) => {
   const name = e.target.dataset.submit;
@@ -95,8 +106,17 @@ document.addEventListener('click', (e) => {
 });
 
 // WhatsApp form send (generic contact form)
-function sendToWhatsApp(e) {
-  if (e) e.preventDefault();
+async function sendToWhatsApp() {
+  const idea = document.getElementById('contact-message');
+  if (!idea.value.trim()) {
+    byId('contact-message-error').textContent = 'Please tell us your idea first.';
+    idea.setAttribute('aria-invalid', 'true');
+    shake(idea);
+    idea.focus();
+    return;
+  }
+  const button = document.querySelector('#contact-form [type="submit"]');
+  if (button.disabled) return;
   const name = document.getElementById('contact-name').value || 'Customer';
   const phone = document.getElementById('contact-phone').value || '';
   const occasion = document.getElementById('contact-occasion').value || 'Not specified';
@@ -106,8 +126,18 @@ function sendToWhatsApp(e) {
     : 'Not specified';
   const msg = document.getElementById('contact-message').value || '';
   const text = `Hi Dreamy Gift Studio! 🎁\n\nName: ${name}\nPhone: ${phone}\nOccasion: ${occasion}\nDelivery Date: ${deliveryDate}\n\nMessage: ${msg}`;
+  const progress = progressButton(button, 'Preparing your WhatsApp message');
+  await pause(550); // short, so the browser still lets the new window open
   window.open(whatsapp(text), '_blank', 'noopener');
+  await progress.done('Message ready');
+  progress.end();
+  const sent = byId('contact-sent');
+  sent.innerHTML = `<i class="ph-fill ph-check-circle" aria-hidden="true"></i><span>Your message is ready in WhatsApp. Press send there. <a href="${escapeHtml(whatsapp(text))}" target="_blank" rel="noopener">Open WhatsApp again</a></span>`;
+  sent.hidden = false;
 }
+byId('contact-message').addEventListener('input', (e) => { byId('contact-message-error').textContent = ''; e.target.removeAttribute('aria-invalid'); });
+// A tick for the fields that are filled in right
+byId('contact-form').addEventListener('change', (e) => markGood(e.target, e.target.id === 'contact-phone' ? PHONE.test(e.target.value.trim()) : Boolean(e.target.value.trim())));
 
 // Mobile menu
 function toggleMenu(force) {
@@ -126,7 +156,7 @@ function toggleSearch(open, keepFocus) {
   const form = byId('site-search');
   if (form.inert !== open) return;
   if (open) toggleMenu(false);
-  form.inert = !open;
+  form.inert = byId('search-more').inert = !open;
   document.querySelector('.site-head').classList.toggle('searching', open);
   const button = document.querySelector('.search-open');
   button.setAttribute('aria-expanded', String(open));
@@ -136,9 +166,11 @@ function toggleSearch(open, keepFocus) {
     if (!keepFocus) button.focus({ preventScroll: true });
   }
 }
-byId('site-search').addEventListener('focusout', (e) => {
-  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && !byId('site-search-text').value) toggleSearch(false, true);
-});
+const inSearch = (el) => Boolean(el.closest('#site-search, #search-more'));
+['site-search', 'search-more'].forEach(id => byId(id).addEventListener('focusout', (e) => {
+  if (e.relatedTarget && !inSearch(e.relatedTarget) && !byId('site-search-text').value) toggleSearch(false, true);
+}));
+document.addEventListener('pointerdown', (e) => { if (!byId('site-search').inert && !inSearch(e.target)) toggleSearch(false, true); });
 function siteSearch() {
   const q = byId('site-search-text').value.trim();
   if (!q) return byId('site-search-text').focus();
@@ -330,6 +362,7 @@ async function loadApprovedTestimonials() {
   sliderContainer.innerHTML = '';
 
   sliderContainer.hidden = reviews.length === 0;
+  byId('studio').hidden = reviews.length > 0 || !byId('studio-grid').children.length;
   if (reviews.length) {
     ['title', 'text'].forEach(part => {
       byId(`reviews-${part}`).dataset.text = `reviews_${part}_full`;
@@ -391,7 +424,9 @@ function priceMarkup(p) {
   if (soldOut(p)) return 'Sold out';
   const { price, old } = giftPrice(p, offersNow());
   if (price === null) return 'Price on WhatsApp';
-  return old ? `<s><span class="sr-only">Old price </span>${rupees(old)}</s> <strong><span class="sr-only">New price </span>${rupees(price)}</strong>` : rupees(price);
+  // Colors, a photo or additions can raise the price of a gift you design yourself
+  const from = p.custom && [...p.custom.colors, ...p.custom.fonts, ...p.custom.designs].some(x => x.charge > 0) || p.custom?.photo_charge > 0 || p.custom?.extras.some(x => x.price !== 0) ? 'From ' : '';
+  return old ? `<s><span class="sr-only">Old price </span>${rupees(old)}</s> <strong><span class="sr-only">New price </span>${from}${rupees(price)}</strong>` : from + rupees(price);
 }
 function giftLabel(p) {
   if (!soldOut(p)) {
@@ -402,6 +437,21 @@ function giftLabel(p) {
     if (old) return '<span class="sale-tag">Sale</span>';
   }
   return p.is_new ? '<span class="on-offer">New</span>' : '';
+}
+
+// One badge on the photo, the most useful true thing about the gift
+function giftBadge(p) {
+  if (soldOut(p)) return '';
+  const label = giftLabel(p);
+  if (label) return `<span class="badge deal">${label.replace(/<[^>]+>/g, '').replace(/^[^:]+: /, '<span class="event-name">$&</span>')}</span>`;
+  if (p.custom) return '<span class="badge own">Ready to personalize</span>';
+  if (p.options.length > 1) return `<span class="badge own">${p.options.length} designs</span>`;
+  if (p.category_id === 'flowers') return '<span class="badge colors">Custom colors</span>';
+  return '';
+}
+function giftFacts(p) {
+  const charge = Number(website.delivery.charge);
+  return `${p.custom ? 'Your name on it' : 'Made to order'}, ${charge ? `${rupees(charge).replace(' ', '\u00a0')} delivery` : 'free delivery'}`;
 }
 
 function pictureTag(id, sizes, extra = '') {
@@ -417,7 +467,7 @@ try { savedGifts = JSON.parse(localStorage.getItem('dg_saved')) || []; } catch {
 function heartButton(p) {
   return `<button type="button" class="heart" data-action="saveGift" data-arg="${p.id}" aria-pressed="${savedGifts.includes(p.id)}" aria-label="Save ${escapeHtml(p.name)}"><span aria-hidden="true"><i class="ph ph-heart"></i><i class="ph-fill ph-heart"></i></span></button>`;
 }
-function saveGift(id) {
+function saveGift(id, value, el) {
   const on = !savedGifts.includes(id);
   savedGifts = on ? [...savedGifts, id] : savedGifts.filter(x => x !== id);
   try { localStorage.setItem('dg_saved', JSON.stringify(savedGifts)); } catch { /* private window: saved until the page closes */ }
@@ -427,8 +477,20 @@ function saveGift(id) {
     void b.offsetWidth; // starts the movement again when tapped twice quickly
     b.classList.add(on ? 'pour' : 'drain');
   });
+  if (on) {
+    const saved = byId('shop-cats').querySelector('[data-action="pickSaved"]');
+    if (el) flyTo(el, saved);
+    note('Saved', filters.saved ? '' : '<button type="button" class="link" data-action="showSaved">See saved gifts</button>');
+  } else byId('toast').hidden = true;
   // In the list of saved gifts, the gift leaves after its heart is empty
   if (filters.saved) setTimeout(() => { if (filters.saved) renderShop(); }, calm.matches ? 0 : 520);
+}
+function showSaved() {
+  byId('toast').hidden = true;
+  document.querySelectorAll('.modal-overlay.active').forEach(m => hideModal(m));
+  if (byId('shop-view').hidden) { history.pushState(null, '', '#shop'); baseHash = ''; route(); }
+  pickSaved();
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function pickSaved() {
   Object.assign(filters, { cat: '', offer: '', saved: true });
@@ -444,14 +506,32 @@ function giftCard(p) {
     : p.custom ? `<button type="button" class="btn btn-sm btn-ghost" data-action="openDesigner" data-arg="${p.id}" aria-label="Design ${name}">Design it</button>`
     : `<button type="button" class="btn btn-sm btn-ghost" data-action="${pick ? 'openGift' : 'openCheckout'}" data-arg="${p.id}" aria-label="Order ${name}">${pick ? 'Pick a design' : 'Order'}</button>`;
   return `<article class="gift">
-    <a class="gift-link" href="/gift/${p.id}">
-      <span class="gift-photo soft">${!p.photos.length && p.custom ? drawnGift(p) : pictureTag(p.photos[0], '(max-width: 760px) 46vw, (max-width: 1020px) 31vw, 300px', 'width="800" height="1000" loading="lazy"')}</span>
+    <a class="gift-link" href="/gift/${p.id}"${p.photos[1] ? ` data-second="${escapeHtml(pictureAt(picture(p.photos[1]), 480))}"` : ''}>
+      <span class="gift-photo soft">${!p.photos.length && p.custom ? drawnGift(p) : pictureTag(p.photos[0], '(max-width: 760px) 46vw, (max-width: 1020px) 31vw, 300px', 'width="800" height="1000" loading="lazy"')}<span class="see" aria-hidden="true">See details</span></span>
+      ${giftBadge(p)}
       <h3>${name}</h3>
     </a>
     ${heartButton(p)}
-    <div class="gift-text"><p class="price">${priceMarkup(p)}</p>${giftLabel(p)}</div>
+    <div class="gift-text"><p class="price">${priceMarkup(p)}</p><p class="facts">${giftFacts(p)}</p></div>
     ${button}
   </article>`;
+}
+
+// The last row of popular gifts is not always full. This card takes the places left over, for 4, 3 and 2 gifts in a row.
+function moreGiftsCard(popular) {
+  const left = (count, row) => (row - count % row) % row;
+  const few = Math.min(popular.length, 6); // smaller screens show six
+  const places = { 4: left(popular.length, 4), 3: left(few, 3), 2: left(few, 2) };
+  const section = byId('popular');
+  for (const row in places) {
+    section.classList.toggle(`fills-${row}`, places[row] > 0);
+    section.style.setProperty(`--left-${row}`, places[row] || 1);
+  }
+  const photos = content.products.filter(p => !p.popular && !p.custom && p.photos.length && !soldOut(p)).slice(0, 3);
+  return `<a class="more-card" href="#shop">
+    <span class="more-head"><strong>${escapeHtml(website.texts.popular_button)}</strong><small>${content.products.length} gifts</small><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+    <span class="more-photos">${photos.map(p => pictureTag(p.photos[0], '300px', 'width="800" height="1000" loading="lazy"')).join('')}</span>
+  </a>`;
 }
 
 // ---------- Everything on the page that comes from the content ----------
@@ -484,7 +564,12 @@ function renderWebsite() {
   document.querySelectorAll('[data-text]').forEach(el => {
     const text = fillText(texts[el.dataset.text], website);
     write(el, text);
-    if (!el.closest('button')) el.hidden = !text;
+    if (!el.closest('button')) (el.closest('.box-ctas a') || el).hidden = !text;
+  });
+  document.querySelectorAll('[data-rich]').forEach(el => {
+    const text = fillText(texts[el.dataset.rich], website);
+    if (el.dataset.was !== text) { el.innerHTML = richText(text); el.dataset.was = text; }
+    el.hidden = !text;
   });
   document.querySelectorAll('[data-fill]').forEach(el => write(el, fillText(el.dataset.fill, website)));
   byId('delivery-more').textContent = deliveryMore();
@@ -556,7 +641,7 @@ function renderPage() {
 
   const popular = content.products.filter(p => p.popular);
   if (!popular.length) byId('popular').hidden = true;
-  byId('popular-list').innerHTML = popular.map(giftCard).join('');
+  byId('popular-list').innerHTML = popular.map(giftCard).join('') + moreGiftsCard(popular);
   softPhotos(byId('popular-list'));
 
   // The first photo of the pen. Without one, a drawing.
@@ -576,6 +661,7 @@ function renderPage() {
 
   // Sorting by price only makes sense once some gifts have a price
   byId('sort-box').hidden = content.products.filter(p => p.price).length < 2;
+  homeMoments();
 }
 
 let firstLoad = true;
@@ -655,7 +741,7 @@ setInterval(() => {
   if (document.hidden) return;
   document.querySelectorAll('[data-ends]').forEach(el => {
     const html = countdownHtml(Date.parse(el.dataset.ends) - timeNow());
-    if (el.innerHTML !== html) el.innerHTML = html;
+    if (el.innerHTML !== html) tickTo(el, html);
   });
 }, 1000);
 // A phone that was asleep checks again at once
@@ -685,21 +771,26 @@ if (PREVIEW) {
 const filters = { cat: '', occ: '', offer: '', q: '', sort: '', saved: false };
 byId('shop-occasion').insertAdjacentHTML('beforeend', OCCASIONS.map(o => `<option value="${o.id}">${o.name}</option>`).join(''));
 
+// Does the gift fit all the words?
+function giftMatches(p, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const cat = content.categories.find(c => c.id === p.category_id)?.name;
+  const occ = OCCASIONS.filter(o => p.occasions.includes(o.id)).map(o => o.name);
+  const text = [p.name, p.description, cat, ...occ, ...p.inside, ...p.options.map(o => o.label)].join(' ').toLowerCase();
+  // "mugs" should also find "mug"
+  return words.every(w => text.includes(w) || (w.length > 3 && w.endsWith('s') && text.includes(w.slice(0, -1))));
+}
+
 function renderShop() {
   const running = offersNow();
   if (filters.offer && filters.offer !== 'all' && !running.some(o => o.id === filters.offer)) filters.offer = running.length ? 'all' : '';
   const shown = running.filter(o => filters.offer === 'all' || o.id === filters.offer);
-  const words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   const list = content.products.filter(p => {
     if (filters.saved && !savedGifts.includes(p.id)) return false;
     if (filters.cat && p.category_id !== filters.cat) return false;
     if (filters.occ && !p.occasions.includes(filters.occ)) return false;
     if (filters.offer && !shown.some(o => offerCovers(o, p))) return false;
-    const cat = content.categories.find(c => c.id === p.category_id)?.name;
-    const occ = OCCASIONS.filter(o => p.occasions.includes(o.id)).map(o => o.name);
-    const text = [p.name, p.description, cat, ...occ, ...p.inside, ...p.options.map(o => o.label)].join(' ').toLowerCase();
-    // "mugs" should also find "mug"
-    return words.every(w => text.includes(w) || (w.length > 3 && w.endsWith('s') && text.includes(w.slice(0, -1))));
+    return giftMatches(p, filters.q);
   });
   if (filters.sort) {
     // Gifts without a price go last
@@ -814,8 +905,36 @@ function showPhoto(id) {
   byId('gift-body').querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
 }
 
-function orderGift(id) {
-  openCheckout(id, document.querySelector('input[name="gift-option"]:checked')?.value);
+function orderGift(id, el) {
+  orderNow(id, document.querySelector('input[name="gift-option"]:checked')?.value, el);
+}
+// The gift goes into the cart, the button says so, a small copy flies to the cart, and then the order opens
+async function orderNow(id, value, el) {
+  const gift = findGift(id);
+  if (gift?.custom) return openDesigner(gift.id);
+  if (el?.disabled || el?.classList.contains('picked')) return;
+  if (!el || calm.matches || PREVIEW) return openCheckout(id, value);
+  countLater = true;
+  const problem = addToCart(id, value);
+  if (problem) { countLater = false; return openCart(problem); }
+  const isButton = el.classList.contains('btn');
+  const progress = isButton && progressButton(el, 'Added');
+  progress && progress.done('Added');
+  el.classList.add('picked');
+  const cartButton = [...document.querySelectorAll('.nav-links [data-action="openCart"], .phone-bar [data-action="openCart"]')].find(b => b.offsetWidth);
+  const photo = el.closest('.gift')?.querySelector('.gift-photo') || el.querySelector('img');
+  const inWindow = document.querySelector('.modal-overlay.active');
+  try {
+    await Promise.all([pause(620), !inWindow && flyTo(photo || el, cartButton, photo?.querySelector?.('img')?.currentSrc || photo?.currentSrc)]);
+  } finally {
+    countLater = false;
+    countCart();
+    progress && progress.end();
+    el.classList.remove('picked');
+  }
+  el.focus({ preventScroll: true });
+  // The customer may have opened something else in the meantime
+  if (document.querySelector('.modal-overlay.active') === inWindow) openCart();
 }
 
 // ---------- Page links: #shop, #shop/baskets, #shop/for-birthday, #shop/offer, #offer/new-year, #gift/red-basket ----------

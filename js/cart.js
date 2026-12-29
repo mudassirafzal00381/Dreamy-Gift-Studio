@@ -34,7 +34,9 @@ function saveCart() {
   const keep = cart.map(({ id, name, option, qty, message, work: design, lostPhoto }) => ({ id, name, option, qty, message, ...(design && { pick: design.pick, photo: Boolean(design.photo) || lostPhoto }) }));
   try { localStorage.setItem('dg_cart', JSON.stringify(keep)); } catch { /* private window: the order stays while the page is open */ }
 }
+let countLater = false; // the number waits until the gift has flown to the cart
 function countCart() {
+  if (countLater) return;
   const n = cart.reduce((sum, i) => sum + i.qty, 0);
   document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = n; el.hidden = !n; });
   document.querySelectorAll('[data-action="openCart"]').forEach(el => el.setAttribute('aria-label', n ? `Cart, ${n} ${n === 1 ? 'gift' : 'gifts'}` : 'Cart, empty'));
@@ -68,18 +70,21 @@ function openCheckout(giftId, value, design) {
     else cart.push({ key: ++cartKey, id: gift.id, name: gift.name, option: '', qty: 1, message: '', work: design, lostPhoto: false });
     design.item = old ? old.key : cartKey;
     forgetDesign(gift.id);
-  } else {
-    const name = gift ? gift.name : value;
-    const option = gift?.options.length ? value || '' : '';
-    if (!name) return;
-    // Pressing Order twice on the same gift does not add it twice. The customer sees the quantity in the window.
-    if (!cart.some(i => i.id === (gift?.id ?? null) && i.name === name && i.option === option)) {
-      if (cart.length >= 20) return openCart('One order can have 20 different gifts. Send this order first, then start another one.');
-      cart.push({ key: ++cartKey, id: gift?.id ?? null, name, option, qty: 1, message: '', work: null, lostPhoto: false });
-    }
-  }
+  } else return openCart(addToCart(giftId, value));
   saveCart();
   openCart();
+}
+// Puts a gift without a design in the cart. Gives back the problem, if there is one.
+function addToCart(giftId, value) {
+  const gift = findGift(giftId);
+  const name = gift ? gift.name : value;
+  const option = gift?.options.length ? value || '' : '';
+  if (!name) return 'This gift is not available any more.';
+  if (cart.some(i => i.id === (gift?.id ?? null) && i.name === name && i.option === option)) return '';
+  if (cart.length >= 20) return 'One order can have 20 different gifts. Send this order first, then start another one.';
+  cart.push({ key: ++cartKey, id: gift?.id ?? null, name, option, qty: 1, message: '', work: null, lostPhoto: false });
+  saveCart();
+  return '';
 }
 
 function openCart(problem) {
@@ -265,6 +270,7 @@ function fieldError(id, text) {
   byId(`${id}-error`).textContent = text;
   if (text) byId(id).setAttribute('aria-invalid', 'true'); else byId(id).removeAttribute('aria-invalid');
 }
+byId('checkout-form').addEventListener('change', (e) => { if (Object.hasOwn(FIELD_CHECKS, e.target.id)) markGood(e.target, !FIELD_CHECKS[e.target.id](e.target.value.trim())); });
 byId('checkout-form').addEventListener('input', (e) => { if (Object.hasOwn(FIELD_CHECKS, e.target.id)) fieldError(e.target.id, ''); orderId = ''; });
 
 function orderIsComplete() {
@@ -279,7 +285,8 @@ function orderIsComplete() {
   for (const [id, check] of Object.entries(FIELD_CHECKS)) {
     const text = check(byId(id).value.trim());
     fieldError(id, text);
-    if (text) first ||= byId(id);
+    markGood(byId(id), !text);
+    if (text) { first ||= byId(id); shake(byId(id)); }
   }
   first?.scrollIntoView({ block: 'center' });
   first?.focus({ preventScroll: true });

@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" integrity="sha384-pPVoXE8ft+zxKtxIDDI7SfTK6y95NHm4qa+hKEg/hs8VkjW5IP+9/dGOPCbDpUPl" crossorigin="anonymous">
   </noscript>
-  <link rel="preload" as="image" href="/src/opt/hero-basket-600.webp" imagesrcset="/src/opt/hero-basket-600.webp 600w, /src/opt/hero-basket-1000.webp 1000w" imagesizes="(max-width: 760px) 92vw, 600px" fetchpriority="high">
+  <link rel="preload" as="image" href="/src/opt/hero-basket-600.webp" imagesrcset="/src/opt/hero-basket-600.webp 600w, /src/opt/hero-basket-1000.webp 1000w" imagesizes="(max-width: 760px) 76vw, 460px" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -41,6 +41,7 @@
   <div class="container"><span><strong id="offer-label"></strong><span class="long"> <span id="offer-text"></span></span></span> <a href="#shop/offer" id="offer-link">See offer gifts</a></div>
 </aside>
 
+<div id="page-top" aria-hidden="true"></div>
 <header class="site-head">
   <div class="container nav">
     <a href="#home" class="brand"><img src="/src/opt/logo-96.webp" width="50" height="50" alt=""><span>Dreamy Gift Studio</span></a>
@@ -48,6 +49,7 @@
       <a href="#shop">Shop</a>
       <a href="#customize">Customize</a>
       <a href="#shop/offer" data-offer-only hidden>Offers</a>
+      <a href="#how">How to order</a>
       <button type="button" data-action="openModal" data-arg="track-modal">Track order</button>
       <button type="button" data-action="openCart" aria-label="Cart">Cart <b class="count-mark" data-cart-count hidden></b></button>
       <a class="btn" href="https://wa.me/923336861680" data-whatsapp target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a>
@@ -59,6 +61,7 @@
       <input type="search" id="site-search-text" aria-label="Search gifts" placeholder="Search gifts" autocomplete="off" enterkeyhint="search" maxlength="80">
       <button type="button" data-action="closeSearch" aria-label="Close search"><i class="ph ph-x" aria-hidden="true"></i></button>
     </form>
+    <div class="search-more" id="search-more" role="group" aria-labelledby="search-more-title" inert><p id="search-more-title">Try one of these</p><div id="search-words"></div></div>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu">
@@ -66,6 +69,7 @@
   <a href="#customize">Customize</a>
   <a href="#shop/offer" data-offer-only hidden>Offers</a>
   <button type="button" data-action="openTrackFromMenu">Track order</button>
+  <a href="#how">How to order</a>
   <a href="#delivery">Delivery</a>
   <a href="#faq">Questions</a>
   <a href="#contact">Contact</a>
@@ -74,18 +78,31 @@
 <main id="main" tabindex="-1">
 <div id="home">
 
-<section class="hero">
+<section class="hero" id="hero">
   <div class="container">
     <div class="box">
       <div class="box-copy">
-        <h1 data-text="hero_title">Gifts sent all over Pakistan</h1>
-        <p data-text="hero_text">Handmade baskets, bouquets, gift boxes, name mugs and pens, made to order in Muzaffargarh.</p>
+        <h1 id="hero-title"><span class="h-line">Handmade gifts,</span> <span class="h-line">made for their <span class="occasion"><span class="sr-only">moment</span><span class="words" aria-hidden="true"><span class="on">moment</span><span>birthday</span><span>Eid</span><span>wedding</span><span>graduation</span></span><svg class="ribbon-line" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M5 13C60 3 118 3 158 10S252 17 295 6" pathLength="1"/></svg></span></span></h1>
+        <p data-text="hero_text">Baskets, bouquets, gift boxes, name mugs and pens, made in Muzaffargarh and delivered all over Pakistan.</p>
         <div class="box-ctas">
-          <a href="#shop" class="btn btn-primary" data-text="hero_button">Shop gifts</a>
+          <a href="#shop" class="btn btn-primary"><span data-text="hero_button">Shop gifts</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           <a href="#customize" class="btn btn-ghost" data-text="hero_button2">Customize a gift</a>
         </div>
+        <ul class="trust">
+          <li><i class="ph ph-hand-heart" aria-hidden="true"></i>Made after you order</li>
+          <li><i class="ph ph-palette" aria-hidden="true"></i>Colors customizable</li>
+          <li><i class="ph ph-truck" aria-hidden="true"></i><span data-fill="{delivery charge} delivery">Rs. 300 delivery</span></li>
+          <li><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp confirmation</li>
+        </ul>
       </div>
-      <div class="box-photo"><img id="banner-photo" src="/src/opt/hero-basket-600.webp" srcset="/src/opt/hero-basket-600.webp 600w, /src/opt/hero-basket-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 600px" width="1178" height="1335" alt="Chocolate gift basket wrapped in clear net with a blue satin bow" fetchpriority="high"></div>
+      <div class="collage">
+        <span class="layer main" data-depth="4"><span class="print"><img id="banner-photo" src="/src/opt/hero-basket-600.webp" srcset="/src/opt/hero-basket-600.webp 600w, /src/opt/hero-basket-1000.webp 1000w" sizes="(max-width: 760px) 76vw, 460px" width="1178" height="1335" alt="Chocolate gift basket wrapped in clear net with a blue satin bow" fetchpriority="high"></span></span>
+        <a class="layer one" data-depth="9" id="hero-one" href="/gift/blue-tulips"><span class="print polaroid"><img src="/src/opt/hd-blue-tulips-480.webp" width="480" height="600" alt="Blue pipe cleaner tulips in cream wrap" decoding="async" fetchpriority="low"></span></a>
+        <a class="layer two" data-depth="-8" id="hero-two" href="/gift/name-mug"><span class="print polaroid"><img src="/src/opt/hd-name-mug-480.webp" width="480" height="600" alt="White mug with a sample name" decoding="async" fetchpriority="low"><span class="float-tag"><i class="ph ph-pencil-simple-line" aria-hidden="true"></i>Add their name</span></span></a>
+        <span class="layer made" data-depth="6"><span class="print ribbon-tag">Made to order</span></span>
+        <span class="layer sent" data-depth="-5"><span class="print float-tag"><i class="ph ph-truck" aria-hidden="true"></i>Delivered across Pakistan</span></span>
+        <span class="drift" aria-hidden="true"><i class="ph-fill ph-sparkle"></i><i class="ph-fill ph-heart"></i><b></b><i class="ph-fill ph-sparkle"></i><b></b><i class="ph-fill ph-heart"></i><b></b></span>
+      </div>
       <span class="box-ribbon" aria-hidden="true"></span>
       <img class="box-bow" src="/src/opt/bow-blue-520.webp" width="520" height="431" alt="">
     </div>
@@ -124,7 +141,19 @@
 
 <section id="customize" style="padding-top:0">
   <div class="container">
-    <div class="head"><h2 data-text="customize_title">Put their name on it</h2><p data-text="customize_text">Tell us the name, the words or the design. We confirm the spelling with you before we start.</p></div>
+    <div class="head"><h2 data-rich="customize_title">Put their <em class="hand">name</em> on it</h2><p data-text="customize_text">Tell us the name, the words or the design. We confirm the spelling with you before we start.</p></div>
+    <!-- Type a name and see it on the gift (js/home.js) -->
+    <div class="try" id="try" hidden>
+      <form class="try-side" data-submit="tryNext" novalidate>
+        <h3 data-text="try_title">See their name before you order</h3>
+        <p data-text="try_text">Type a name and watch it appear on the gift.</p>
+        <div class="chips" id="try-tabs" role="group" aria-label="Gift"></div>
+        <div class="form-group"><label for="try-name">Their name</label><input id="try-name" data-input="tryName" dir="auto" maxlength="18" autocomplete="off" placeholder="For example Ayesha" aria-describedby="try-error"><p class="d-error" id="try-error" role="alert"></p></div>
+        <button type="submit" class="btn btn-primary"><span>Continue with this name</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+      </form>
+      <div class="try-stage"><canvas id="try-canvas" role="img" width="1000" height="860" aria-label="Preview"></canvas>
+        <div class="d-sides" id="try-sides" role="group" aria-label="Side"></div></div>
+    </div>
     <div class="custom-grid">
       <article class="c-card c-mug">
         <img id="mug-photo" src="/src/opt/hd-name-mug-800.webp" srcset="/src/opt/hd-name-mug-800.webp 800w, /src/opt/hd-name-mug-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 680px" width="800" height="1000" alt="White mug printed with a sample name and a graduation cap" loading="lazy" decoding="async">
@@ -157,10 +186,10 @@
 <section id="how" class="how">
   <div class="container">
     <div class="head"><h2 data-text="how_title">How to order</h2></div>
-    <ol>
-      <li><span class="knot"><i class="ph ph-gift" aria-hidden="true"></i></span><h3 data-text="step1_title">Choose your gifts</h3><p data-text="step1_text">Press Order on a gift. You can add more gifts to the same order.</p></li>
-      <li><span class="knot"><i class="ph ph-pencil-simple-line" aria-hidden="true"></i></span><h3 data-text="step2_title">Tell us the details</h3><p data-text="step2_text">Add your colors, names, address and delivery date.</p></li>
-      <li><span class="knot"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span><h3 data-text="step3_title">Confirm on WhatsApp</h3><p data-text="step3_text">We agree the price with you, then we start making it.</p></li>
+    <ol id="how-steps">
+      <li><span class="knot"><i class="ph ph-gift" aria-hidden="true"></i><b aria-hidden="true">1</b></span><h3 data-text="step1_title">Choose your gifts</h3><p data-text="step1_text">Press Order on a gift. You can add more gifts to the same order.</p></li>
+      <li><span class="knot"><i class="ph ph-pencil-simple-line" aria-hidden="true"></i><b aria-hidden="true">2</b></span><h3 data-text="step2_title">Tell us the details</h3><p data-text="step2_text">Add your colors, names, address and delivery date.</p></li>
+      <li><span class="knot"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><b aria-hidden="true">3</b><i class="ph ph-check tick" aria-hidden="true"></i></span><h3 data-text="step3_title">Confirm on WhatsApp</h3><p data-text="step3_text">We agree the price with you, then we start making it.</p></li>
     </ol>
   </div>
 </section>
@@ -174,6 +203,11 @@
         <p id="delivery-more" hidden></p>
       </div>
       <div class="charge"><strong data-fill="{delivery charge}">Rs. 300</strong><span>delivery charge</span></div>
+      <ol class="route" id="route">
+        <li><i class="ph ph-gift" aria-hidden="true"></i><span data-fill="Made and packed in {studio}">Made and packed in Muzaffargarh</span></li>
+        <li><i class="ph ph-truck" aria-hidden="true"></i><span>Sent to any city in Pakistan</span></li>
+        <li><i class="ph ph-map-pin" aria-hidden="true"></i><span>Followed with your tracking ID</span></li>
+      </ol>
       <p class="no-cakes"><i class="ph ph-info" aria-hidden="true"></i> <span data-fill="{not delivered}">We do not deliver cakes or fresh flowers.</span></p>
     </div>
   </div>
@@ -181,6 +215,11 @@
 
 <section id="reviews" style="padding-top:0">
   <div class="container">
+    <!-- Shown until there are real reviews -->
+    <div class="studio" id="studio">
+      <div class="head"><h2 data-text="studio_title">From our studio</h2><p data-text="studio_text">A closer look at gifts we made.</p></div>
+      <div class="studio-grid" id="studio-grid"></div>
+    </div>
     <div class="reviews-row">
       <div>
         <h2 id="reviews-title" data-text="reviews_title">Bought a gift from us?</h2>
@@ -216,14 +255,14 @@
         <div class="method" id="contact-hours" hidden><i class="ph ph-clock" aria-hidden="true"></i><span><strong>Opening hours</strong><span></span></span></div>
       </div>
     </div>
-      <form class="contact-form" data-submit="sendToWhatsApp">
+      <form class="contact-form" data-submit="sendToWhatsApp" id="contact-form" novalidate>
         <h3 data-text="form_title">Send us your idea</h3>
         <div class="form-row">
-          <div class="form-group">
+          <div class="form-group float">
             <label for="contact-name">Your name</label>
             <input type="text" id="contact-name" maxlength="80" placeholder="e.g. Sara Ahmed" autocomplete="name">
           </div>
-          <div class="form-group">
+          <div class="form-group float">
             <label for="contact-phone">WhatsApp number</label>
             <input type="tel" id="contact-phone" maxlength="20" placeholder="+92 300 0000000" autocomplete="tel">
           </div>
@@ -248,11 +287,13 @@
             <input type="date" id="contact-date">
           </div>
         </div>
-        <div class="form-group">
+        <div class="form-group float">
           <label for="contact-message">Tell us your idea</label>
-          <textarea id="contact-message" maxlength="1000" placeholder="Theme, colors, budget, anything you have in mind"></textarea>
+          <textarea id="contact-message" maxlength="1000" placeholder="Theme, colors, budget, anything you have in mind" required aria-describedby="contact-message-error"></textarea>
+          <p class="d-error" id="contact-message-error" role="alert"></p>
         </div>
         <button type="submit" class="btn btn-primary form-submit sparkle-btn"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> <span data-text="form_button">Send via WhatsApp</span></button>
+        <p class="form-sent" id="contact-sent" role="status" hidden></p>
       </form>
   </div>
 </section>
@@ -313,6 +354,8 @@
   <a class="wa" href="https://wa.me/923336861680" data-whatsapp target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> WhatsApp</a>
 </nav>
 </div>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <!-- GIFT WINDOW -->
 <div id="gift-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gift-name">
@@ -501,6 +544,7 @@
 <script src="/js/custom.js" defer></script>
 <script src="/js/design.js" defer></script>
 <script src="/js/cart.js" defer></script>
+<script src="/js/home.js" defer></script>
 <script src="/js/app.js" defer></script>
 </body>
 </html>

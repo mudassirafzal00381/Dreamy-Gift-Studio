@@ -197,6 +197,7 @@ function pickDesign(el) {
     // Show the side that is being written on
     if (work.gift.custom.shape !== 'frame') designSide(key === 'message' ? 'back' : 'front', true);
   }
+  paintHow ||= 'soft';
   paint();
 }
 function pickExtra(el) {
@@ -211,6 +212,7 @@ function pickExtra(el) {
 function designSide(side, quiet) {
   if (work.side === side) return;
   work.side = side;
+  paintHow = 'turn';
   byId('design-form').querySelectorAll('.d-sides button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === side)));
   glidePill(byId('design-form').querySelector('.d-sides'));
   if (quiet !== true) paint();
@@ -218,6 +220,7 @@ function designSide(side, quiet) {
 
 // ---------- Drawing ----------
 let turn = 0;
+let paintHow = ''; // soft: the new letters or color fade in. turn: the gift shows its other side.
 async function paint() {
   const now = ++turn;
   const made = finished();
@@ -228,7 +231,12 @@ async function paint() {
   const assets = await designAssets(shown, work.photo?.small, artOf(shown));
   if (now !== turn || !byId('d-front')) return;
   const side = work.step === 2 ? 'front' : work.side;
+  const how = paintHow;
+  paintHow = '';
+  if (how === 'soft') softCanvas(byId('d-front'));
   drawGift(byId('d-front'), shown, assets, side);
+  byId('d-front').dataset.drawn = '1';
+  if (how === 'turn') turnCanvas(byId('d-front'), side === 'back' ? 1 : -1);
   if (byId('d-back')) drawGift(byId('d-back'), shown, assets, 'back');
   const say = (id, which) => byId(id)?.setAttribute('aria-label', `Preview of the ${which}: ${designLines(shown).map(([a, b]) => `${a} ${b}`).join(', ')}`);
   const c = work.gift.custom;

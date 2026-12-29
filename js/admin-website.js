@@ -19,12 +19,12 @@ const TEXT_PARTS = [
   ['categories', 'Categories', [['categories_title', 'Heading']]],
   ['occasions', 'Occasions', [['occasions_title', 'Heading'], ['occasions_text', 'Text', 1]]],
   ['popular', 'Popular gifts', [['popular_title', 'Heading'], ['popular_text', 'Text', 1], ['popular_button', 'Button']]],
-  ['customize', 'Mug, pen, card and designs', [['customize_title', 'Heading'], ['customize_text', 'Text', 1],
+  ['customize', 'Mug, pen, card and designs', [['customize_title', 'Heading'], ['customize_text', 'Text', 1], ['try_title', 'Try a name heading'], ['try_text', 'Try a name text', 1],
     ['mug_title', 'Mug heading'], ['mug_text', 'Mug text', 1], ['mug_button', 'Mug button'], ['pen_title', 'Pen heading'], ['pen_text', 'Pen text', 1], ['pen_button', 'Pen button'],
     ['card_title', 'Card heading'], ['card_text', 'Card text', 1], ['card_button', 'Card button'], ['pipe_title', 'Designs heading'], ['pipe_text', 'Designs text', 1], ['pipe_button', 'Designs button']], ['mug', 'product']],
   ['how', 'How to order', [['how_title', 'Heading'], ['step1_title', 'First step'], ['step1_text', 'First step text', 1], ['step2_title', 'Second step'], ['step2_text', 'Second step text', 1], ['step3_title', 'Third step'], ['step3_text', 'Third step text', 1]]],
   ['delivery', 'Delivery', [['delivery_title', 'Heading'], ['delivery_text', 'Text', 1]]],
-  ['reviews', 'Reviews', [['reviews_title', 'Heading before the first review'], ['reviews_text', 'Text before the first review', 1], ['reviews_title_full', 'Heading above reviews'], ['reviews_text_full', 'Text above reviews', 1], ['reviews_button', 'Button']]],
+  ['reviews', 'Reviews', [['studio_title', 'Photos heading, before the first review'], ['studio_text', 'Photos text, before the first review', 1], ['reviews_title', 'Heading before the first review'], ['reviews_text', 'Text before the first review', 1], ['reviews_title_full', 'Heading above reviews'], ['reviews_text_full', 'Text above reviews', 1], ['reviews_button', 'Button']]],
   ['faq', 'Questions and answers', [['faq_title', 'Heading']]],
   ['contact', 'Contact', [['contact_title', 'Heading'], ['form_title', 'Form heading'], ['form_button', 'Form button']]],
   ['footer', 'Bottom of the page', [['footer_text', 'Text', 1]]],
@@ -103,7 +103,7 @@ function siteField(path, label, { long, number, max = 120, hint = '', part = '',
     : number ? `<input type="number" ${common} min="0" max="${number}" step="1" inputmode="numeric" value="${value ?? ''}">`
     : `<input ${common} maxlength="${max}" value="${escapeHtml(value)}">`}</div>`;
 }
-const WORDS_HINT = '<p class="hint gap">These words fill themselves in: {delivery charge}, {whatsapp}, {not delivered}.</p>';
+const WORDS_HINT = '<p class="hint gap">These words fill themselves in: {delivery charge}, {whatsapp}, {not delivered}. In the first heading, {occasion} is the word that changes. In the heading above the mug, a word between two stars, like *name*, is shown in handwriting.</p>';
 
 function pictureChoice(slot, kind, name, note = '') {
   return `<div class="site-pic">${thumb(site.pictures[slot], kind === 'logo' ? 'thumb square' : 'thumb')}<div><strong>${name}</strong>${note ? `<p class="hint">${note}</p>` : ''}</div>
