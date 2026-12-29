@@ -61,15 +61,15 @@ You can now share this URL with your clients! They will be able to:
 - Track their order statuses.
 
 You can access your Admin Panel by visiting:
-`https://<your-username>.github.io/dreamy-gift-studio/#admin`
+`https://<your-username>.github.io/dreamy-gift-studio/admin/`
 
 ---
 
 ## Technical Note: Supabase vs Fallback Mode
-By default, the website runs in **Local Fallback Mode** which stores all orders and reviews inside the browser's `localStorage`. This allows you to test the entire client ordering, review submission, and admin dashboard workflows immediately without any database setup!
+By default, the website runs in **Local Fallback Mode** which stores all orders and reviews inside the browser's `localStorage`. This allows you to test ordering and tracking without any database setup. The admin panel needs the database!
 
 Once you are ready to connect a live database:
 1. Follow [database_setup.md](database_setup.md) first.
-2. Open [js/app.js](js/app.js) and find `SUPABASE_URL` near the top.
-3. Replace the `SUPABASE_URL` and `SUPABASE_ANON_KEY` placeholders with your project URL and publishable (anon) key.
+2. Open [js/config.js](js/config.js).
+3. Fill `SUPABASE_URL` and `SUPABASE_KEY` with your project URL and publishable (anon) key.
 4. Save, commit, and run `git push` to deploy it live!

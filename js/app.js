@@ -1,69 +1,8 @@
-// =========================================================================
-// DATABASE & SUPABASE CONFIGURATION
-// =========================================================================
-
-// REPLACE these placeholders with your actual Supabase credentials.
-// Once set, the app will automatically transition from local fallback mode to your live database.
-const SUPABASE_URL = "https://your-supabase-project-id.supabase.co";
-const SUPABASE_ANON_KEY = "your-anon-key";
-
-let supabaseClient = null;
-let useFallback = true;
-
-// The Supabase library is only downloaded once real credentials are set,
-// so visitors don't pay for it while the site runs on local storage.
-const dbReady = (async () => {
-  if (!SUPABASE_URL || SUPABASE_URL.includes("your-supabase")) return;
-  try {
-    await new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      // Pinned version plus integrity hash: the browser refuses the file if it was changed
-      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
-      script.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
-      script.crossOrigin = 'anonymous';
-      script.onload = resolve;
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    useFallback = false;
-    console.log("Supabase connected successfully.");
-  } catch (e) {
-    console.error("Failed to connect to Supabase. Falling back to local storage.", e);
-  }
-})();
-
-// Admin login for local-storage mode. Only a SHA-256 hash of the password is kept here.
-const ADMIN_USERNAME = 'ayesha';
-const ADMIN_PASSWORD_SHA256 = '0a460bd2dc842f31d1fa0e8d11a75f3021642ed48dadfa892724c35eca8e05e1';
-
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-const defaultReviews = [
-  { id: 'rev-default-1', name: 'Fatima A.', rating: 5, text: "The gift hamper was absolutely stunning! My wife was in tears of joy. Dreamy Gift Studio truly lives up to their name. Will order again!", status: 'approved', created_at: new Date().toISOString() },
-  { id: 'rev-default-2', name: 'Ahmed K.', rating: 5, text: "Ordered a custom nikah frame and it came out so beautifully. The calligraphy was perfect. Everyone at the event loved it!", status: 'approved', created_at: new Date().toISOString() },
-  { id: 'rev-default-3', name: 'Sara M.', rating: 5, text: "The chocolate bouquet was amazing! Such a unique and thoughtful gift. Fast response on WhatsApp and delivered on time. Highly recommend!", status: 'approved', created_at: new Date().toISOString() }
-];
-
-if (!localStorage.getItem('dg_reviews')) {
-  localStorage.setItem('dg_reviews', JSON.stringify(defaultReviews));
-}
+// Sample reviews saved by older versions of this page are removed: only real ones are shown
+localStorage.setItem('dg_reviews', JSON.stringify(
+  JSON.parse(localStorage.getItem('dg_reviews') || '[]').filter(r => !String(r.id).startsWith('rev-default-'))));
 if (!localStorage.getItem('dg_orders')) {
   localStorage.setItem('dg_orders', JSON.stringify([]));
-}
-
-// Escape user-supplied text before it goes into innerHTML
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-// Only allow real web images. Blocks links such as "javascript:..." saved by an attacker.
-function safePhotoUrl(value) {
-  const url = String(value ?? '');
-  return /^https:\/\//i.test(url) || /^data:image\/(jpeg|png|webp);base64,/i.test(url) ? url : '';
 }
 
 // Unguessable ID, without letters that look alike (0/O, 1/I)
@@ -78,16 +17,22 @@ function newTrackingId() {
 // =========================================================================
 
 const ACTIONS = {
-  openModal, closeModal, openCheckoutModal, switchAdminTab, handleAdminLogout,
-  updateReviewStatus, deleteReview,
+  openModal, closeModal, openCheckout, openCart: () => openCart(), moreGifts, stepQty, removeItem, changeDesign, copyId,
+  openDesigner, designStep, designSide, turnPhoto, resetPhoto, removeDesignPhoto,
+  openPolicy, openGift, orderGift, showPhoto, pickCategory, pickOffer, clearFilters: () => clearFilters(), useCoupon, removeCoupon,
   toggleMenu: () => toggleMenu(),
   openTrackFromMenu: () => { toggleMenu(false); openModal('track-modal'); },
   setRating: (n) => setRating(Number(n)),
 };
-const FORMS = { handleAdminLogin, handleCheckoutSubmit, handleReviewSubmit, handleTrackSubmit, sendToWhatsApp };
+const FORMS = { designNext, handleCheckoutSubmit, handleReviewSubmit, handleTrackSubmit, sendToWhatsApp };
 const INPUTS = {
-  filterAdminOrders, filterAdminReviews,
-  updateOrderStatus: (el) => updateOrderStatus(el.dataset.arg, el.value),
+  searchGifts: (el) => { filters.q = el.value; renderShop(); },
+  pickOccasion: (el) => { filters.occ = el.value; renderShop(); },
+  sortGifts: (el) => { filters.sort = el.value; renderShop(); },
+  updateBill: () => showBill(),
+  setQty, setMessage,
+  pickOption: (el) => showPhoto(el.dataset.photo),
+  pickDesign, pickExtra, addDesignPhoto, movePhoto,
 };
 
 document.addEventListener('click', (e) => {
@@ -111,10 +56,6 @@ document.addEventListener('submit', (e) => {
 
 document.querySelectorAll('link[data-late-css]').forEach(l => { l.media = 'all'; });
 
-// Seasonal offer shows only until its end date
-const offer = document.getElementById('offer');
-if (offer) offer.hidden = Date.now() > Date.parse(offer.dataset.until);
-
 // =========================================================================
 // MOTION & INTERACTION LAYER
 // =========================================================================
@@ -129,96 +70,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const d = new Date();
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   document.getElementById('contact-date').min = today;
-  document.getElementById('order-date').min = today;
 })();
-
-// Reveal on scroll
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('is-in'); revealObserver.unobserve(e.target); }
-  });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal, .reveal-scale').forEach(el => revealObserver.observe(el));
-
-// Pause hero and ticker loops while they are off screen (saves CPU/battery, smoother scrolling)
-const loopObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
-});
-document.querySelectorAll('#hero, .ticker').forEach(el => loopObserver.observe(el));
-
-// Nav elevation once the page leaves the top
-const navWrap = document.getElementById('nav-wrap');
-new IntersectionObserver(([e]) => navWrap.classList.toggle('is-scrolled', !e.isIntersecting))
-  .observe(document.getElementById('top-sentinel'));
-
-// Count-up numbers
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    counterObserver.unobserve(e.target);
-    const el = e.target;
-    const target = parseInt(el.dataset.count, 10);
-    if (reduceMotion) { el.textContent = target.toLocaleString('en-US'); return; }
-    const duration = 1600;
-    const start = performance.now();
-    const tick = (now) => {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 4);
-      el.textContent = Math.round(target * eased).toLocaleString('en-US');
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-}, { threshold: 0.6 });
-document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
-
-// Hero depth parallax following the pointer
-const hero = document.getElementById('hero');
-const layers = document.querySelectorAll('#hero-visual .layer');
-if (!reduceMotion && finePointer) {
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    layers.forEach(l => {
-      const d = parseFloat(l.dataset.depth);
-      l.style.transform = `translate3d(${-x * d}px, ${-y * d}px, 0)`;
-    });
-  });
-  hero.addEventListener('pointerleave', () => layers.forEach(l => l.style.transform = ''));
-}
-
-// Tilt + spotlight on product cards
-if (!reduceMotion && finePointer) {
-  document.querySelectorAll('.tilt').forEach(card => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--ry', `${(px - 0.5) * 8}deg`);
-      card.style.setProperty('--rx', `${(0.5 - py) * 8}deg`);
-      card.style.setProperty('--sx', `${px * 100}%`);
-      card.style.setProperty('--sy', `${py * 100}%`);
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.setProperty('--rx', '0deg');
-      card.style.setProperty('--ry', '0deg');
-    });
-  });
-
-  // Magnetic primary CTA
-  document.querySelectorAll('.magnetic').forEach(btn => {
-    btn.addEventListener('pointermove', (e) => {
-      const r = btn.getBoundingClientRect();
-      btn.style.setProperty('--mx', `${(e.clientX - r.left - r.width / 2) * 0.25}px`);
-      btn.style.setProperty('--my', `${(e.clientY - r.top - r.height / 2) * 0.35}px`);
-    });
-    btn.addEventListener('pointerleave', () => {
-      btn.style.setProperty('--mx', '0px');
-      btn.style.setProperty('--my', '0px');
-    });
-  });
-}
 
 // Sparkle burst when an order/send button is pressed
 function sparkleBurst(x, y) {
@@ -241,49 +93,6 @@ document.addEventListener('click', (e) => {
   if (btn) sparkleBurst(e.clientX, e.clientY);
 });
 
-// Process steps: activate the step crossing the middle of the viewport
-const steps = [...document.querySelectorAll('#steps .step')];
-const ring = document.getElementById('ring');
-const ringIcons = ring ? [...ring.querySelectorAll('i')] : [];
-const stepsFill = document.getElementById('steps-fill');
-function setStep(index) {
-  steps.forEach((s, i) => {
-    s.classList.toggle('is-active', i === index);
-    s.classList.toggle('is-done', i < index);
-  });
-  ringIcons.forEach((ic, i) => ic.classList.toggle('is-active', i === index));
-  if (ring) ring.style.setProperty('--p', (index + 1) / steps.length);
-  stepsFill.style.setProperty('--p', steps.length > 1 ? index / (steps.length - 1) : 1);
-}
-const stepObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) setStep(steps.indexOf(e.target)); });
-}, { rootMargin: '-45% 0px -45% 0px' });
-steps.forEach(s => stepObserver.observe(s));
-
-// Gallery: begin loading ~1.5 screens before the section arrives
-const galleryImgs = document.querySelectorAll('#accordion img[data-src]');
-const markLoaded = (img) => img.classList.add('is-loaded');
-const loadGallery = () => galleryImgs.forEach(img => {
-  if (img.src) return;
-  img.addEventListener('load', () => markLoaded(img), { once: true });
-  img.srcset = img.dataset.srcset;
-  img.src = img.dataset.src;
-  if (img.complete && img.naturalWidth) markLoaded(img);
-});
-const galleryObserver = new IntersectionObserver((entries) => {
-  if (entries.some(e => e.isIntersecting)) { loadGallery(); galleryObserver.disconnect(); }
-}, { rootMargin: '1200px 0px' });
-galleryObserver.observe(document.getElementById('gallery'));
-
-// Gallery accordion
-const accItems = document.querySelectorAll('#accordion .acc-item');
-accItems.forEach(item => {
-  const open = () => accItems.forEach(i => i.classList.toggle('is-open', i === item));
-  item.addEventListener('mouseenter', open);
-  item.addEventListener('focus', open);
-  item.addEventListener('click', open);
-});
-
 // WhatsApp form send (generic contact form)
 function sendToWhatsApp(e) {
   if (e) e.preventDefault();
@@ -296,14 +105,16 @@ function sendToWhatsApp(e) {
     : 'Not specified';
   const msg = document.getElementById('contact-message').value || '';
   const text = `Hi Dreamy Gift Studio! 🎁\n\nName: ${name}\nPhone: ${phone}\nOccasion: ${occasion}\nDelivery Date: ${deliveryDate}\n\nMessage: ${msg}`;
-  window.open('https://wa.me/923336861680?text=' + encodeURIComponent(text), '_blank');
+  window.open(whatsapp(text), '_blank');
 }
 
 // Mobile menu
 function toggleMenu(force) {
   const open = typeof force === 'boolean' ? force : !document.body.classList.contains('menu-open');
   document.body.classList.toggle('menu-open', open);
-  document.querySelector('.hamburger').setAttribute('aria-expanded', String(open));
+  const button = document.querySelector('.hamburger');
+  button.setAttribute('aria-expanded', String(open));
+  button.firstElementChild.className = open ? 'ph ph-x' : 'ph ph-list';
   document.body.style.overflow = open ? 'hidden' : '';
 }
 document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
@@ -312,42 +123,42 @@ document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('cli
 // MODAL MANAGEMENT
 // =========================================================================
 
-function openModal(id) {
+let lastFocus = null;
+
+// keep: leave what was typed in the form
+function openModal(id, keep) {
   const modal = document.getElementById(id);
-  if (modal) {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    const form = modal.querySelector('form');
-    if (form) form.reset();
+  if (!modal) return;
+  const already = document.querySelector('.modal-overlay.active');
+  if (!already) lastFocus = document.activeElement;
+  document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('page').inert = true;
 
-    const successBlock = modal.querySelector('[id$="-success"]');
-    if (successBlock) successBlock.style.display = 'none';
-    if (form) form.style.display = 'block';
+  const form = modal.querySelector('form');
+  if (form) { if (!keep) form.reset(); form.style.display = ''; }
+  modal.querySelectorAll('[id$="-success"], [id$="-error"]:not(.d-error), [id$="-result"]').forEach(b => { b.style.display = 'none'; });
+  if (id === 'review-modal') setRating(5);
 
-    const errorBlock = modal.querySelector('[id$="-error"]');
-    if (errorBlock) errorBlock.style.display = 'none';
+  // The order window starts with the gifts, not with the first field
+  const firstInput = id === 'checkout-modal' ? null : modal.querySelector('form input:not([type="hidden"]), form textarea');
+  setTimeout(() => (firstInput?.offsetParent && finePointer ? firstInput : modal.querySelector('.modal-close')).focus({ preventScroll: true }), 80);
+}
 
-    const resultBlock = modal.querySelector('[id$="-result"]');
-    if (resultBlock) resultBlock.style.display = 'none';
-
-    if (id === 'review-modal') {
-      setRating(5);
-    }
-
-    const firstInput = modal.querySelector('input:not([type="hidden"]), textarea');
-    if (firstInput && finePointer) setTimeout(() => firstInput.focus(), 80);
-  }
+function hideModal(modal) {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+  document.getElementById('page').inert = false;
+  if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
 }
 
 function closeModal(id) {
   const modal = document.getElementById(id);
-  if (modal) {
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-    if (id === 'admin-modal') {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-  }
+  if (!modal) return;
+  hideModal(modal);
+  // The gift window has its own link: put the page link back
+  if (/^#(gift|design)/.test(location.hash)) history.replaceState(null, '', baseHash || '#home');
 }
 
 // Close on backdrop click or Escape
@@ -384,113 +195,32 @@ if (starsContainer) {
 }
 
 // =========================================================================
-// CLIENT-SIDE ORDER FLOW
-// =========================================================================
-
-function openCheckoutModal(productName) {
-  openModal('checkout-modal');
-  document.getElementById('checkout-product-name').innerText = productName;
-  document.getElementById('checkout-product-val').value = productName;
-  document.getElementById('order-instructions').placeholder = /keyring|pipe cleaner/i.test(productName)
-    ? 'Flower color, center color, ribbon color, etc.'
-    : 'Names to add, chocolate preferences, colors, etc.';
-}
-
-async function handleCheckoutSubmit(e) {
-  await dbReady;
-  const productName = document.getElementById('checkout-product-val').value;
-  const name = document.getElementById('order-name').value;
-  const phone = document.getElementById('order-phone').value;
-  const address = document.getElementById('order-address').value;
-  const quantity = Math.min(100, Math.max(1, parseInt(document.getElementById('order-qty').value, 10) || 1));
-  const deliveryDate = document.getElementById('order-date').value;
-  const note = document.getElementById('order-instructions').value.trim();
-  const itemLine = `${productName} x ${quantity}`;
-  const instructions = `Delivery date: ${deliveryDate}` + (note ? `\n${note}` : '');
-
-  const trackingId = newTrackingId();
-
-  const orderData = {
-    id: trackingId,
-    customer_name: name,
-    whatsapp_number: phone,
-    address: address,
-    items: [itemLine],
-    custom_instructions: instructions,
-    total_price: 0,
-    status: 'pending'
-  };
-
-  let success = false;
-
-  if (useFallback) {
-    const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-    localOrders.push({ ...orderData, created_at: new Date().toISOString() });
-    localStorage.setItem('dg_orders', JSON.stringify(localOrders));
-    success = true;
-  } else {
-    const { error } = await supabaseClient.from('orders').insert([orderData]);
-    if (!error) {
-      success = true;
-    } else {
-      console.error("Supabase Order Insert Error: ", error);
-      alert("Failed to submit order. Please try again.");
-    }
-  }
-
-  if (success) {
-    const wsMessage = `Hi Dreamy Gift Studio! 🎁\n\nI just placed an order on your website!\n\n*Order Details*:\n- *Order ID:* ${trackingId}\n- *Product:* ${itemLine}\n- *Name:* ${name}\n- *WhatsApp:* ${phone}\n- *Address:* ${address}\n- *Instructions:* ${note || 'None'}\n- *Delivery date:* ${deliveryDate}\n- *Delivery charges:* Rs. 300\n\nPlease confirm my order. Thank you!`;
-    const wsUrl = `https://wa.me/923336861680?text=${encodeURIComponent(wsMessage)}`;
-
-    document.getElementById('checkout-form').style.display = 'none';
-    document.getElementById('checkout-success').style.display = 'block';
-    document.getElementById('success-tracking-id').innerText = trackingId;
-    document.getElementById('whatsapp-confirm-btn').href = wsUrl;
-  }
-}
-
-// =========================================================================
 // ORDER TRACKING
 // =========================================================================
 
-async function handleTrackSubmit(e) {
-  await dbReady;
-  const trackIdInput = document.getElementById('track-id').value.trim().toUpperCase();
-  const resultBlock = document.getElementById('track-result');
-  const errorBlock = document.getElementById('track-error');
+async function handleTrackSubmit() {
+  const id = byId('track-id').value.trim().toUpperCase();
+  const show = (box) => ['track-result', 'track-error'].forEach(b => { byId(b).style.display = b === box ? 'block' : 'none'; });
+  show('');
 
-  resultBlock.style.display = 'none';
-  errorBlock.style.display = 'none';
-
+  // The database returns only this one order, without phone number or address
+  const db = await dbReady;
   let order = null;
+  if (db) order = (await db.rpc('track_order', { order_id: id })).data;
+  order ||= JSON.parse(localStorage.getItem('dg_orders') || '[]').find(o => o.id.toUpperCase() === id);
+  if (!order) return show('track-error');
 
-  if (useFallback) {
-    const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-    order = localOrders.find(o => o.id.toUpperCase() === trackIdInput);
-  } else {
-    // The database returns only this one order, without phone number or address
-    const { data, error } = await supabaseClient.rpc('track_order', { order_id: trackIdInput });
-    if (!error && data && data.length) order = data[0];
-  }
-
-  if (order) {
-    document.getElementById('track-result-id').innerText = order.id;
-
-    const statusBadge = document.getElementById('track-result-status');
-    statusBadge.innerText = order.status;
-    statusBadge.className = `status-badge status-${order.status}`;
-
-    document.getElementById('track-result-name').innerText = order.customer_name;
-    document.getElementById('track-result-items').innerText = order.items.join(', ');
-    document.getElementById('track-result-total').innerText = order.total_price > 0 ? `Rs. ${order.total_price}` : "Custom / price varies";
-
-    const orderDate = new Date(order.created_at);
-    document.getElementById('track-result-date').innerText = orderDate.toLocaleDateString() + ' ' + orderDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-
-    resultBlock.style.display = 'block';
-  } else {
-    errorBlock.style.display = 'block';
-  }
+  byId('track-result-id').textContent = order.id;
+  byId('track-result-status').textContent = ORDER_STATUS[order.status];
+  byId('track-result-status').className = `status-badge status-${order.status}`;
+  byId('track-result-name').textContent = order.customer_name;
+  byId('track-result-items').textContent = order.items.map(itemText).join(', ');
+  const total = order.total ?? order.total_price;
+  byId('track-result-total').textContent = total > 0 ? rupees(total) : 'We confirm it on WhatsApp';
+  byId('track-result-courier').textContent = order.courier_tracking || '';
+  byId('track-courier-row').hidden = !order.courier_tracking;
+  byId('track-result-date').textContent = new Date(order.created_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  show('track-result');
 }
 
 // =========================================================================
@@ -498,7 +228,7 @@ async function handleTrackSubmit(e) {
 // =========================================================================
 
 async function handleReviewSubmit(e) {
-  await dbReady;
+  const db = await dbReady;
 
   const chosen = document.getElementById('review-photo').files[0];
   if (chosen && (!['image/jpeg', 'image/png', 'image/webp'].includes(chosen.type) || chosen.size > 3 * 1024 * 1024)) {
@@ -518,7 +248,7 @@ async function handleReviewSubmit(e) {
   let photoUrl = null;
 
   if (photoFile) {
-    if (useFallback) {
+    if (!db) {
       photoUrl = await new Promise((resolve) => {
         const reader = new FileReader();
         reader.onloadend = () => resolve(reader.result);
@@ -527,12 +257,12 @@ async function handleReviewSubmit(e) {
     } else {
       const fileExt = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[photoFile.type];
       const fileName = `${crypto.randomUUID()}.${fileExt}`;
-      const { error: uploadError } = await supabaseClient.storage
+      const { error: uploadError } = await db.storage
         .from('review-photos')
         .upload(fileName, photoFile);
 
       if (!uploadError) {
-        const { data } = supabaseClient.storage.from('review-photos').getPublicUrl(fileName);
+        const { data } = db.storage.from('review-photos').getPublicUrl(fileName);
         photoUrl = data.publicUrl;
       } else {
         console.error("Photo upload failed: ", uploadError);
@@ -544,19 +274,18 @@ async function handleReviewSubmit(e) {
     name: author,
     rating: rating,
     text: reviewText,
-    photo_url: photoUrl,
-    status: 'pending'
+    photo_url: photoUrl
   };
 
   let success = false;
 
-  if (useFallback) {
+  if (!db) {
     const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-    localReviews.push({ id: `rev-${Date.now()}`, created_at: new Date().toISOString(), ...reviewData });
+    localReviews.push({ id: `rev-${Date.now()}`, created_at: new Date().toISOString(), status: 'pending', ...reviewData });
     localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
     success = true;
   } else {
-    const { error } = await supabaseClient.from('reviews').insert([reviewData]);
+    const { error } = await db.from('reviews').insert([reviewData]);
     if (!error) success = true;
   }
 
@@ -575,8 +304,6 @@ async function handleReviewSubmit(e) {
 // TESTIMONIALS SLIDER LOADER
 // =========================================================================
 
-let sliderInterval = null;
-
 function starsMarkup(rating) {
   let html = '';
   for (let i = 1; i <= 5; i++) html += `<i class="ph-fill ph-star${i > rating ? ' off' : ''}"></i>`;
@@ -584,24 +311,28 @@ function starsMarkup(rating) {
 }
 
 async function loadApprovedTestimonials() {
-  await dbReady;
+  const db = await dbReady;
   const sliderContainer = document.querySelector('.testimonials-slider');
   if (!sliderContainer) return;
 
   let reviews = [];
 
-  if (useFallback) {
+  if (!db) {
     const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
     reviews = localReviews.filter(r => r.status === 'approved');
   } else {
-    const { data, error } = await supabaseClient.from('reviews').select('*').eq('status', 'approved').order('created_at', { ascending: false });
+    const { data, error } = await db.from('reviews').select('*').eq('status', 'approved').order('created_at', { ascending: false });
     if (!error) reviews = data;
   }
 
   sliderContainer.innerHTML = '';
 
-  if (reviews.length === 0) {
-    reviews = defaultReviews;
+  sliderContainer.hidden = reviews.length === 0;
+  if (reviews.length) {
+    ['title', 'text'].forEach(part => {
+      byId(`reviews-${part}`).dataset.text = `reviews_${part}_full`;
+      byId(`reviews-${part}`).textContent = fillText(website.texts[`reviews_${part}_full`], website);
+    });
   }
 
   reviews.forEach(review => {
@@ -625,338 +356,477 @@ async function loadApprovedTestimonials() {
     sliderContainer.appendChild(card);
   });
 
-  initSlider();
-}
-
-function initSlider() {
-  const slider = document.querySelector('.testimonials-slider');
-  const prevBtn = document.querySelector('.prev-btn');
-  const nextBtn = document.querySelector('.next-btn');
-
-  if (sliderInterval) clearInterval(sliderInterval);
-
-  if (slider && prevBtn && nextBtn) {
-    const newPrev = prevBtn.cloneNode(true);
-    const newNext = nextBtn.cloneNode(true);
-    prevBtn.parentNode.replaceChild(newPrev, prevBtn);
-    nextBtn.parentNode.replaceChild(newNext, nextBtn);
-
-    const step = () => {
-      const card = slider.querySelector('.testimonial');
-      return card ? card.offsetWidth + 20 : 320;
-    };
-
-    newPrev.addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: 'smooth' }));
-    newNext.addEventListener('click', () => slider.scrollBy({ left: step(), behavior: 'smooth' }));
-
-    if (reduceMotion) return;
-
-    const startAutoplay = () => {
-      clearInterval(sliderInterval);
-      sliderInterval = setInterval(() => {
-        if (slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 10) {
-          slider.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          slider.scrollBy({ left: step(), behavior: 'smooth' });
-        }
-      }, 4500);
-    };
-
-    startAutoplay();
-
-    slider.onmouseenter = () => clearInterval(sliderInterval);
-    slider.onmouseleave = startAutoplay;
-    slider.ontouchstart = () => clearInterval(sliderInterval);
-  }
 }
 
 // =========================================================================
-// ADMIN MANAGEMENT PANEL
+// SHOP: gift cards, filters, gift window and page links
 // =========================================================================
 
-let adminSession = null;
-let allReviews = [];
-let allOrders = [];
+// Inside the admin panel this page is a preview: it shows the unpublished settings and takes no orders
+const PREVIEW = window.parent !== window;
+const whatsapp = (text) => `https://wa.me/${website.contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
-function switchAdminTab(tabName) {
-  document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
-  document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
-
-  if (tabName === 'reviews-tab') {
-    document.getElementById('admin-reviews-tab').style.display = 'flex';
-    document.getElementById('reviews-tab-btn').classList.add('active');
-  } else {
-    document.getElementById('admin-orders-tab').style.display = 'flex';
-    document.getElementById('orders-tab-btn').classList.add('active');
-  }
+// The last content read from the database is kept in the browser, so the page shows it at once
+// and keeps working if the database cannot be reached. Without it, the content in catalog.js is used.
+let content = BUILT_IN_CONTENT;
+if (DB_CONFIGURED) {
+  try { content = JSON.parse(localStorage.getItem('dg_site_content')) || content; } catch { /* use the built-in content */ }
 }
 
-async function handleAdminLogin(e) {
-  await dbReady;
-  const username = document.getElementById('admin-username').value.trim();
-  const password = document.getElementById('admin-password').value;
-  const errorBlock = document.getElementById('admin-login-error');
+let website = completeWebsite(content.settings.website);
 
-  errorBlock.style.display = 'none';
-  let loggedIn = false;
+const findGift = (id) => content.products.find(p => p.id === id);
+const picture = (id) => content.pictures[id];
+const soldOut = (p) => p.stock === 0;
+// The clock of the database, so a wrong clock on a phone does not start or stop an offer
+let clockAhead = 0;
+const timeNow = () => Date.now() + clockAhead;
+const isRunning = (o) => timeNow() < Date.parse(o.ends_at);
+const offersNow = () => offersIn(content).filter(isRunning);
+const offerGifts = (o) => content.products.filter(p => offerCovers(o, p));
 
-  if (useFallback) {
-    if (username.toLowerCase() === ADMIN_USERNAME && await sha256Hex(password) === ADMIN_PASSWORD_SHA256) {
-      adminSession = { email: username };
-      loggedIn = true;
-    }
-  } else {
-    // Supabase accounts sign in with the email address typed into the username field
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: username, password });
-    if (!error) {
-      const { data: isAdmin } = await supabaseClient.rpc('is_admin');
-      if (isAdmin === true) {
-        adminSession = data.session.user;
-        loggedIn = true;
-      } else {
-        await supabaseClient.auth.signOut();
-      }
-    }
+function priceMarkup(p) {
+  if (soldOut(p)) return 'Sold out';
+  const { price, old } = giftPrice(p, offersNow());
+  if (price === null) return 'Price on WhatsApp';
+  return old ? `<s><span class="sr-only">Old price </span>${rupees(old)}</s> <strong><span class="sr-only">New price </span>${rupees(price)}</strong>` : rupees(price);
+}
+function giftLabel(p) {
+  if (!soldOut(p)) {
+    const { offers, old } = giftPrice(p, offersNow());
+    // The offer in the price, or else one that needs more gifts, a bigger order or free delivery
+    const offer = offers[0] || offersNow().find(o => offerCovers(o, p) && (o.kind === 'delivery' || o.kind === 'bundle' || o.min_order || o.per_order));
+    if (offer) return `<span class="sale-tag">${escapeHtml(offerLabel(offer))}</span>`;
+    if (old) return '<span class="sale-tag">Sale</span>';
   }
-
-  if (loggedIn) {
-    document.getElementById('admin-login-screen').style.display = 'none';
-    document.getElementById('admin-dashboard-screen').style.display = 'flex';
-    document.getElementById('admin-logged-in-user').innerText = `Logged in as ${adminSession.email}`;
-    await loadAdminData();
-  } else {
-    errorBlock.style.display = 'block';
-  }
+  return p.is_new ? '<span class="on-offer">New</span>' : '';
 }
 
-async function loadAdminData() {
-  await dbReady;
-  if (useFallback) {
-    allReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-    allOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-  } else {
-    const { data: revData, error: revErr } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false });
-    if (!revErr) allReviews = revData;
-
-    const { data: ordData, error: ordErr } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
-    if (!ordErr) allOrders = ordData;
-  }
-
-  document.getElementById('count-reviews').innerText = allReviews.filter(r => r.status === 'pending').length;
-  document.getElementById('count-orders').innerText = allOrders.filter(o => o.status === 'pending').length;
-
-  renderAdminReviews();
-  renderAdminOrders();
+function pictureTag(id, sizes, extra = '') {
+  const pic = picture(id);
+  const src = pictureAt(pic, 800);
+  if (!src) return '<span class="no-photo"><i class="ph ph-gift" aria-hidden="true"></i></span>';
+  return `<img src="${escapeHtml(src)}" srcset="${escapeHtml(pictureSet(pic))}" sizes="${sizes}" alt="${escapeHtml(pic.alt)}" decoding="async" ${extra}>`;
 }
 
-function renderAdminReviews() {
-  const container = document.getElementById('admin-reviews-list');
-  const searchVal = document.getElementById('admin-review-search').value.toLowerCase();
-  const statusVal = document.getElementById('admin-review-status-filter').value;
+function giftCard(p) {
+  const name = escapeHtml(p.name);
+  const pick = p.options.length > 0;
+  // A gift with designs opens its window first, so the customer can pick one
+  const button = soldOut(p) ? '<button type="button" class="btn btn-sm btn-ghost" disabled>Sold out</button>'
+    : p.custom ? `<button type="button" class="btn btn-sm btn-ghost" data-action="openDesigner" data-arg="${p.id}" aria-label="Design ${name}">Design it</button>`
+    : `<button type="button" class="btn btn-sm btn-ghost" data-action="${pick ? 'openGift' : 'openCheckout'}" data-arg="${p.id}" aria-label="Order ${name}">${pick ? 'Pick a design' : 'Order'}</button>`;
+  return `<article class="gift">
+    <a class="gift-link" href="#gift/${p.id}">
+      <span class="gift-photo">${!p.photos.length && p.custom ? drawnGift(p) : pictureTag(p.photos[0], '(max-width: 760px) 46vw, (max-width: 1020px) 31vw, 300px', 'width="800" height="1000" loading="lazy"')}</span>
+      <h3>${name}</h3>
+    </a>
+    <div class="gift-text"><p class="price">${priceMarkup(p)}</p>${giftLabel(p)}</div>
+    ${button}
+  </article>`;
+}
 
-  container.innerHTML = '';
+// ---------- Everything on the page that comes from the content ----------
+function setPicture(img, id, width) {
+  const pic = picture(id);
+  const src = pictureAt(pic, width);
+  if (!src || img.getAttribute('src') === src || `/${img.getAttribute('src')}` === src) return;
+  if (img.hasAttribute('srcset')) img.srcset = pictureSet(pic);
+  img.src = src;
+  if (img.alt) img.alt = pic.alt;
+}
 
-  const filtered = allReviews.filter(r => {
-    const matchesSearch = r.name.toLowerCase().includes(searchVal) || r.text.toLowerCase().includes(searchVal);
-    const matchesStatus = (statusVal === 'all') || (r.status === statusVal);
-    return matchesSearch && matchesStatus;
+// Colors, texts, sections, delivery and contact chosen in /admin under Website
+function renderWebsite() {
+  const root = document.documentElement;
+  // An event can dress the whole website in its colors while it runs. The admin preview keeps the colors being edited.
+  const event = !PREVIEW && offersNow().find(o => o.whole_site && eventTheme(o, website.theme));
+  const style = themeStyle(event ? eventTheme(event, website.theme) : website.theme);
+  [...root.style].filter(name => name.startsWith('--') && !(name in style)).forEach(name => root.style.removeProperty(name));
+  Object.entries(style).forEach(([name, value]) => root.style.setProperty(name, value));
+  root.classList.toggle('own-colors', '--accent' in style);
+  const font = FONTS[website.theme.font];
+  if (font && !byId(`font-${font}`)) {
+    const link = Object.assign(document.createElement('link'), { id: `font-${font}`, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${font}&display=swap` });
+    document.head.append(link);
+  }
+
+  const { texts, contact, delivery, policies } = website;
+  const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  document.querySelectorAll('[data-text]').forEach(el => {
+    const text = fillText(texts[el.dataset.text], website);
+    write(el, text);
+    if (!el.closest('button')) el.hidden = !text;
   });
+  document.querySelectorAll('[data-fill]').forEach(el => write(el, fillText(el.dataset.fill, website)));
+  byId('delivery-more').textContent = deliveryMore();
+  byId('delivery-more').hidden = !deliveryMore();
+  byId('order-cities').innerHTML = delivery.cities.map(c => `<option value="${escapeHtml(c.name)}"></option>`).join('');
 
-  if (filtered.length === 0) {
-    container.innerHTML = `<div class="empty-state"><i class="ph ph-chat-centered-text"></i>No reviews here yet. New submissions will show up as pending.</div>`;
-    return;
-  }
+  document.querySelectorAll('[data-whatsapp]').forEach(a => { a.href = `https://wa.me/${contact.whatsapp}`; });
+  document.querySelectorAll('[data-instagram]').forEach(a => {
+    a.href = `https://www.instagram.com/${contact.instagram}/`;
+    (a.closest('li') || a).hidden = !contact.instagram;
+  });
+  write(byId('contact-instagram'), `@${contact.instagram}`);
+  [['contact-address', contact.address], ['contact-hours', contact.hours]].forEach(([id, text]) => {
+    byId(id).hidden = !text;
+    write(byId(id).querySelector('span span'), text);
+  });
+  const store = JSON.parse(byId('store-data').textContent);
+  store.telephone = `+${contact.whatsapp}`;
+  store.sameAs = contact.instagram ? [`https://www.instagram.com/${contact.instagram}/`] : [];
+  byId('store-data').textContent = JSON.stringify(store);
 
-  filtered.forEach(rev => {
-    const card = document.createElement('div');
-    card.className = 'admin-item-card';
-    const id = escapeHtml(rev.id);
+  byId('faq-list').innerHTML = website.faq.map(({ q, a }) => `<details><summary>${escapeHtml(fillText(q, website))}<i class="ph ph-plus" aria-hidden="true"></i></summary><p>${escapeHtml(fillText(a, website))}</p></details>`).join('');
+  document.querySelectorAll('[data-action="openPolicy"]').forEach(b => { b.closest('li').hidden = !policies[b.dataset.arg]; });
 
-    let photoPreview = '';
-    const photo = safePhotoUrl(rev.photo_url);
-    if (photo) {
-      const url = escapeHtml(photo);
-      photoPreview = `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" class="review-photo-preview" alt="Customer review attachment"></a>`;
-    }
-
-    let actions = '';
-    if (rev.status === 'pending') {
-      actions = `
-        <button class="btn-approve" data-action="updateReviewStatus" data-arg="${id}" data-value="approved">Approve</button>
-        <button class="btn-reject" data-action="updateReviewStatus" data-arg="${id}" data-value="rejected">Reject</button>
-      `;
-    } else if (rev.status === 'approved') {
-      actions = `<button class="btn-reject" data-action="updateReviewStatus" data-arg="${id}" data-value="rejected">Reject</button>`;
-    } else {
-      actions = `<button class="btn-approve" data-action="updateReviewStatus" data-arg="${id}" data-value="approved">Approve</button>`;
-    }
-    actions += `<button class="btn-delete" data-action="deleteReview" data-arg="${id}">Delete</button>`;
-
-    const rating = Math.max(1, Math.min(5, parseInt(rev.rating) || 1));
-    const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-    const dateStr = new Date(rev.created_at).toLocaleDateString();
-    const badge = rev.status === 'approved' ? 'delivered' : (rev.status === 'pending' ? 'pending' : 'cancelled');
-
-    card.innerHTML = `
-      <div class="admin-item-details">
-        <div>
-          <strong>${escapeHtml(rev.name)}</strong> <span class="muted">(${dateStr})</span>
-          <div style="color:var(--accent); margin:4px 0;">${stars}</div>
-        </div>
-        <p>“${escapeHtml(rev.text)}”</p>
-        ${photoPreview}
-        <div style="margin-top:6px;"><span class="status-badge status-${badge}">${escapeHtml(rev.status)}</span></div>
-      </div>
-      <div class="admin-item-actions">${actions}</div>
-    `;
-    container.appendChild(card);
+  // Sections: order, shown or hidden. Menu links to a hidden section go away too.
+  const home = byId('home');
+  const wanted = website.sections.map(s => byId(s.id));
+  if (wanted.some((el, i) => home.children[i + 1] !== el)) home.append(...wanted);
+  website.sections.forEach(s => {
+    const hide = !s.show || (s.id === 'faq' && !website.faq.length);
+    byId(s.id).hidden = hide;
+    document.querySelectorAll(`.nav-links a[href="#${s.id}"], .mobile-menu a[href="#${s.id}"], .box a[href="#${s.id}"], footer a[href="#${s.id}"]`).forEach(a => { (a.closest('li') || a).hidden = hide || !a.textContent.trim(); });
   });
 }
 
-function renderAdminOrders() {
-  const container = document.getElementById('admin-orders-list');
-  const searchVal = document.getElementById('admin-order-search').value.toLowerCase();
-  const statusVal = document.getElementById('admin-order-status-filter').value;
+// Extra delivery facts, only those the owner has filled in
+function deliveryMore() {
+  const { free_above: free, cities, days } = website.delivery;
+  return [
+    free && ` Free delivery for orders of ${rupees(free)} or more.`,
+    days && ` Delivery time: ${days}.`,
+    cities.length && ` Other charges: ${cities.map(c => `${c.name} ${chargeText(c.charge)}`).join(', ')}.`,
+  ].filter(Boolean).join('');
+}
 
-  container.innerHTML = '';
+function openPolicy(name) {
+  byId('policy-title').textContent = { privacy: 'Privacy', returns: 'Returns' }[name];
+  byId('policy-text').innerHTML = website.policies[name].split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(fillText(p, website))}</p>`).join('');
+  openModal('policy-modal');
+}
 
-  const filtered = allOrders.filter(o => {
-    const matchesSearch = o.id.toLowerCase().includes(searchVal) || o.customer_name.toLowerCase().includes(searchVal);
-    const matchesStatus = (statusVal === 'all') || (o.status === statusVal);
-    return matchesSearch && matchesStatus;
+function renderPage() {
+  renderWebsite();
+  renderOffers();
+
+  setPicture(byId('banner-photo'), content.site.banner, 600);
+  setPicture(byId('mug-photo'), content.site.mug, 800);
+  document.querySelectorAll('.brand img').forEach(img => setPicture(img, content.site.logo, 96));
+  const icon = document.querySelector('link[rel="icon"]');
+  const logo = pictureAt(picture(content.site.icon || content.site.logo), 96);
+  if (logo && icon.getAttribute('href') !== logo) { icon.removeAttribute('type'); icon.href = logo; }
+
+  byId('cats').innerHTML = content.categories.map(c => {
+    const src = pictureAt(picture(c.picture), 480);
+    const cover = src && !picture(c.picture).cutout ? ' class="cover"' : '';
+    return `<a class="cat" href="#shop/${c.id}">${src ? `<img src="${escapeHtml(src)}"${cover} alt="" loading="lazy" decoding="async">` : ''}<span>${escapeHtml(c.name)} <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>`;
+  }).join('');
+  byId('foot-cats').innerHTML = content.categories.slice(0, 4).map(c => `<li><a href="#shop/${c.id}">${escapeHtml(c.name)}</a></li>`).join('');
+
+  const popular = content.products.filter(p => p.popular);
+  if (!popular.length) byId('popular').hidden = true;
+  byId('popular-list').innerHTML = popular.map(giftCard).join('');
+
+  // The first photo of the pen. Without one, a drawing.
+  const pen = findGift('metallic-pen');
+  const penPhoto = pictureAt(picture(pen?.photos[0]), 800);
+  const penBox = byId('pen-sample');
+  if (penPhoto) { if (!penBox.querySelector('img')) penBox.innerHTML = '<img alt="" width="800" height="1000" loading="lazy" decoding="async">'; penBox.firstChild.src = penPhoto; }
+  else penBox.innerHTML = pen?.custom ? drawnGift(pen) : '<span class="sample">Your Name</span>';
+  drawSamples();
+
+  const keyrings = findGift('keyrings');
+  byId('designs').innerHTML = (keyrings && !soldOut(keyrings) ? keyrings.options : []).map(({ label, picture: id }) => {
+    const src = pictureAt(picture(id), 400);
+    return `<button type="button" class="design" data-action="openCheckout" data-arg="keyrings" data-value="${escapeHtml(label)}" aria-label="Order the ${escapeHtml(label)} keyring">${src ? `<img src="${escapeHtml(src)}" width="400" height="400" alt="" loading="lazy" decoding="async">` : '<span class="own"><i class="ph ph-gift" aria-hidden="true"></i></span>'}${escapeHtml(label)}</button>`;
+  }).join('')
+    + `<a class="design" href="${escapeHtml(whatsapp('Hi Dreamy Gift Studio! I want a custom pipe cleaner design. I am sending the picture here.'))}" target="_blank" rel="noopener"><span class="own"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span>${escapeHtml(website.texts.pipe_button)}</a>`;
+
+  // Sorting by price only makes sense once some gifts have a price
+  byId('sort-box').hidden = content.products.filter(p => p.price).length < 2;
+}
+
+let firstLoad = true;
+// Asked for directly, without waiting for the database library, so new content shows sooner
+async function loadContent() {
+  if (!DB_CONFIGURED) return;
+  let data;
+  try {
+    const answer = await fetch(`${SUPABASE_URL}/rest/v1/rpc/site_content`, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: '{}' });
+    if (answer.ok) data = await answer.json();
+  } catch { /* no connection: keep what is on the page */ }
+  if (!data?.products) return;
+  if (data.now) clockAhead = Date.parse(data.now) - Date.now();
+  delete data.now;
+  planOffers(data.next_change);
+  const text = JSON.stringify(data);
+  if (text === JSON.stringify(content)) return;
+  content = data;
+  if (previewed) applyPreview();
+  else {
+    website = completeWebsite(content.settings.website);
+    try { localStorage.setItem('dg_site_content', text); } catch { /* private window: nothing to keep */ }
+  }
+  refreshOffers();
+  // The link may point to a gift that this browser did not know yet
+  if (firstLoad && /^#(offer\/|shop\/offer$)/.test(location.hash) && !document.querySelector('.modal-overlay.active')) { baseHash = ''; route(); }
+  firstLoad = false;
+  // An open window stays: the customer may be filling in the order form
+  if (/^#(gift|design)\//.test(location.hash) && !document.querySelector('.modal-overlay.active')) route();
+}
+
+// ---------- Offers on the page ----------
+// The first offer is the big banner with pictures, the others are short bands
+function bannerOf(o, tag, button, small) {
+  const photos = small ? [] : offerGifts(o).filter(p => !soldOut(p)).map(p => pictureAt(picture(p.photos[0]), 480)).filter(Boolean).slice(0, 3);
+  const pic = small ? null : picture(o.picture);
+  return eventBanner(o, { theme: eventTheme(o, website.theme), src: pictureAt(pic, 1200), alt: pic?.alt, photos, tag, now: timeNow(), button, small });
+}
+
+function renderOffers() {
+  const [first, ...more] = offersNow();
+  const bar = byId('offer');
+  bar.hidden = !first;
+  document.querySelectorAll('[data-offer-only]').forEach(el => { el.hidden = !first; });
+  byId('home-offers').innerHTML = [first, ...more].filter(Boolean).slice(0, 3).map((o, i) => bannerOf(o, 'h2', `<a class="btn event-btn" href="#offer/${o.id}">See the gifts</a>`, i > 0)).join('');
+  byId('home-offers').hidden = !first;
+  if (!first) return;
+  const theme = eventTheme(first, website.theme);
+  bar.style.cssText = styleText(theme);
+  bar.classList.toggle('event-bar', Boolean(theme));
+  byId('offer-label').textContent = offerLabel(first);
+  byId('offer-text').textContent = first.text;
+  byId('offer-link').href = more.length ? '#shop/offer' : `#offer/${first.id}`;
+  byId('offer-link').textContent = more.length ? 'See all offers' : 'See offer gifts';
+}
+
+// Starts and stops offers while the page stays open, at the exact time
+let offerTimer;
+function planOffers(nextChange) {
+  clearTimeout(offerTimer);
+  const times = [nextChange, ...offersNow().map(o => o.ends_at)].map(t => Date.parse(t) - timeNow()).filter(ms => ms > 0);
+  if (!times.length) return;
+  offerTimer = setTimeout(async () => {
+    refreshOffers();
+    planOffers();
+    await loadContent();
+  }, Math.min(Math.min(...times) + 300, 6 * 36e5));
+}
+function refreshOffers() {
+  renderPage();
+  renderShop();
+  if (byId('checkout-modal').classList.contains('active') && !byId('cart-part').hidden) { setDates(); showBill(); }
+  const open = byId('gift-modal').classList.contains('active') && location.hash.match(/^#gift\/([\w-]+)$/);
+  if (open && findGift(open[1])) byId('gift-price').innerHTML = priceMarkup(findGift(open[1])) + giftLabel(findGift(open[1]));
+}
+setInterval(() => {
+  if (document.hidden) return;
+  document.querySelectorAll('[data-ends]').forEach(el => {
+    const html = countdownHtml(Date.parse(el.dataset.ends) - timeNow());
+    if (el.innerHTML !== html) el.innerHTML = html;
   });
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div class="empty-state"><i class="ph ph-package"></i>No orders match this filter yet.</div>`;
-    return;
-  }
-
-  filtered.forEach(ord => {
-    const card = document.createElement('div');
-    card.className = 'admin-item-card';
-    const id = escapeHtml(ord.id);
-    const dateStr = new Date(ord.created_at).toLocaleDateString();
-
-    const options = ['pending', 'confirmed', 'delivered', 'cancelled'].map(s =>
-      `<option value="${s}" ${ord.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`
-    ).join('');
-
-    card.innerHTML = `
-      <div class="admin-item-details">
-        <div><strong style="color:var(--accent); font-size:1.05rem;">${id}</strong> <span class="muted">(${dateStr})</span></div>
-        <div style="display:grid; gap:4px; margin-top:6px;">
-          <p><strong>Customer:</strong> ${escapeHtml(ord.customer_name)} (${escapeHtml(ord.whatsapp_number)})</p>
-          <p><strong>Address:</strong> ${escapeHtml(ord.address)}</p>
-          <p><strong>Products:</strong> ${escapeHtml((ord.items || []).join(', '))}</p>
-          <p><strong>Instructions:</strong> ${escapeHtml(ord.custom_instructions || 'None')}</p>
-        </div>
-      </div>
-      <div class="admin-status">
-        <label>Update status</label>
-        <select data-input="updateOrderStatus" data-arg="${id}">${options}</select>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-}
-
-async function updateReviewStatus(id, newStatus) {
-  await dbReady;
-  let success = false;
-  if (useFallback) {
-    const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-    const rev = localReviews.find(r => r.id === id);
-    if (rev) {
-      rev.status = newStatus;
-      localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
-      success = true;
-    }
-  } else {
-    const { error } = await supabaseClient.from('reviews').update({ status: newStatus }).eq('id', id);
-    if (!error) success = true;
-  }
-
-  if (success) {
-    await loadAdminData();
-    await loadApprovedTestimonials();
-  }
-}
-
-async function deleteReview(id) {
-  await dbReady;
-  if (!confirm("Are you sure you want to permanently delete this review?")) return;
-
-  let success = false;
-  if (useFallback) {
-    const localReviews = JSON.parse(localStorage.getItem('dg_reviews') || '[]');
-    const index = localReviews.findIndex(r => r.id === id);
-    if (index > -1) {
-      localReviews.splice(index, 1);
-      localStorage.setItem('dg_reviews', JSON.stringify(localReviews));
-      success = true;
-    }
-  } else {
-    const { error } = await supabaseClient.from('reviews').delete().eq('id', id);
-    if (!error) success = true;
-  }
-
-  if (success) {
-    await loadAdminData();
-    await loadApprovedTestimonials();
-  }
-}
-
-async function updateOrderStatus(id, newStatus) {
-  await dbReady;
-  let success = false;
-  if (useFallback) {
-    const localOrders = JSON.parse(localStorage.getItem('dg_orders') || '[]');
-    const ord = localOrders.find(o => o.id === id);
-    if (ord) {
-      ord.status = newStatus;
-      localStorage.setItem('dg_orders', JSON.stringify(localOrders));
-      success = true;
-    }
-  } else {
-    const { error } = await supabaseClient.from('orders').update({ status: newStatus }).eq('id', id);
-    if (!error) success = true;
-  }
-
-  if (success) {
-    await loadAdminData();
-  }
-}
-
-async function handleAdminLogout() {
-  await dbReady;
-  if (!useFallback) {
-    await supabaseClient.auth.signOut();
-  }
-  adminSession = null;
-  allReviews = [];
-  allOrders = [];
-  document.getElementById('admin-reviews-list').innerHTML = '';
-  document.getElementById('admin-orders-list').innerHTML = '';
-  document.getElementById('admin-dashboard-screen').style.display = 'none';
-  document.getElementById('admin-login-screen').style.display = 'block';
-}
-
-function filterAdminReviews() { renderAdminReviews(); }
-function filterAdminOrders() { renderAdminOrders(); }
-
-// =========================================================================
-// ON PAGE LOAD
-// =========================================================================
-
-window.addEventListener('DOMContentLoaded', async () => {
-  await loadApprovedTestimonials();
-  if (window.location.hash === '#admin') {
-    openModal('admin-modal');
-  }
+}, 1000);
+// A phone that was asleep checks again at once
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && offersIn(content).some(o => !isRunning(o))) refreshOffers();
+  if (!document.hidden && !PREVIEW) loadContent();
 });
 
-window.addEventListener('hashchange', () => {
-  if (window.location.hash === '#admin') {
-    openModal('admin-modal');
+// ---------- Preview inside /admin: the panel sends settings that are not published yet ----------
+let previewed = null;
+function applyPreview() {
+  website = completeWebsite(previewed.website);
+  content = { ...content, site: previewed.website.pictures, pictures: { ...content.pictures, ...previewed.pictures } };
+}
+if (PREVIEW) {
+  window.addEventListener('message', (e) => {
+    if (e.source !== window.parent || e.origin !== location.origin || !e.data?.website) return;
+    previewed = e.data;
+    applyPreview();
+    renderPage();
+    if (e.data.show) (byId(e.data.show) || document.querySelector('.hero')).scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+}
+
+// ---------- Filters ----------
+// offer: '' for none, 'all', or the id of one offer
+const filters = { cat: '', occ: '', offer: '', q: '', sort: '' };
+byId('shop-occasion').insertAdjacentHTML('beforeend', OCCASIONS.map(o => `<option value="${o.id}">${o.name}</option>`).join(''));
+
+function renderShop() {
+  const running = offersNow();
+  if (filters.offer && filters.offer !== 'all' && !running.some(o => o.id === filters.offer)) filters.offer = running.length ? 'all' : '';
+  const shown = running.filter(o => filters.offer === 'all' || o.id === filters.offer);
+  const words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = content.products.filter(p => {
+    if (filters.cat && p.category_id !== filters.cat) return false;
+    if (filters.occ && !p.occasions.includes(filters.occ)) return false;
+    if (filters.offer && !shown.some(o => offerCovers(o, p))) return false;
+    const cat = content.categories.find(c => c.id === p.category_id)?.name;
+    const occ = OCCASIONS.filter(o => p.occasions.includes(o.id)).map(o => o.name);
+    const text = [p.name, p.description, cat, ...occ, ...p.inside, ...p.options.map(o => o.label)].join(' ').toLowerCase();
+    // "mugs" should also find "mug"
+    return words.every(w => text.includes(w) || (w.length > 3 && w.endsWith('s') && text.includes(w.slice(0, -1))));
+  });
+  if (filters.sort) {
+    // Gifts without a price go last
+    const price = new Map(list.map(p => [p, giftPrice(p, running).price]));
+    list.sort((a, b) => !price.get(a) - !price.get(b) || (price.get(a) - price.get(b)) * (filters.sort === 'low' ? 1 : -1));
   }
-});
+  byId('shop-event').innerHTML = shown.map((o, i) => bannerOf(o, shown.length > 1 ? 'h2' : 'p', shown.length > 1 ? `<a class="btn event-btn" href="#offer/${o.id}">See the gifts</a>` : '', i > 0)).join('');
+  byId('shop-event').hidden = !shown.length;
+  byId('shop-list').innerHTML = list.map(giftCard).join('');
+  drawSamples();
+  byId('shop-none').hidden = list.length > 0;
+  byId('shop-count').textContent = list.length === 1 ? '1 gift' : `${list.length} gifts`;
+  byId('shop-clear').hidden = !list.length || !(filters.cat || filters.occ || filters.offer || filters.q);
+  byId('shop-cats').innerHTML = [{ id: '', name: 'All gifts' }, ...content.categories]
+    .map(c => `<button type="button" class="chip" data-action="pickCategory" data-arg="${c.id}" aria-pressed="${c.id === filters.cat && !filters.offer}">${escapeHtml(c.name)}</button>`).join('')
+    + (running.length > 1 ? [{ id: 'all', name: 'All offers' }, ...running] : running).map(o => `<button type="button" class="chip" data-action="pickOffer" data-arg="${o.id}" aria-pressed="${filters.offer === o.id}">${escapeHtml(o.name)}</button>`).join('');
+  byId('shop-occasion').value = filters.occ;
+  const occasion = OCCASIONS.find(o => o.id === filters.occ);
+  const category = content.categories.find(c => c.id === filters.cat);
+  byId('shop-title').textContent = shown.length === 1 ? `${shown[0].name} gifts` : shown.length ? 'Offers'
+    : category ? category.name : occasion ? (occasion.id === 'just-because' ? 'Just because gifts' : `${occasion.name} gifts`) : 'Shop gifts';
+}
+
+function pickCategory(id) {
+  const box = byId('shop-cats');
+  const x = box.scrollLeft;
+  filters.cat = id || ''; filters.offer = '';
+  renderShop();
+  box.scrollLeft = x;
+  box.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+function pickOffer(id) {
+  filters.offer = filters.offer === id ? '' : id;
+  filters.cat = '';
+  renderShop();
+  byId('shop-cats').querySelector(`[data-arg="${id}"][data-action="pickOffer"]`)?.focus({ preventScroll: true });
+}
+function clearFilters() {
+  Object.assign(filters, { cat: '', occ: '', offer: '', q: '' });
+  byId('shop-search').value = '';
+  renderShop();
+}
+
+// ---------- Gift window ----------
+function openGift(id) {
+  const p = findGift(id);
+  if (!p) return;
+  const name = escapeHtml(p.name);
+  const thumbs = p.photos.length > 1
+    ? `<div class="thumbs">${p.photos.map((photo, i) => `<button type="button" data-action="showPhoto" data-arg="${photo}" aria-pressed="${!i}" aria-label="Photo ${i + 1}"><img src="${escapeHtml(pictureAt(picture(photo), 200))}" alt=""></button>`).join('')}</div>` : '';
+  const options = p.options.length
+    ? `<h3 id="opt-label">${escapeHtml(p.option_label || 'Pick one')}</h3><div class="options" role="radiogroup" aria-labelledby="opt-label">${p.options.map((o, i) =>
+        `<label class="option"><input type="radio" name="gift-option" value="${escapeHtml(o.label)}" data-photo="${o.picture || ''}" data-input="pickOption"${i ? '' : ' checked'}><span>${escapeHtml(o.label)}</span></label>`).join('')}</div>` : '';
+  const ask = whatsapp(p.price ? `Hi Dreamy Gift Studio! I have a question about the ${p.name}.` : `Hi Dreamy Gift Studio! What is the price of the ${p.name}?`);
+  byId('gift-body').innerHTML = `<div class="gift-view">
+    <div>${!p.photos.length && p.custom ? `<div class="g-main drawn">${drawnGift(p)}</div>` : pictureTag(p.photos[0], '(max-width: 760px) 92vw, 440px', 'class="g-main" id="gift-photo" width="800" height="1000"')}${thumbs}</div>
+    <div class="g-info">
+      <h2 id="gift-name">${name}</h2>
+      <p class="g-price" id="gift-price">${priceMarkup(p)}${giftLabel(p)}</p>
+      <p class="g-text">${escapeHtml(p.description)}</p>
+      ${options}
+      ${p.inside.length ? `<h3>${p.options.length || p.custom ? 'What you get' : 'In this photo'}</h3>
+      <ul class="g-inside">${p.inside.map(x => `<li><i class="ph ph-check" aria-hidden="true"></i>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+      <div class="g-facts">
+        <p><strong>Ready by:</strong> ${p.prep_days ? `about ${p.prep_days} ${p.prep_days === 1 ? 'day' : 'days'} to make. We confirm the date with you.` : 'we confirm the date with you on WhatsApp.'}</p>
+        <p><strong>Delivery:</strong> ${chargeText(website.delivery.charge)}, all over Pakistan.${escapeHtml(deliveryMore())}</p>
+        <p>Background decoration is not included.</p>
+      </div>
+      <div class="g-actions">
+        <button type="button" class="btn btn-primary sparkle-btn" data-action="orderGift" data-arg="${p.id}"${soldOut(p) ? ' disabled' : ''}>${soldOut(p) ? 'Sold out' : p.custom ? 'Design it' : 'Order this gift'}</button>
+        <a class="btn btn-ghost" href="${escapeHtml(ask)}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> ${p.price ? 'Ask us' : 'Ask price'}</a>
+      </div>
+    </div>
+  </div>`;
+  drawSamples();
+  byId('gift-modal').querySelector('.modal-card').scrollTop = 0;
+  if (location.hash !== `#gift/${id}`) history.pushState(null, '', `#gift/${id}`);
+  openModal('gift-modal');
+}
+
+function showPhoto(id) {
+  const img = byId('gift-photo');
+  const src = pictureAt(picture(id), 800);
+  if (!img || !src) return;
+  img.removeAttribute('srcset');
+  img.src = src;
+  img.alt = picture(id).alt;
+  byId('gift-body').querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === id)));
+}
+
+function orderGift(id) {
+  openCheckout(id, document.querySelector('input[name="gift-option"]:checked')?.value);
+}
+
+// ---------- Page links: #shop, #shop/baskets, #shop/for-birthday, #shop/offer, #offer/new-year, #gift/red-basket ----------
+let baseHash = '';
+function showView(shop) {
+  const changed = byId('shop-view').hidden === shop;
+  byId('home').hidden = shop;
+  byId('shop-view').hidden = !shop;
+  document.querySelector('.nav-links a[href="#shop"]').toggleAttribute('aria-current', shop);
+  return changed;
+}
+
+function route() {
+  const hash = decodeURIComponent(location.hash);
+  if (hash === '#admin') { location.replace('/admin/'); return; }
+  const gift = hash.match(/^#gift\/([\w-]+)$/);
+  if (gift && findGift(gift[1])) {
+    if (!baseHash) { baseHash = '#shop'; showView(true); renderShop(); }
+    openGift(gift[1]);
+    return;
+  }
+  const design = hash.match(/^#design\/([\w-]+)$/);
+  if (design && findGift(design[1])?.custom) {
+    if (!baseHash) { baseHash = '#home'; showView(false); }
+    openDesigner(design[1]);
+    return;
+  }
+  document.querySelectorAll('.modal-overlay.active').forEach(m => hideModal(m));
+  const shop = hash.match(/^#(shop|gift|offer)(?:\/([\w-]+))?/);
+  if (shop) {
+    const pick = shop[2] || '';
+    const running = offersNow();
+    const sameList = baseHash === hash;
+    baseHash = hash;
+    const changed = showView(true);
+    if (!sameList || changed) {
+      Object.assign(filters, {
+        cat: shop[1] === 'shop' && content.categories.some(c => c.id === pick) ? pick : '',
+        occ: OCCASIONS.some(o => `for-${o.id}` === pick) ? pick.slice(4) : '',
+        offer: shop[1] === 'offer' && running.some(o => o.id === pick) ? pick
+          : (shop[1] === 'offer' || pick === 'offer') && running.length ? (running.length > 1 ? 'all' : running[0].id) : '',
+        q: '',
+      });
+      byId('shop-search').value = '';
+      renderShop();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    document.title = `${byId('shop-title').textContent} | Dreamy Gift Studio`;
+    return;
+  }
+  const changed = showView(false);
+  baseHash = hash || '#home';
+  document.title = 'Dreamy Gift Studio | Customized Gifts in Pakistan';
+  // Links saved from the old page still land in the right place
+  const old = { '#products': 'popular', '#pipe-cleaner': 'customize', '#process': 'how', '#testimonials': 'reviews', '#gallery': 'popular', '#about': 'home' };
+  const target = byId(old[hash] || hash.slice(1));
+  if (target?.id === 'home') window.scrollTo({ top: 0, behavior: 'instant' });
+  else if (target && (changed || old[hash])) target.scrollIntoView({ behavior: 'instant' });
+}
+window.addEventListener('popstate', route);
+
+loadCart();
+renderPage();
+route();
+planOffers();
+loadContent();
+loadApprovedTestimonials();
+if (PREVIEW) window.parent.postMessage('preview-ready', location.origin);

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Dreamy Gift Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="only light">
+  <link rel="icon" type="image/webp" href="/src/opt/logo-96.webp">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Gabarito:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" integrity="sha384-6p9AefaqUhEVheRlj1mpAkbngHXy9mbYMrIdcIt4Jlc9lOLIablJq3bBsLOjGwZ7" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" integrity="sha384-pPVoXE8ft+zxKtxIDDI7SfTK6y95NHm4qa+hKEg/hs8VkjW5IP+9/dGOPCbDpUPl" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+
+<!-- Shown one at a time: not connected, sign in, new password, panel -->
+<main id="gate">
+  <div class="gate-card">
+    <span class="brand"><img src="/src/opt/logo-96.webp" width="50" height="50" alt=""><span>Dreamy Gift Studio</span></span>
+    <p id="gate-loading" role="status">Opening the admin panel…</p>
+    <div id="gate-off" hidden>
+      <h1>Database not connected yet</h1>
+      <p id="gate-off-text">The admin panel needs the studio's Supabase database. The website works without it, and orders come by WhatsApp.</p>
+      <a class="btn btn-ghost" href="/">Back to the website</a>
+    </div>
+    <form id="login-form" hidden>
+      <h1>Admin sign in</h1>
+      <div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required autocomplete="username"></div>
+      <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required autocomplete="current-password"></div>
+      <p class="message" id="login-message" role="alert" hidden></p>
+      <button class="btn btn-primary form-submit" type="submit">Sign in</button>
+      <button class="link" type="button" data-do="forgot">Forgot password?</button>
+    </form>
+    <form id="password-form" hidden>
+      <h1>Choose a new password</h1>
+      <div class="form-group"><label for="new-password">New password, at least 10 characters</label><input type="password" id="new-password" required minlength="10" autocomplete="new-password"></div>
+      <p class="message" id="password-message" role="alert" hidden></p>
+      <button class="btn btn-primary form-submit" type="submit">Save password</button>
+    </form>
+  </div>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <span class="brand"><img src="/src/opt/logo-96.webp" width="40" height="40" alt=""><span>Dreamy Gift Studio</span></span>
+    <a class="btn btn-sm btn-ghost" href="/" target="_blank" rel="noopener">View website</a>
+    <button type="button" class="btn btn-sm btn-ghost" data-do="signOut">Sign out</button>
+  </header>
+  <nav class="tabs" aria-label="Admin">
+    <a href="#orders"><i class="ph ph-package" aria-hidden="true"></i><span>Orders</span><b id="badge-orders" hidden></b></a>
+    <a href="#products"><i class="ph ph-gift" aria-hidden="true"></i><span>Products</span></a>
+    <a href="#categories"><i class="ph ph-squares-four" aria-hidden="true"></i><span>Categories</span></a>
+    <a href="#pictures"><i class="ph ph-image" aria-hidden="true"></i><span>Pictures</span></a>
+    <a href="#reviews"><i class="ph ph-star" aria-hidden="true"></i><span>Reviews</span><b id="badge-reviews" hidden></b></a>
+    <a href="#offers"><i class="ph ph-tag" aria-hidden="true"></i><span>Offers</span></a>
+    <a href="#website"><i class="ph ph-paint-brush" aria-hidden="true"></i><span>Website</span></a>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<dialog id="picker" aria-labelledby="picker-title"></dialog>
+<dialog id="cropper" aria-labelledby="crop-title">
+  <div class="sheet">
+    <header><h2 id="crop-title">Crop picture</h2><button type="button" class="icon" data-crop="cancel" aria-label="Cancel"><i class="ph ph-x" aria-hidden="true"></i></button></header>
+    <div class="body crop">
+      <div>
+        <canvas id="crop-canvas" tabindex="0" aria-label="Picture. Drag to move it, or use the arrow keys."></canvas>
+        <label class="zoom"><i class="ph ph-magnifying-glass-plus" aria-hidden="true"></i><span class="sr-only">Zoom</span><input type="range" id="crop-zoom" min="1" max="4" step="0.01" value="1"></label>
+        <p class="hint">Drag the picture to move it. Use the slider or two fingers to zoom.</p>
+      </div>
+      <div class="crop-side">
+        <p class="label">On the website</p>
+        <canvas id="crop-preview"></canvas>
+        <p class="message warn" id="crop-warning" role="status" hidden></p>
+      </div>
+    </div>
+    <footer><button type="button" class="btn btn-ghost" data-crop="cancel">Cancel</button><button type="button" class="btn btn-primary" data-crop="use" id="crop-use">Use picture</button></footer>
+  </div>
+</dialog>
+<dialog id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <form method="dialog" class="sheet">
+    <div class="body"><h2 id="ask-title"></h2><p id="ask-text"></p></div>
+    <footer><button class="btn btn-ghost" value="no" autofocus>Cancel</button><button class="btn btn-danger" value="yes" id="ask-yes"></button></footer>
+  </form>
+</dialog>
+<div id="toasts" popover="manual"></div>
+<section id="slip"></section>
+
+<script src="/js/config.js" defer></script>
+<script src="/js/shared.js" defer></script>
+<script src="/js/website.js" defer></script>
+<script src="/js/offers.js" defer></script>
+<script src="/js/admin-website.js" defer></script>
+<script src="/js/admin-offers.js" defer></script>
+<script src="/js/custom.js" defer></script>
+<script src="/js/admin-custom.js" defer></script>
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

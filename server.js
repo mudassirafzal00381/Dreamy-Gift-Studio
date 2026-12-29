@@ -43,7 +43,11 @@ const server = http.createServer((req, res) => {
   } catch {
     return send(400, 'text/plain', 'Bad Request');
   }
-  const filePath = path.join(ROOT, relative === '/' ? 'index.html' : relative);
+  if (relative === '/admin') {
+    res.writeHead(301, { Location: '/admin/' });
+    return res.end();
+  }
+  const filePath = path.join(ROOT, relative.endsWith('/') ? `${relative}index.html` : relative);
   const type = MIME_TYPES[path.extname(filePath).toLowerCase()];
   const parts = path.relative(ROOT, filePath).split(path.sep);
 
