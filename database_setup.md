@@ -12,12 +12,13 @@ In the Supabase dashboard open **SQL Editor** and run these files once, in this 
 3. `database/website.sql`: website settings (colors, delivery, contact, texts), drafts and history. If files 1 and 2 were already run, continue here.
 4. `database/offers.sql`: offers, events and coupon codes. It moves the New Year offer to the new Offers page.
 5. `database/custom.sql`: pens, mugs and other gifts that customers design, and private customer photos
-6. `database/cart.sql`: orders with several gifts, preparation days and the advance payment. Run it last. Orders work again only after this file, so run files 3 to 6 right after each other.
+6. `database/cart.sql`: orders with several gifts, preparation days and the advance payment. Orders work again only after this file, so run files 3 to 6 right after each other.
+7. `database/security.sql`: limits against fake orders, fake reviews and too many photos. Run it last.
 
-If files 1 and 2 were already run, this PowerShell command copies files 3 to 6 as one text. Paste it in the SQL Editor and press Run once. If anything fails, nothing is changed.
+If files 1 and 2 were already run, this PowerShell command copies files 3 to 7 as one text. Paste it in the SQL Editor and press Run once. If anything fails, nothing is changed.
 
 ```powershell
-$d = 'D:\Projects\Dreamy Gift Studio Website\database'; $t = ('website','offers','custom','cart' | ForEach-Object { Get-Content "$d\$_.sql" -Raw -Encoding UTF8 }) -join "`n"; "begin;`n" + ($t -replace '(?m)^(begin|commit);\r?$', '') + "`ncommit;" | Set-Clipboard
+$d = 'D:\Projects\Dreamy Gift Studio Website\database'; $t = ('website','offers','custom','cart','security' | ForEach-Object { Get-Content "$d\$_.sql" -Raw -Encoding UTF8 }) -join "`n"; "begin;`n" + ($t -replace '(?m)^(begin|commit);\r?$', '') + "`ncommit;" | Set-Clipboard
 ```
 
 Customer photos are private: a visitor can send one, but only the admin can open it. Photos are deleted 60 days after an order is delivered or cancelled. This happens when the admin panel is opened, so open it at least once a week.

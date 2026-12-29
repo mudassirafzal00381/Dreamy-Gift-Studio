@@ -289,17 +289,15 @@ function orderIsComplete() {
 async function handleCheckoutSubmit() {
   const button = byId('checkout-form').querySelector('[type="submit"]');
   if (button.disabled || !orderIsComplete()) return;
-  const label = button.textContent;
-  button.disabled = true;
-  button.textContent = cart.some(i => i.work?.photo) ? 'Sending your photo and order' : 'Sending your order';
+  const progress = progressButton(button, cart.some(i => i.work?.photo) ? 'Sending your photo and order' : 'Sending your order');
   // The gifts cannot change while the order is on its way
   byId('cart-part').inert = true;
   byId('checkout-error').style.display = 'none';
-  try { await sendOrder(); } finally { button.disabled = false; button.textContent = label; byId('cart-part').inert = false; }
+  try { await sendOrder(progress); } finally { progress.end(); byId('cart-part').inert = false; }
 }
 
 let photoTried = false;
-async function sendOrder() {
+async function sendOrder(progress) {
   if (PREVIEW) return showCheckoutError('This is a preview. Orders work on the real website.');
   // A code that was typed but not used yet: add it first, so the customer sees the new total before ordering
   if (!coupon && byId('order-coupon').value.trim()) {
@@ -347,6 +345,7 @@ async function sendOrder() {
   const link = whatsapp(orderMessage(saved && id, order, customer, saved && photos.some(Boolean)));
   // The order could not be saved: the customer can still send it on WhatsApp
   if (!saved) return showCheckoutError('We could not save your order just now. You can still send it to us on WhatsApp.', link);
+  await progress.done(DB_CONFIGURED ? 'Order saved' : 'Order ready');
   showSuccess(id, order, link, order.total !== shown.total);
 }
 

@@ -317,6 +317,20 @@ function penName(ctx, made, cx, cy, w, h) {
   ctx.fillStyle = inkOf(made);
   textIn(ctx, made.name, made.font.font, cx, cy, w, h);
 }
+// The soft shadow under a gift. Safari has no canvas filter, so the shape is drawn far outside and only its shadow falls on the canvas.
+function softShadow(ctx, blur, strength, shape) {
+  const far = 5000;
+  const at = ctx.getTransform();
+  ctx.save();
+  ctx.setTransform(at.a, at.b, at.c, at.d, at.e - far, at.f);
+  ctx.shadowColor = `rgba(15, 26, 61, ${strength})`;
+  ctx.shadowBlur = blur * 2;
+  ctx.shadowOffsetX = far;
+  ctx.fillStyle = '#000000';
+  ctx.beginPath(); shape(); ctx.fill();
+  ctx.restore();
+}
+
 function drawPen(ctx, made, assets, side) {
   if (side === 'back') return drawPenBox(ctx, made);
   const hex = made.color.hex;
@@ -324,7 +338,7 @@ function drawPen(ctx, made, assets, side) {
   ctx.save();
   ctx.translate(500, 160);
   ctx.rotate(-0.09);
-  ctx.save(); ctx.filter = 'blur(14px)'; ctx.fillStyle = 'rgba(15, 26, 61, 0.26)'; ctx.fillRect(-400, 30, 830, 24); ctx.restore();
+  softShadow(ctx, 14, 0.26, () => ctx.rect(-400, 30, 830, 24));
   penBody(ctx, hex, -465, 0, 930, 31);
   penName(ctx, made, 30, 1, 350, 32);
   ctx.restore();
@@ -344,7 +358,7 @@ function drawPenBox(ctx, made) {
   ctx.save();
   ctx.translate(500, 320);
   ctx.rotate(-0.05);
-  ctx.save(); ctx.filter = 'blur(18px)'; ctx.fillStyle = 'rgba(15, 26, 61, 0.36)'; ctx.fillRect(-w / 2 + 10, -h / 2 + 26, w - 20, h); ctx.restore();
+  softShadow(ctx, 18, 0.36, () => ctx.rect(-w / 2 + 10, -h / 2 + 26, w - 20, h));
   ctx.fillStyle = sweep(ctx, -w / 2, -h / 2, w / 2, h / 2, [[0, '#33353b'], [0.45, '#26282d'], [1, '#1b1c21']]);
   ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 5); ctx.fill();
   // The edge of the lid
@@ -361,8 +375,7 @@ function drawMug(ctx, made, assets, side) {
   const cx = back ? 545 : 455, R = 285, top = 130, bottom = 742, tilt = 40;
   // The mug is 82 mm wide: this turns millimeters on its side into pixels
   const mm = R / 41;
-  ctx.save(); ctx.filter = 'blur(18px)'; ctx.fillStyle = 'rgba(15, 26, 61, 0.26)';
-  ctx.beginPath(); ctx.ellipse(cx, bottom + 34, R * 1.02, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  softShadow(ctx, 18, 0.26, () => ctx.ellipse(cx, bottom + 34, R * 1.02, 34, 0, 0, Math.PI * 2));
 
   // Handle
   const d = back ? -1 : 1;
@@ -404,7 +417,7 @@ function drawMug(ctx, made, assets, side) {
 function drawRound(ctx, made, assets, side) {
   const hex = made.color.hex;
   const cx = 500, cy = 500, R = 318;
-  ctx.save(); ctx.filter = 'blur(20px)'; ctx.fillStyle = 'rgba(15, 26, 61, 0.28)'; ctx.beginPath(); ctx.ellipse(cx, cy + 26, R, R, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  softShadow(ctx, 20, 0.28, () => ctx.ellipse(cx, cy + 26, R, R, 0, 0, Math.PI * 2));
   // Split ring and loop
   ctx.lineWidth = 20; ctx.strokeStyle = sweep(ctx, 420, 0, 580, 130, CHROME); ctx.beginPath(); ctx.arc(cx, 92, 74, 0, Math.PI * 2); ctx.stroke();
   ctx.lineWidth = 16; ctx.strokeStyle = sweep(ctx, 470, 140, 530, 200, CHROME); ctx.beginPath(); ctx.ellipse(cx, 178, 20, 34, 0, 0, Math.PI * 2); ctx.stroke();
@@ -423,7 +436,7 @@ function drawFrame(ctx, made, assets) {
   const [W, H] = made.print;
   const k = Math.min(820 / W, 690 / H);
   const w = W * k, h = H * k, x = 500 - w / 2, y = 425 - h / 2, b = 34;
-  ctx.save(); ctx.filter = 'blur(20px)'; ctx.fillStyle = 'rgba(15, 26, 61, 0.3)'; ctx.fillRect(x - b + 8, y - b + 26, w + b * 2 - 16, h + b * 2); ctx.restore();
+  softShadow(ctx, 20, 0.3, () => ctx.rect(x - b + 8, y - b + 26, w + b * 2 - 16, h + b * 2));
   ctx.fillStyle = sweep(ctx, x - b, y - b, x + w + b, y + h + b, [[0, shade(hex, 0.18)], [0.5, hex], [1, shade(hex, -0.28)]]);
   ctx.beginPath(); ctx.roundRect(x - b, y - b, w + b * 2, h + b * 2, 8); ctx.fill();
   // The paper inside is white, whatever the color of the frame

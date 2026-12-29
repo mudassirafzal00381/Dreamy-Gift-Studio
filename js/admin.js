@@ -61,13 +61,19 @@ async function save(query, message) {
   return true;
 }
 
-function ask(title, text, button) {
+// hold: for things that cannot be undone. The button must be held for a moment, so a wrong tap does nothing.
+const resetHold = holdToConfirm(byId('ask-yes'));
+function ask(title, text, button, hold = false) {
   const box = byId('ask');
   byId('ask-title').textContent = title;
   byId('ask-text').textContent = text;
-  byId('ask-yes').textContent = button;
+  byId('ask-yes').textContent = hold ? `Hold to ${button[0].toLowerCase()}${button.slice(1)}` : button;
+  byId('ask-yes').toggleAttribute('data-hold', hold);
+  byId('ask-hint').hidden = !hold;
+  resetHold();
   box.returnValue = 'no';
   box.showModal();
+  growFromPress(box);
   return new Promise(resolve => box.addEventListener('close', () => resolve(box.returnValue === 'yes'), { once: true }));
 }
 
@@ -140,9 +146,15 @@ async function enter() {
     gate('login-form');
     return say('login-message', error ? errorText(error) : 'This account is not an admin of the studio.');
   }
-  if (!await load()) return gate('login-form');
+  // The panel opens at once with grey rows in the shape of the list, and the real list fades in over them
+  loading = true;
+  view.innerHTML = `<p class="sr-only" role="status">Opening the admin panel</p><div aria-hidden="true"><div class="skeleton sk-head"></div><div class="skeleton sk-tools"></div><div class="rows">${'<div class="skeleton sk-row"></div>'.repeat(6)}</div></div>`;
   gate('');
+  const ready = await load();
+  loading = false;
+  if (!ready) return gate('login-form');
   route();
+  if (!calm.matches) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
   cleanPhotos();
 }
 
@@ -150,9 +162,9 @@ byId('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   say('login-message', '');
   const button = e.target.querySelector('[type="submit"]');
-  button.disabled = true;
-  const { error } = await db.auth.signInWithPassword({ email: byId('login-email').value.trim(), password: byId('login-password').value });
-  button.disabled = false;
+  if (button.disabled) return;
+  const progress = progressButton(button, 'Signing in');
+  const { error } = await db.auth.signInWithPassword({ email: byId('login-email').value.trim(), password: byId('login-password').value }).finally(progress.end);
   if (error) return say('login-message', /invalid/i.test(error.message) ? 'Wrong email or password.' : errorText(error));
   byId('login-password').value = '';
   enter();
@@ -222,21 +234,23 @@ async function refresh() { await load(); render(); }
 
 const PAGES = { orders: ordersPage, products: productsPage, categories: categoriesPage, pictures: picturesPage, reviews: reviewsPage, offers: offersPage, website: websitePage };
 let page = 'orders';
+let loading = false;
 const find = { orders: { q: '', status: '', period: '' }, products: { q: '', cat: '' }, pictures: { kind: '' }, reviews: { status: 'pending' } };
 
 function route() {
   const name = location.hash.slice(1);
   page = Object.hasOwn(PAGES, name) ? name : 'orders';
   document.querySelectorAll('.tabs a').forEach(a => a.hash === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  glidePill(document.querySelector('.tabs'));
   render();
   window.scrollTo(0, 0);
 }
-function render() { if (!byId('app').hidden) PAGES[page](); }
+function render() { if (!byId('app').hidden && !loading) PAGES[page](); }
 window.addEventListener('hashchange', () => { if (!byId('app').hidden) route(); });
 
 // New orders appear without reloading the page
 setInterval(async () => {
-  if (document.hidden || byId('app').hidden || document.querySelector('dialog[open]')) return;
+  if (document.hidden || byId('app').hidden || loading || document.querySelector('dialog[open]')) return;
   const { data: orders, error } = await db.from('orders').select('*').order('created_at', { ascending: false }).limit(1000);
   if (error || JSON.stringify(orders) === JSON.stringify(data.orders) || document.querySelector('dialog[open]')) return;
   const fresh = orders.filter(o => !data.orders.some(x => x.id === o.id)).length;
@@ -279,7 +293,7 @@ function openPanel(title, body, footer) {
     ${footer ? `<footer>${footer}</footer>` : ''}
   </form>`;
   dirty = false;
-  if (!panel.open) panel.showModal();
+  if (!panel.open) { panel.showModal(); growFromPress(panel); }
   const form = panel.querySelector('form');
   form.addEventListener('input', () => { dirty = true; });
   return form;
@@ -299,11 +313,12 @@ function onSave(form, work) {
     const wrong = form.querySelector(':invalid');
     if (wrong) { wrong.scrollIntoView({ block: 'center' }); wrong.reportValidity(); return; }
     const button = form.querySelector('footer [type="submit"]');
-    button.disabled = true;
+    if (button.disabled) return;
+    const progress = progressButton(button, 'Saving');
     try {
-      if (await work()) { dirty = false; panel.close(); await refresh(); }
+      if (await work()) { await progress.done('Saved'); dirty = false; panel.close(); await refresh(); }
     } catch (error) { toast(`Not saved. ${errorText(error)}`, true); }
-    button.disabled = false;
+    progress.end();
   });
 }
 
@@ -487,7 +502,7 @@ function openOrder(id) {
 
 async function deleteOrder(id) {
   const o = data.orders.find(x => x.id === id);
-  if (!await ask('Delete this order?', `${o.customer_name}, ${id}. This cannot be undone. To keep a record, set the status to Cancelled instead.`, 'Delete order')) return;
+  if (!await ask('Delete this order?', `${o.customer_name}, ${id}. This cannot be undone. To keep a record, set the status to Cancelled instead.`, 'Delete order', true)) return;
   if (!await save(db.from('orders').delete().eq('id', id).select('id'), 'Order deleted')) return;
   if (o.customer_photos?.length) await db.storage.from('customer-photos').remove(o.customer_photos);
   closeAll();
@@ -576,7 +591,7 @@ function copyProduct(id) {
 function productForm(p) {
   draft = { photos: [...p.photos], options: structuredClone(p.options) };
   const number = (id, label, value, max, hint) => `<div class="form-group"><label for="${id}">${label}</label><input type="number" id="${id}" min="${id === 'f-stock' ? 0 : 1}" max="${max}" step="1" inputmode="numeric" value="${value ?? ''}" placeholder="${hint}"></div>`;
-  const check = (id, label, on) => `<label class="check"><input type="checkbox" id="${id}"${on ? ' checked' : ''}> ${escapeHtml(label)}</label>`;
+  const check = (id, label, on) => `<label class="check"><input type="checkbox" class="switch" role="switch" id="${id}"${on ? ' checked' : ''}> ${escapeHtml(label)}</label>`;
   const form = openPanel(p.id ? 'Edit product' : 'Add product', `
     <h3>Photos</h3>
     <div class="photos" id="f-photos"></div>
@@ -690,7 +705,7 @@ async function hideProduct(id) {
 }
 async function deleteProduct(id) {
   const p = data.products.find(x => x.id === id);
-  if (!await ask(`Delete ${p.name}?`, 'This cannot be undone. Its photos stay in Pictures, and old orders stay as they are. You can also hide it instead.', 'Delete product')) return;
+  if (!await ask(`Delete ${p.name}?`, 'This cannot be undone. Its photos stay in Pictures, and old orders stay as they are. You can also hide it instead.', 'Delete product', true)) return;
   if (!await save(db.from('products').delete().eq('id', id).select('id'), 'Product deleted')) return;
   closeAll();
   refresh();
@@ -726,7 +741,7 @@ function editCategory(id) {
       <button type="button" class="btn btn-ghost" data-do="categoryLibrary">Choose from pictures</button>
     </div>
     <p class="hint" style="margin-bottom:16px">A picture without a background looks best.</p>
-    <div class="checks"><label class="check"><input type="checkbox" id="f-show"${c.hidden ? '' : ' checked'}> Show on website</label></div>
+    <div class="checks"><label class="check"><input type="checkbox" class="switch" role="switch" id="f-show"${c.hidden ? '' : ' checked'}> Show on website</label></div>
     ${id ? `<button type="button" class="link text-danger" data-do="deleteCategory" data-id="${id}">Delete this category</button>` : ''}`,
   '<button type="button" class="btn btn-ghost" data-do="closePanel">Cancel</button><button type="submit" class="btn btn-primary">Save category</button>');
   onSave(form, () => {
@@ -754,7 +769,7 @@ async function deleteCategory(id) {
   const c = data.categories.find(x => x.id === id);
   const n = productsIn(id);
   if (n) return toast(`${c.name} still has ${n === 1 ? '1 product' : `${n} products`}. Move or delete them first, or hide the category.`, true);
-  if (!await ask(`Delete ${c.name}?`, 'This cannot be undone.', 'Delete category')) return;
+  if (!await ask(`Delete ${c.name}?`, 'This cannot be undone.', 'Delete category', true)) return;
   if (!await save(db.from('categories').delete().eq('id', id).select('id'), 'Category deleted')) return;
   closeAll();
   refresh();
@@ -842,7 +857,7 @@ async function deletePicture(id) {
   const slot = Object.entries(data.site).find(([, x]) => x === id)?.[0];
   if (slot) return toast(`This picture is the ${SLOTS[slot].toLowerCase()} of the website. Replace it, or choose another one under Website first.`, true);
   const used = usedIn(id);
-  if (!await ask('Delete this picture?', `${used.length ? `It is used in:\n${used.join('\n')}\n\nIt will be removed there too. ` : ''}This cannot be undone.`, 'Delete picture')) return;
+  if (!await ask('Delete this picture?', `${used.length ? `It is used in:\n${used.join('\n')}\n\nIt will be removed there too. ` : ''}This cannot be undone.`, 'Delete picture', true)) return;
   if (!await save(db.rpc('delete_picture', { picture: id }), 'Picture deleted')) return;
   await removeFiles(p.srcs);
   closeAll();
@@ -1090,7 +1105,7 @@ async function reviewStatus(id, el) {
 }
 async function deleteReview(id) {
   const r = data.reviews.find(x => x.id === id);
-  if (!await ask('Delete this review?', `From ${r.name}. This cannot be undone.`, 'Delete review')) return;
+  if (!await ask('Delete this review?', `From ${r.name}. This cannot be undone.`, 'Delete review', true)) return;
   if (!await save(db.from('reviews').delete().eq('id', id).select('id'), 'Review deleted')) return;
   const file = r.photo_url?.split('/review-photos/')[1];
   if (file) await db.storage.from('review-photos').remove([file]);

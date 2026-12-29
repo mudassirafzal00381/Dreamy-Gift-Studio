@@ -21,7 +21,7 @@ function customForm(custom) {
   own = custom ? structuredClone(custom) : null;
   if (own?.shape === 'pen') own.box ||= [...PEN_BOX];
   return `<h3>Customer designs it</h3>
-    <div class="checks"><label class="check"><input type="checkbox" id="f-custom"${own ? ' checked' : ''}> The customer adds a name or photo and sees a preview</label></div>
+    <div class="checks"><label class="check"><input type="checkbox" class="switch" role="switch" id="f-custom"${own ? ' checked' : ''}> The customer adds a name or photo and sees a preview</label></div>
     <div id="custom-box"></div>`;
 }
 const money = (path, label, value, hint) => `<input type="number" class="charge" data-own="${path}" min="0" max="1000000" step="1" inputmode="numeric" value="${value ?? ''}" placeholder="${hint}" aria-label="${escapeHtml(label)}">`;
@@ -40,7 +40,7 @@ function drawCustom() {
     <p class="label">Colors</p><p class="hint">Extra charge in Rs. Leave it empty when there is none.</p>
     ${own.colors.map((c, i) => `<div class="opt"><input type="color" class="own-color" data-own="colors.${i}.hex" value="${isColor(c.hex) ? c.hex : '#ffffff'}" aria-label="Color ${i + 1}">${words(`colors.${i}.name`, `Name of color ${i + 1}`, c.name, 30, 'For example Red')}${money(`colors.${i}.charge`, `Extra charge for color ${i + 1}`, c.charge, 'No extra')}${drop('colors', i, c.name)}</div>`).join('')}
     ${adder('colors', 'Add a color')}
-    <div class="checks"><label class="check"><input type="checkbox" data-own="any_color"${own.any_color ? ' checked' : ''}> Customers can pick any other color</label></div>
+    <div class="checks"><label class="check"><input type="checkbox" class="switch" role="switch" data-own="any_color"${own.any_color ? ' checked' : ''}> Customers can pick any other color</label></div>
     <p class="label">Lettering</p><p class="hint">Every style also has a matching Urdu style.</p>
     ${own.fonts.map((f, i) => `<div class="opt own-font">${words(`fonts.${i}.name`, `Name of lettering ${i + 1}`, f.name, 30, 'For example Classic')}<select data-own="fonts.${i}.font" aria-label="Font ${i + 1}">${options(Object.keys(LETTERINGS).map(x => [x, x]), f.font)}</select>${money(`fonts.${i}.charge`, `Extra charge for lettering ${i + 1}`, f.charge, 'No extra')}${drop('fonts', i, f.name)}</div>`).join('')}
     ${adder('fonts', 'Add lettering')}
@@ -51,7 +51,7 @@ function drawCustom() {
     <div class="form-row keep">${n('name_max', 'Letters in the name', 1, 40)}${n('message_max', own.shape === 'pen' ? 'Letters on the box (0 = nothing on it)' : 'Letters in the message (0 = no message)', 0, 200)}</div>
     <div class="form-row keep">${n('print.0', 'Print width (mm)', 5, 500)}${n('print.1', 'Print height (mm)', 5, 500)}</div>
     ${own.shape === 'pen' ? `<div class="form-row keep">${n('box.0', 'Box width (mm)', 5, 500)}${n('box.1', 'Box height (mm)', 5, 500)}</div>` : ''}
-    ${own.shape === 'pen' ? '' : `<div class="checks"><label class="check"><input type="checkbox" data-own="photo"${own.photo ? ' checked' : ''}> The customer can add a photo</label></div>
+    ${own.shape === 'pen' ? '' : `<div class="checks"><label class="check"><input type="checkbox" class="switch" role="switch" data-own="photo"${own.photo ? ' checked' : ''}> The customer can add a photo</label></div>
     <div class="form-group" id="own-photo-charge"${own.photo ? '' : ' hidden'}><label for="own-photo-price">Extra charge for a photo (Rs.)</label><input type="number" id="own-photo-price" data-own="photo_charge" min="0" max="1000000" step="1" inputmode="numeric" value="${own.photo_charge ?? ''}" placeholder="No extra"></div>`}
     <p class="label">Extras</p><p class="hint">For example a gift box. An empty price shows "Price on WhatsApp". Write 0 for free.</p>
     ${own.extras.map((e, i) => `<div class="opt own-extra">${words(`extras.${i}.name`, `Name of extra ${i + 1}`, e.name, 40, 'For example Gift box')}${money(`extras.${i}.price`, `Price of extra ${i + 1}`, e.price, 'On WhatsApp')}${drop('extras', i, e.name)}<label class="own-words"><input type="checkbox" data-own="extras.${i}.words"${e.words ? ' checked' : ''}> Ask what to write on it</label></div>`).join('')}
@@ -208,6 +208,9 @@ async function savePreview(n) {
 // Photos are deleted 60 days after delivery. The database says which ones.
 async function cleanPhotos() {
   if (!customReady()) return;
+  // Photos that were sent without a review
+  const { data: unused } = await db.rpc('review_photos_to_delete');
+  if (unused?.length) await db.storage.from('review-photos').remove(unused);
   const { data: names, error } = await db.rpc('photos_to_delete');
   if (error || !names?.length) return;
   const { error: failed } = await db.storage.from('customer-photos').remove(names);

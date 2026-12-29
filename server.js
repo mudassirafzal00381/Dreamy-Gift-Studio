@@ -47,6 +47,8 @@ const server = http.createServer((req, res) => {
     res.writeHead(301, { Location: '/admin/' });
     return res.end();
   }
+  // On the live site netlify/edge-functions/pages.js answers these
+  if (/^\/(gift|shop)(\/|$)/.test(relative)) relative = '/';
   const filePath = path.join(ROOT, relative.endsWith('/') ? `${relative}index.html` : relative);
   const type = MIME_TYPES[path.extname(filePath).toLowerCase()];
   const parts = path.relative(ROOT, filePath).split(path.sep);

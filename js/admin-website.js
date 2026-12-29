@@ -70,6 +70,8 @@ function websitePage() {
   new ResizeObserver(fitPreview).observe(byId('preview-frame'));
   siteBody();
   siteState();
+  glidePill(byId('site-tabs'), false);
+  glidePill(document.querySelector('.preview-head'), false);
 }
 
 function siteBody() {
@@ -81,6 +83,7 @@ function siteBody() {
 function openSiteTab(id) {
   siteTab = id;
   document.querySelectorAll('#site-tabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  glidePill(byId('site-tabs'));
   document.querySelector('#site-tabs [aria-pressed="true"]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
   siteBody();
   sendPreview({ look: 'hero', delivery: 'delivery', contact: 'contact', home: 'hero', questions: 'faq' }[id]);
@@ -273,6 +276,7 @@ function fitPreview() {
 function previewSize(id) {
   previewWide = id === 'computer';
   document.querySelectorAll('.preview-head .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  glidePill(document.querySelector('.preview-head'));
   fitPreview();
 }
 function openPreview() { byId('site-preview').classList.add('open'); document.querySelector('.preview-close').focus(); }
@@ -313,30 +317,34 @@ function siteProblem() {
   return wrong?.slice(1);
 }
 
-async function storeSite(action, message) {
+async function storeSite(action, message, pressedButton, words) {
   // Nothing can be edited until the saved version is back on the screen, so no typing is lost
   const page = view.querySelector('.site-edit');
   const bar = view.querySelector('.site-bar');
   const button = document.activeElement;
   page.inert = bar.inert = true;
+  const progress = pressedButton && progressButton(pressedButton, words[0]);
   try {
     if (!await save(action, message)) return;
+    await progress?.done(words[1]);
+    progress?.end();
     await load();
     loadSite();
     siteBody();
     siteState();
     sendPreview();
   } finally {
+    progress?.end();
     page.inert = bar.inert = false;
     if (button?.isConnected) button.focus({ preventScroll: true });
   }
 }
-const saveDraft = () => storeSite(db.rpc('save_draft', { content: site }), 'Draft saved. Customers do not see it yet.');
+const saveDraft = (_, button) => storeSite(db.rpc('save_draft', { content: site }), 'Draft saved. Customers do not see it yet.', button, ['Saving draft', 'Draft saved']);
 async function discardDraft() {
-  if (!await ask('Undo all changes?', 'Your changes and the draft will be removed. The website stays as customers see it now.', 'Undo all')) return;
+  if (!await ask('Undo all changes?', 'Your changes and the draft will be removed. The website stays as customers see it now.', 'Undo all', true)) return;
   await storeSite(db.rpc('save_draft', { content: null }), 'Changes removed');
 }
-async function publishSite() {
+async function publishSite(_, button) {
   const problem = siteProblem();
   if (problem) {
     const [tab, message, field] = problem;
@@ -348,11 +356,11 @@ async function publishSite() {
   if (!siteChanged() && !data.draft) return toast('There is nothing new to publish.');
   const hard = colorProblems(site.theme);
   if (hard.length && !await ask('Publish with colors that are hard to read?', `${hard.map(h => h[1]).join('\n')}\n\nYou can go back and use the suggested color.`, 'Publish anyway')) return;
-  await storeSite(db.rpc('publish_website', { content: site }), 'Published. Customers see it now.');
+  await storeSite(db.rpc('publish_website', { content: site }), 'Published. Customers see it now.', button, ['Publishing', 'Published']);
 }
 async function restoreSite(id) {
   const v = data.versions.find(x => String(x.id) === id);
-  if (!await ask('Restore this version?', `The website goes back to ${niceDate(v.published_at)} right away.${siteChanged() || data.draft ? ' Your draft will be removed.' : ''}`, 'Restore')) return;
+  if (!await ask('Restore this version?', `The website goes back to ${niceDate(v.published_at)} right away.${siteChanged() || data.draft ? ' Your draft will be removed.' : ''}`, 'Restore', true)) return;
   // A picture deleted since then keeps the current one
   const pictures = Object.fromEntries(Object.entries({ ...data.site, ...v.content.pictures }).map(([slot, p]) => [slot, pictureOf(p) ? p : data.site[slot]]));
   await storeSite(db.rpc('publish_website', { content: { ...completeWebsite(v.content), pictures } }), 'Restored. Customers see it now.');

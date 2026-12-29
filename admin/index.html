@@ -81,9 +81,9 @@
     <footer><button type="button" class="btn btn-ghost" data-crop="cancel">Cancel</button><button type="button" class="btn btn-primary" data-crop="use" id="crop-use">Use picture</button></footer>
   </div>
 </dialog>
-<dialog id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text">
+<dialog id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text ask-hint">
   <form method="dialog" class="sheet">
-    <div class="body"><h2 id="ask-title"></h2><p id="ask-text"></p></div>
+    <div class="body"><h2 id="ask-title"></h2><p id="ask-text"></p><p id="ask-hint" hidden>Press and hold the red button until it is full.</p></div>
     <footer><button class="btn btn-ghost" value="no" autofocus>Cancel</button><button class="btn btn-danger" value="yes" id="ask-yes"></button></footer>
   </form>
 </dialog>
@@ -92,6 +92,7 @@
 
 <script src="/js/config.js" defer></script>
 <script src="/js/shared.js" defer></script>
+<script src="/js/motion.js" defer></script>
 <script src="/js/website.js" defer></script>
 <script src="/js/offers.js" defer></script>
 <script src="/js/admin-website.js" defer></script>

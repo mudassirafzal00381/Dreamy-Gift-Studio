@@ -1,0 +1,6 @@
+# Work files stay in the repository, but are not part of the website
+/database/*            /404.html  404!
+/netlify/*             /404.html  404!
+/database_setup.md     /404.html  404!
+/deployment_guide.md   /404.html  404!
+/server.js             /404.html  404!

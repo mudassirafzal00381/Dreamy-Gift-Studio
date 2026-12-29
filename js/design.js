@@ -33,6 +33,7 @@ function changeDesign(key) {
 }
 function showDesigner(id) {
   if (location.hash !== `#design/${id}`) history.pushState(null, '', `#design/${id}`);
+  ['d-steps', 'd-sides'].forEach(forgetPill);
   drawStep();
   openModal('design-modal', true);
   paint();
@@ -79,7 +80,7 @@ function personalizeStep(c, pick) {
     ${c.message_max ? field('message', c.shape === 'pen' ? 'Name or words on the box (optional)' : `Short message ${c.shape === 'frame' ? '' : 'on the back '}(optional)`, pick.message, c.message_max, 'For example You did it!') : ''}
     ${c.extras.length ? `<fieldset><legend>Add to the gift (optional)</legend>${c.extras.map((e, i) => {
       const on = pick.extras[e.name] !== undefined;
-      return `<div class="d-extra"><label><input type="checkbox" data-input="pickExtra" data-key="${i}"${on ? ' checked' : ''}> <span>${escapeHtml(e.name)}</span><small>${e.price === null || e.price === undefined ? 'Price on WhatsApp' : e.price > 0 ? `+ ${rupees(e.price)}` : 'Free'}</small></label>
+      return `<div class="d-extra"><label><input type="checkbox" class="switch" role="switch" data-input="pickExtra" data-key="${i}"${on ? ' checked' : ''}> <span>${escapeHtml(e.name)}</span><small>${e.price === null || e.price === undefined ? 'Price on WhatsApp' : e.price > 0 ? `+ ${rupees(e.price)}` : 'Free'}</small></label>
         ${e.words ? `<div class="form-group" id="d-extra-${i}"${on ? '' : ' hidden'}><label for="d-words-${i}">What should we write on it?</label><textarea id="d-words-${i}" dir="auto" maxlength="200" data-input="pickExtra" data-key="${i}">${escapeHtml(pick.extras[e.name] || '')}</textarea></div>` : ''}</div>`;
     }).join('')}</fieldset>` : ''}`;
 }
@@ -133,6 +134,7 @@ function drawStep() {
     </div>
     <div class="d-foot"><p id="d-price" aria-live="polite"></p>
       <button type="submit" class="btn btn-primary">${step === 2 ? 'Continue to order' : step === 1 ? 'Review' : 'Next'}</button></div>`;
+  ['.d-steps', '.d-sides'].forEach(tabs => glidePill(byId('design-form').querySelector(tabs)));
   if (step === 1) c.fonts.forEach(f => fontSheet(f.font));
   byId('d-front').addEventListener('pointerdown', grabPhoto);
   byId('d-front').addEventListener('keydown', nudgePhoto);
@@ -210,6 +212,7 @@ function designSide(side, quiet) {
   if (work.side === side) return;
   work.side = side;
   byId('design-form').querySelectorAll('.d-sides button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.arg === side)));
+  glidePill(byId('design-form').querySelector('.d-sides'));
   if (quiet !== true) paint();
 }
 

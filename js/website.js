@@ -42,9 +42,9 @@ const DEFAULT_WEBSITE = {
     { q: 'Can I choose the colors and design?', a: 'Yes. Tell us your colors, theme and budget. For pipe cleaner keyrings you can also send a Pinterest picture or your own drawing.' },
     { q: 'Where do you deliver?', a: 'We deliver all over Pakistan. Delivery charges are {delivery charge}. {not delivered}' },
     { q: 'How do I check my order?', a: 'You get a tracking ID after ordering. Press Track order on this page, or send the ID to us on WhatsApp.' },
-    { q: 'How is my information used?', a: 'Your name, number and address are used only to prepare and deliver your order.' },
+    { q: 'How is my information used?', a: 'Your name, number, address and any photo you send are used only to prepare and deliver your order. We delete your photo 60 days after delivery.' },
   ],
-  policies: { privacy: 'Your name, number and address are used only to prepare and deliver your order.', returns: '' },
+  policies: { privacy: 'Your name, number, address and any photo you send are used only to prepare and deliver your order. We delete your photo 60 days after delivery.', returns: '' },
 };
 
 const THEME_COLORS = {

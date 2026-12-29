@@ -70,7 +70,7 @@ function copyOffer(id) {
 let offerPicture = null;
 function offerForm(o, coupon) {
   offerPicture = o.picture;
-  const check = (id, name, on) => `<label class="check"><input type="checkbox" id="${id}"${on ? ' checked' : ''}> ${name}</label>`;
+  const check = (id, name, on) => `<label class="check"><input type="checkbox" class="switch" role="switch" id="${id}"${on ? ' checked' : ''}> ${name}</label>`;
   const number = (id, label, value, max, hint = '') => `<div class="form-group"><label for="${id}">${label}</label><input type="number" id="${id}" min="1" max="${max}" step="1" inputmode="numeric" value="${value ?? ''}"${hint ? ` placeholder="${hint}"` : ''}></div>`;
   const form = openPanel(o.id ? 'Edit offer' : coupon ? 'New coupon code' : 'New offer', `
     <div class="form-group"><label for="o-name">Name of the offer</label><input id="o-name" required maxlength="40" value="${escapeHtml(o.name)}" placeholder="${coupon ? 'Instagram coupon' : 'Winter sale'}"></div>
@@ -208,7 +208,7 @@ async function pauseOffer(id) {
 }
 async function deleteOffer(id) {
   const o = data.offers.find(x => x.id === id);
-  if (!await ask('Delete this offer?', `${offerLabel(o)}. This cannot be undone. Old orders keep their discount.`, 'Delete offer')) return;
+  if (!await ask('Delete this offer?', `${offerLabel(o)}. This cannot be undone. Old orders keep their discount.`, 'Delete offer', true)) return;
   if (!await save(db.from('offers').delete().eq('id', id).select('id'), 'Offer deleted')) return;
   closeAll();
   refresh();

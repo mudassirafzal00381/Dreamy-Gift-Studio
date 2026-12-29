@@ -30,6 +30,8 @@ body.admin { padding: 0; min-height: 100dvh; }
 .tabs i { font-size: 1.4rem; }
 .tabs a:hover { background: var(--accent-soft); }
 .tabs a[aria-current] { background: var(--accent); color: var(--on-accent); }
+.tabs .pill { background: var(--accent); }
+.tabs.has-pill a[aria-current] { background: none; }
 .tabs b { margin-left: auto; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.8rem; text-align: center; }
 #view { margin-left: 216px; padding: 28px clamp(20px, 3vw, 40px) 60px; max-width: 1180px; outline: none; }
 .view-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
@@ -139,7 +141,8 @@ button.row:hover, .row:has(.row-open:hover) { box-shadow: 0 0 0 1.5px var(--acce
 
 /* ---------- Windows ---------- */
 dialog { border: 0; padding: 0; margin: auto; width: min(760px, calc(100% - 32px)); max-height: 92dvh; border-radius: var(--r-card); background: var(--surface); color: var(--ink); overflow: hidden; }
-dialog[open] { display: flex; }
+dialog[open] { display: flex; animation: modal-in 0.32s var(--ease); }
+dialog::backdrop { animation: fade 0.2s ease; }
 body:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgba(15, 26, 61, 0.55); }
 #ask { width: min(440px, calc(100% - 32px)); }
@@ -153,6 +156,10 @@ dialog::backdrop { background: rgba(15, 26, 61, 0.55); }
 .checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .check { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 6px 16px; border: 1.5px solid #7d89ad; border-radius: 999px; cursor: pointer; font-size: 0.96rem; }
 .check:has(:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.skeleton { border-radius: 18px; }
+.sk-head { width: min(220px, 60%); height: 38px; margin-bottom: 18px; }
+.sk-tools { height: 52px; margin-bottom: 16px; border-radius: 999px; }
+.sk-row { height: 76px; }
 .check input { width: 20px; height: 20px; accent-color: var(--accent); }
 .photos { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .photo { width: 104px; }

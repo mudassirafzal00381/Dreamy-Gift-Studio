@@ -231,11 +231,11 @@ insert into public.site_settings (key, value) values ('website', '{
   },
   {
    "q": "How is my information used?",
-   "a": "Your name, number and address are used only to prepare and deliver your order."
+   "a": "Your name, number, address and any photo you send are used only to prepare and deliver your order. We delete your photo 60 days after delivery."
   }
  ],
  "policies": {
-  "privacy": "Your name, number and address are used only to prepare and deliver your order.",
+  "privacy": "Your name, number, address and any photo you send are used only to prepare and deliver your order. We delete your photo 60 days after delivery.",
   "returns": ""
  }
 }');
