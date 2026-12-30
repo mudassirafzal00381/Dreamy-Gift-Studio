@@ -51,6 +51,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   location.hash = link.getAttribute('href').slice(1);
 });
+document.querySelectorAll('link[data-late-css]').forEach(l => { l.media = 'all'; });
 document.addEventListener('click', (e) => {
   const tag = e.target.closest('.tag');
   const at = tag?.querySelector('i').getBoundingClientRect();
@@ -69,7 +70,6 @@ document.addEventListener('submit', (e) => {
   INPUTS[name](e.target);
 }));
 
-document.querySelectorAll('link[data-late-css]').forEach(l => { l.media = 'all'; });
 
 // =========================================================================
 // MOTION & INTERACTION LAYER
@@ -175,7 +175,7 @@ function siteSearch() {
   const q = byId('site-search-text').value.trim();
   if (!q) return byId('site-search-text').focus();
   toggleSearch(false, true);
-  history.pushState(null, '', '#shop');
+  history.pushState(null, '', `${linkBase()}#shop`);
   baseHash = '';
   route();
   filters.q = byId('shop-search').value = q;
@@ -227,7 +227,7 @@ function closeModal(id) {
   if (!modal) return;
   hideModal(modal);
   // The gift window has its own link: put the page link back
-  if (/^#(gift|design)/.test(location.hash)) history.replaceState(null, '', baseHash || '#home');
+  if (/^#(gift|design)/.test(pageHash())) history.replaceState(null, '', `${linkBase()}${baseHash || '#home'}`);
   document.title = pageTitle();
   byId('gift-data')?.remove();
 }
@@ -488,7 +488,7 @@ function saveGift(id, value, el) {
 function showSaved() {
   byId('toast').hidden = true;
   document.querySelectorAll('.modal-overlay.active').forEach(m => hideModal(m));
-  if (byId('shop-view').hidden) { history.pushState(null, '', '#shop'); baseHash = ''; route(); }
+  if (byId('shop-view').hidden) { history.pushState(null, '', `${linkBase()}#shop`); baseHash = ''; route(); }
   pickSaved();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -588,7 +588,7 @@ function renderWebsite() {
   });
   const store = JSON.parse(byId('store-data').textContent);
   store.telephone = `+${contact.whatsapp}`;
-  store.sameAs = contact.instagram ? [`https://www.instagram.com/${contact.instagram}/`] : [];
+  store.sameAs = [contact.instagram && `https://www.instagram.com/${contact.instagram}/`, ...store.sameAs.filter(a => !a.includes('instagram.com'))].filter(Boolean);
   byId('store-data').textContent = JSON.stringify(store);
 
   byId('faq-list').innerHTML = website.faq.map(({ q, a }) => `<details><summary>${escapeHtml(fillText(q, website))}<i class="ph ph-plus" aria-hidden="true"></i></summary><p>${escapeHtml(fillText(a, website))}</p></details>`).join('');
@@ -637,7 +637,7 @@ function renderPage() {
     const cover = src && !picture(c.picture).cutout ? ' class="cover"' : '';
     return `<a class="cat" href="/shop/${c.id}">${src ? `<img src="${escapeHtml(src)}"${cover} alt="" loading="lazy" decoding="async">` : ''}<span>${escapeHtml(c.name)} <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>`;
   }).join('');
-  byId('foot-cats').innerHTML = content.categories.slice(0, 4).map(c => `<li><a href="/shop/${c.id}">${escapeHtml(c.name)}</a></li>`).join('');
+  byId('foot-cats').innerHTML = content.categories.map(c => `<li><a href="/shop/${c.id}">${escapeHtml(c.name)}</a></li>`).join('');
 
   const popular = content.products.filter(p => p.popular);
   if (!popular.length) byId('popular').hidden = true;
@@ -687,10 +687,10 @@ async function loadContent() {
   }
   refreshOffers();
   // The link may point to a gift that this browser did not know yet
-  if (firstLoad && /^#(offer\/|shop\/offer$)/.test(location.hash) && !document.querySelector('.modal-overlay.active')) { baseHash = ''; route(); }
+  if (firstLoad && /^#(offer\/|shop\/offer$)/.test(pageHash()) && !document.querySelector('.modal-overlay.active')) { baseHash = ''; route(); }
   firstLoad = false;
   // An open window stays: the customer may be filling in the order form
-  if (/^#(gift|design)\//.test(location.hash) && !document.querySelector('.modal-overlay.active')) route();
+  if (/^#(gift|design)\//.test(pageHash()) && !document.querySelector('.modal-overlay.active')) route();
 }
 
 // ---------- Offers on the page ----------
@@ -734,7 +734,7 @@ function refreshOffers() {
   renderPage();
   renderShop();
   if (byId('checkout-modal').classList.contains('active') && !byId('cart-part').hidden) { setDates(); showBill(); }
-  const open = byId('gift-modal').classList.contains('active') && location.hash.match(/^#gift\/([\w-]+)$/);
+  const open = byId('gift-modal').classList.contains('active') && pageHash().match(/^#gift\/([\w-]+)$/);
   if (open && findGift(open[1])) byId('gift-price').innerHTML = priceMarkup(findGift(open[1])) + giftLabel(findGift(open[1]));
 }
 setInterval(() => {
@@ -820,6 +820,8 @@ function renderShop() {
   const category = content.categories.find(c => c.id === filters.cat);
   byId('shop-title').textContent = shown.length === 1 ? `${shown[0].name} gifts` : shown.length ? 'Offers' : filters.saved ? 'Saved gifts'
     : category ? category.name : occasion ? (occasion.id === 'just-because' ? 'Just because gifts' : `${occasion.name} gifts`) : 'Shop gifts';
+  if (atLanding()) byId('shop-title').textContent = landing.name;
+  byId('shop-intro').hidden = !atLanding();
 }
 
 function pickCategory(id) {
@@ -868,7 +870,7 @@ function openGift(id) {
   byId('gift-body').innerHTML = `<div class="gift-view">
     <div><div class="g-pic soft">${!p.photos.length && p.custom ? `<div class="g-main drawn">${drawnGift(p)}</div>` : pictureTag(p.photos[0], '(max-width: 760px) 92vw, 440px', 'class="g-main" id="gift-photo" width="800" height="1000"')}${heartButton(p)}</div>${thumbs}</div>
     <div class="g-info">
-      <h2 id="gift-name">${name}</h2>
+      ${linkBase() ? `<h1 id="gift-name">${name}</h1>` : `<h2 id="gift-name">${name}</h2>`}
       <p class="g-price" id="gift-price">${priceMarkup(p)}${giftLabel(p)}</p>
       <p class="g-text">${escapeHtml(p.description)}</p>
       ${options}
@@ -888,7 +890,7 @@ function openGift(id) {
   drawSamples();
   softPhotos(byId('gift-body'));
   byId('gift-modal').querySelector('.modal-card').scrollTop = 0;
-  if (location.hash !== `#gift/${id}`) history.pushState(null, '', `#gift/${id}`);
+  if (pageHash() !== `#gift/${id}`) history.pushState(null, '', `${linkBase()}#gift/${id}`);
   document.title = `${p.name} | Dreamy Gift Studio`;
   describeGift(p);
   openModal('gift-modal');
@@ -937,9 +939,20 @@ async function orderNow(id, value, el) {
   if (document.querySelector('.modal-overlay.active') === inWindow) openCart();
 }
 
+// ---------- Opened with a real address (/gift/red-basket, /shop/baskets), see netlify/edge-functions/pages.js ----------
+// The address stays as it is, so Google and the visitor see the same one. Moving on inside the page uses the "#" links again.
+const pageHash = () => location.hash || (/^\/(gift|shop)(\/|$)/.test(location.pathname) ? `#${location.pathname.slice(1).replace(/\/$/, '')}` : '');
+const linkBase = () => /^\/(gift|shop)(\/|$)/.test(location.pathname) ? '/' : '';
+const landing = byId('shop-intro').hidden ? null : { hash: pageHash(), title: document.title, name: byId('shop-title').textContent };
+function atLanding() {
+  if (!landing || byId('shop-view').hidden || filters.offer || filters.saved || filters.q || (filters.cat && filters.occ)) return false;
+  const pick = filters.cat || (filters.occ && `for-${filters.occ}`);
+  return landing.hash === `#shop${pick ? `/${pick}` : ''}`;
+}
+
 // ---------- Page links: #shop, #shop/baskets, #shop/for-birthday, #shop/offer, #offer/new-year, #gift/red-basket ----------
 let baseHash = '';
-const pageTitle = () => byId('shop-view').hidden ? 'Dreamy Gift Studio | Customized Gifts in Pakistan' : `${byId('shop-title').textContent} | Dreamy Gift Studio`;
+const pageTitle = () => atLanding() ? landing.title : byId('shop-view').hidden ? 'Gift Shop in Muzaffargarh, Pakistan | Dreamy Gift Studio' : `${byId('shop-title').textContent} | Dreamy Gift Studio`;
 function showView(shop) {
   const changed = byId('shop-view').hidden === shop;
   byId('home').hidden = shop;
@@ -949,7 +962,8 @@ function showView(shop) {
 }
 
 function route() {
-  let hash = location.hash;
+  if (location.hash && linkBase()) history.replaceState(null, '', `/${location.hash}`);
+  let hash = pageHash();
   try { hash = decodeURIComponent(hash); } catch { /* a broken link opens the home page */ }
   if (hash === '#admin') { location.replace('/admin/'); return; }
   const gift = hash.match(/^#gift\/([\w-]+)$/);
@@ -997,9 +1011,6 @@ function route() {
   else if (target && (changed || old[hash])) target.scrollIntoView({ behavior: 'instant' });
 }
 window.addEventListener('popstate', route);
-
-// Opened with a real address (/gift/red-basket, see netlify/edge-functions/pages.js): go on with the link inside the page
-if (/^\/(gift|shop)(\/|$)/.test(location.pathname)) history.replaceState(null, '', location.hash ? `/${location.hash}` : `/#${location.pathname.slice(1).replace(/\/$/, '')}`);
 
 loadCart();
 renderPage();

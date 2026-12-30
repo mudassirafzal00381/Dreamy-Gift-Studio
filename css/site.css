@@ -468,6 +468,11 @@ a.method:hover strong { color: var(--accent); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
 footer { background: var(--ink); color: var(--on-ink); padding: clamp(40px, 5vw, 64px) 0 28px; }
+.about { margin-bottom: 36px; padding-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.about h2 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.about p { margin-top: 12px; max-width: 74ch; color: var(--on-ink-2); }
+.about a { color: var(--on-ink); text-underline-offset: 4px; }
+#shop-intro { margin: 14px 0 24px; max-width: 65ch; color: var(--ink-2); }
 .foot { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; }
 .foot p { color: var(--on-ink-2); margin-top: 14px; max-width: 34ch; }
 .foot h2 { font-size: 1.08rem; letter-spacing: 0; margin-bottom: 8px; }
@@ -508,7 +513,7 @@ footer :focus-visible, .offer-bar :focus-visible, .c-pen :focus-visible { outlin
 .thumbs button[aria-pressed="true"] { border-color: var(--accent); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .g-info { display: flex; flex-direction: column; }
-.g-info h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); padding-right: 48px; }
+.g-info :is(h1, h2) { font-size: clamp(1.6rem, 3vw, 2.2rem); padding-right: 48px; }
 .g-price { font-size: 1.15rem; font-weight: 600; margin-top: 8px; }
 .g-info > p.g-text { color: var(--ink-2); margin-top: 12px; }
 .g-info h3 { font-size: 1.02rem; letter-spacing: 0; margin: 18px 0 8px; }

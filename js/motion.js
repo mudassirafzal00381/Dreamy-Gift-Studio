@@ -74,7 +74,10 @@ if (finePointer) {
 // The pill goes from the last chosen tab to the new one, also when the tabs were drawn again in between
 const pillPlaces = new Map();
 const pillWatch = new ResizeObserver(list => list.forEach(({ target }) => glidePill(target, false)));
-document.fonts?.ready.then(() => document.querySelectorAll('.has-pill').forEach(box => glidePill(box, false)));
+// The letters arrive after the first paint and change the width of the buttons
+const placePills = () => document.querySelectorAll('.has-pill').forEach(box => glidePill(box, false));
+document.fonts?.ready.then(placePills);
+document.fonts?.addEventListener('loadingdone', placePills);
 
 function glidePill(box, move = true) {
   const tab = box?.querySelector('[aria-pressed="true"], [aria-current]');

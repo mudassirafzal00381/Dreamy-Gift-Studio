@@ -32,7 +32,7 @@ function changeDesign(key) {
   showDesigner(gift.id);
 }
 function showDesigner(id) {
-  if (location.hash !== `#design/${id}`) history.pushState(null, '', `#design/${id}`);
+  if (pageHash() !== `#design/${id}`) history.pushState(null, '', `${linkBase()}#design/${id}`);
   ['d-steps', 'd-sides'].forEach(forgetPill);
   drawStep();
   openModal('design-modal', true);
