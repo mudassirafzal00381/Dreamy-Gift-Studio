@@ -850,8 +850,9 @@ function describeGift(p) {
   byId('gift-data')?.remove();
   const { price } = giftPrice(p, offersNow());
   if (price === null) return;
-  const address = `https://dreamy-gift-studio.netlify.app/gift/${p.id}`;
-  const photos = p.photos.map(id => pictureAt(picture(id), 1200)).filter(Boolean).map(src => new URL(src, 'https://dreamy-gift-studio.netlify.app').href);
+  const { origin } = new URL(document.querySelector('link[rel="canonical"]').href); // the address of the live website
+  const address = `${origin}/gift/${p.id}`;
+  const photos = p.photos.map(id => pictureAt(picture(id), 1200)).filter(Boolean).map(src => new URL(src, origin).href);
   document.head.append(Object.assign(document.createElement('script'), { id: 'gift-data', type: 'application/ld+json', textContent: JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, image: photos, url: address, brand: { '@type': 'Brand', name: 'Dreamy Gift Studio' },
     offers: { '@type': 'Offer', url: address, priceCurrency: 'PKR', price, availability: `https://schema.org/${soldOut(p) ? 'SoldOut' : 'InStock'}` },
@@ -939,7 +940,7 @@ async function orderNow(id, value, el) {
   if (document.querySelector('.modal-overlay.active') === inWindow) openCart();
 }
 
-// ---------- Opened with a real address (/gift/red-basket, /shop/baskets), see netlify/edge-functions/pages.js ----------
+// ---------- Opened with a real address (/gift/red-basket, /shop/baskets), see server/pages.js ----------
 // The address stays as it is, so Google and the visitor see the same one. Moving on inside the page uses the "#" links again.
 const pageHash = () => location.hash || (/^\/(gift|shop)(\/|$)/.test(location.pathname) ? `#${location.pathname.slice(1).replace(/\/$/, '')}` : '');
 const linkBase = () => /^\/(gift|shop)(\/|$)/.test(location.pathname) ? '/' : '';

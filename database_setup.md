@@ -35,8 +35,8 @@ select id from auth.users where email = 'your-email@example.com';
 ```
 
 3. In the **Authentication** settings, turn off new user sign-ups.
-4. In **Authentication > URL Configuration**, set the Site URL to `https://dreamy-gift-studio.netlify.app` and add
-   `https://dreamy-gift-studio.netlify.app/admin/` to the redirect URLs. The "Forgot password?" link needs it.
+4. In **Authentication > URL Configuration**, set the Site URL to `https://dreamygiftstudio.com` and add
+   `https://dreamygiftstudio.com/admin/` to the redirect URLs. The "Forgot password?" link needs it.
 
 ## 3. Connect the website
 

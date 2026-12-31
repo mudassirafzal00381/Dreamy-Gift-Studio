@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://dreamy-gift-studio.netlify.app/sitemap.xml
+Sitemap: https://dreamygiftstudio.com/sitemap.xml

@@ -19,12 +19,12 @@ A complete e-commerce website for **Dreamy Gift Studio**, a handmade customized-
 |---|---|
 | Frontend | HTML · CSS · JavaScript |
 | Backend / Database | Supabase (PostgreSQL, storage, security rules) |
-| Hosting | Netlify (redirects, headers, serverless functions) |
+| Hosting | Hostinger (Node.js), online after every push to `main` |
 | SEO | Sitemap, robots.txt, structured pages |
 
 ## 🚀 Setup
 
-The site and admin panel share one Supabase project. Follow `database_setup.md` to create the tables (run the SQL files in `database/` in order), then deploy the folder to Netlify — see `deployment_guide.md`.
+The site and admin panel share one Supabase project. Follow `database_setup.md` to create the tables (run the SQL files in `database/` in order), then put it online on Hostinger — see `deployment_guide.md`.
 
 
 ---
