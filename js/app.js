@@ -822,6 +822,7 @@ function renderShop() {
     : category ? category.name : occasion ? (occasion.id === 'just-because' ? 'Just because gifts' : `${occasion.name} gifts`) : 'Shop gifts';
   if (atLanding()) byId('shop-title').textContent = landing.name;
   byId('shop-intro').hidden = !atLanding();
+  byId('shop-about').hidden = !atLanding() || !byId('shop-about').childElementCount;
 }
 
 function pickCategory(id) {
@@ -855,8 +856,17 @@ function describeGift(p) {
   const photos = p.photos.map(id => pictureAt(picture(id), 1200)).filter(Boolean).map(src => new URL(src, origin).href);
   document.head.append(Object.assign(document.createElement('script'), { id: 'gift-data', type: 'application/ld+json', textContent: JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description, image: photos, url: address, brand: { '@type': 'Brand', name: 'Dreamy Gift Studio' },
-    offers: { '@type': 'Offer', url: address, priceCurrency: 'PKR', price, availability: `https://schema.org/${soldOut(p) ? 'SoldOut' : 'InStock'}` },
+    offers: { '@type': 'Offer', url: address, priceCurrency: 'PKR', price, availability: `https://schema.org/${soldOut(p) ? 'SoldOut' : 'InStock'}`,
+      shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: Number(website.delivery.charge) || 0, currency: 'PKR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' } } },
   }) }));
+}
+// Up to four gifts of the same kind, then of the same occasion. The same rule is in server/pages.js
+function moreLike(p) {
+  const others = content.products.filter(x => x.id !== p.id && x.photos.length);
+  const same = others.filter(x => x.category_id === p.category_id);
+  const near = others.filter(x => x.category_id !== p.category_id && x.occasions.some(o => p.occasions.includes(o)));
+  const list = [...same, ...near].slice(0, 4);
+  return list.length ? `<nav class="g-more" aria-label="More gifts"><h3>You may also like</h3><ul>${list.map(x => `<li><a href="/gift/${x.id}"><img src="${escapeHtml(pictureAt(picture(x.photos[0]), 480))}" alt="" width="480" height="600" loading="lazy"><span>${escapeHtml(x.name)}</span></a></li>`).join('')}</ul></nav>` : '';
 }
 function openGift(id) {
   const p = findGift(id);
@@ -887,7 +897,7 @@ function openGift(id) {
         <a class="btn btn-ghost" href="${escapeHtml(ask)}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> ${p.price ? 'Ask us' : 'Ask price'}</a>
       </div>
     </div>
-  </div>`;
+  </div>${moreLike(p)}`;
   drawSamples();
   softPhotos(byId('gift-body'));
   byId('gift-modal').querySelector('.modal-card').scrollTop = 0;

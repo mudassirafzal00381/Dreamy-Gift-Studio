@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const crypto = require('node:crypto');
-const { describe, fillPage, sitemap } = require('./server/pages.js');
+const { describe, fillPage, fillHome, showOffer, sitemap } = require('./server/pages.js');
 
 const PORT = process.env.PORT || 8000;
 const ROOT = __dirname;
@@ -147,7 +147,13 @@ async function answer(req, res) {
     const [home, content] = await Promise.all([fs.promises.readFile(path.join(ROOT, 'index.html'), 'utf8'), readContent()]);
     const page = content && describe(content, kind, id, SITE);
     if (content && !page) return redirect(res, 302, '/#shop'); // a gift that was removed or never existed
-    return send(req, res, 200, address, TYPES['.html'], page ? fillPage(home, page, `${SITE}/${kind}${id ? `/${id}` : ''}`) : home);
+    return send(req, res, 200, address, TYPES['.html'], page ? showOffer(fillPage(home, page, `${SITE}/${kind}${id ? `/${id}` : ''}`), content) : home);
+  }
+
+  if (address === '/') {
+    // When the gifts are not here within half a second, the page goes out without them and js/app.js adds them
+    const [home, content] = await Promise.all([fs.promises.readFile(path.join(ROOT, 'index.html'), 'utf8'), Promise.race([readContent(), new Promise((done) => { setTimeout(done, 500); })])]);
+    return send(req, res, 200, address, TYPES['.html'], content ? showOffer(fillHome(home, content), content) : home);
   }
 
   const file = path.normalize(address.endsWith('/') ? `${address}index.html` : address).split(path.sep).filter(Boolean);
